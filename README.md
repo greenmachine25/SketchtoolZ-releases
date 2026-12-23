@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/logo-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./docs/assets/logo-light.svg" />
-    <img alt="SketchToolZ" src="./docs/assets/logo-light.svg" height="56" />
+    <img alt="SketchtoolZ" src="./docs/assets/logo-light.svg" height="56" />
   </picture>
 
   <p><strong>Lightweight, high-responsiveness digital illustration and pixel art studio for Windows, Linux, and Android.</strong></p>
@@ -27,13 +27,13 @@
     <a href="#beta-disclaimer">Beta Disclaimer</a>
   </p>
 
-  <img src="./docs/assets/studio-workspace.png" alt="SketchToolZ Studio Workspace" width="900" />
+  <img src="./docs/assets/studio-workspace.png" alt="SketchtoolZ Studio Workspace" width="900" />
 </div>
 
 > [!NOTE]
 > **Beta Software Disclaimer**
 >
-> SketchToolZ is currently in **beta** and under active development. We are simply trying to build a fast, quality drawing application for artists. This software is provided **"as is"** without warranty of any kind, and we are not responsible or liable for any crashes, bugs, lost work, file corruption, or other issues that may occur while using it. Please keep regular backups of any important artwork.
+> SketchtoolZ is currently in **beta** and under active development. We are simply trying to build a fast, quality drawing application for artists. This software is provided **"as is"** without warranty of any kind, and we are not responsible or liable for any crashes, bugs, lost work, file corruption, or other issues that may occur while using it. Please keep regular backups of any important artwork.
 
 ---
 
@@ -43,9 +43,9 @@ Grab the latest installers and packages from the **[Releases](https://github.com
 
 | Platform | File | Notes |
 | :--- | :--- | :--- |
-| **Windows (64-bit)** | `SketchToolZ-Setup-<version>.exe` | Windows 10/11 installer with one-click in-app updates via **Check for Updates**. |
+| **Windows (64-bit)** | `SketchtoolZ-Setup-<version>.exe` | Windows 10/11 installer with one-click in-app updates via **Check for Updates**. |
 | **Linux (x86_64)** | `.AppImage` / `.deb` | Portable AppImage and Debian/Ubuntu package with Wayland and X11 stylus switching. |
-| **Android (8.0+)** | `SketchToolZ-<version>-android-sideload.apk` | Sideloadable test APK (enable *Install unknown apps* on your device). |
+| **Android (8.0+)** | `SketchtoolZ-<version>-android-sideload.apk` | Sideloadable test APK (enable *Install unknown apps* on your device). |
 
 ---
 
@@ -74,7 +74,7 @@ Grab the latest installers and packages from the **[Releases](https://github.com
   - 100% offline by default with zero telemetry or tracking. Network access is only used when you manually click **Check for Updates**.
 
 <div align="center">
-  <img src="./docs/assets/studio-selections.png" alt="SketchToolZ Selections, Gradients, and Zoom Handle" width="900" />
+  <img src="./docs/assets/studio-selections.png" alt="SketchtoolZ Selections, Gradients, and Zoom Handle" width="900" />
 </div>
 
 ---
@@ -106,10 +106,10 @@ All 16 slots in the `1234 / QWER / ASDF / ZXCV` keypad support **spring-loaded s
 
 ## Beta Disclaimer
 
-SketchToolZ is currently in **beta**. We are working to build a reliable, responsive drawing application, and features or file behavior may change between beta updates. By downloading or using SketchToolZ, you acknowledge that it is provided **"as is"** without warranty of any kind, and that the developer is not responsible or liable for any data loss, unexpected behavior, crashes, or damages resulting from its use. Please back up important artwork regularly.
+SketchtoolZ is currently in **beta**. We are working to build a reliable, responsive drawing application, and features or file behavior may change between beta updates. By downloading or using SketchtoolZ, you acknowledge that it is provided **"as is"** without warranty of any kind, and that the developer is not responsible or liable for any data loss, unexpected behavior, crashes, or damages resulting from its use. Please back up important artwork regularly.
 
 ## Copyright & License
 
 Copyright (c) 2026 **cgWorks**. All rights reserved.
 
-This repository hosts official compiled releases, documentation, and the public showcase page for SketchToolZ only. No source code is included. The SketchToolZ software, binaries, and brand assets are proprietary and may not be redistributed, resold, reverse-engineered, or repackaged without written permission.
+This repository hosts official compiled releases, documentation, and the public showcase page for SketchtoolZ only. No source code is included. The SketchtoolZ software, binaries, and brand assets are proprietary and may not be redistributed, resold, reverse-engineered, or repackaged without written permission.
