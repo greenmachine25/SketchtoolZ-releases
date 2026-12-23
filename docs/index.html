@@ -1,0 +1,1342 @@
+<!doctype html>
+<html lang="en" class="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SketchToolZ - Lightweight Digital Illustration Studio</title>
+    <meta
+      name="description"
+      content="SketchToolZ is a fast, offline-first digital illustration and pixel art studio for Windows, Linux, and Android with sparse tiled canvases, catch-up stroke stabilization, layer folders, and universal stylus support."
+    />
+    <link rel="icon" type="image/svg+xml" href="./assets/icon-light.svg" />
+    <style>
+      :root {
+        --bg: #eef1f5;
+        --bg-soft: #e4e8ef;
+        --surface: #f7f9fc;
+        --surface-hover: #ffffff;
+        --surface-nav: rgba(238, 241, 245, 0.78);
+        --text: #162026;
+        --text-soft: #4e5e68;
+        --text-muted: #72828c;
+        --accent: #0d9488;
+        --accent-deep: #0f766e;
+        --accent-grad: linear-gradient(135deg, #0f766e 0%, #0d9488 52%, #0891b2 100%);
+        --accent-grad-hover: linear-gradient(135deg, #115e59 0%, #0f766e 52%, #0e7490 100%);
+        --accent-pill: rgba(13, 148, 136, 0.12);
+        --shadow-sm: 0 8px 24px rgba(15, 32, 42, 0.05);
+        --shadow-md: 0 20px 50px rgba(15, 32, 42, 0.08);
+        --shadow-lg: 0 32px 84px rgba(15, 32, 42, 0.14);
+        --glow: radial-gradient(circle at 50% 40%, rgba(13, 148, 136, 0.18), rgba(8, 145, 178, 0.06) 45%, transparent 72%);
+        --radius-sm: 12px;
+        --radius-md: 18px;
+        --radius-lg: 26px;
+        --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      html.dark {
+        --bg: #181c22;
+        --bg-soft: #1f242c;
+        --surface: #232932;
+        --surface-hover: #2a313c;
+        --surface-nav: rgba(24, 28, 34, 0.78);
+        --text: #edf4f6;
+        --text-soft: #9fb2ba;
+        --text-muted: #6e818a;
+        --accent: #14b8a6;
+        --accent-deep: #2dd4bf;
+        --accent-grad: linear-gradient(135deg, #0d9488 0%, #14b8a6 55%, #06b6d4 100%);
+        --accent-grad-hover: linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #0891b2 100%);
+        --accent-pill: rgba(20, 184, 166, 0.16);
+        --shadow-sm: 0 10px 26px rgba(0, 0, 0, 0.24);
+        --shadow-md: 0 22px 54px rgba(0, 0, 0, 0.36);
+        --shadow-lg: 0 36px 96px rgba(0, 0, 0, 0.5);
+        --glow: radial-gradient(circle at 50% 40%, rgba(20, 184, 166, 0.2), rgba(6, 182, 212, 0.07) 45%, transparent 72%);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background: var(--bg);
+        color: var(--text);
+        font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        transition: background 0.35s var(--ease-out), color 0.35s var(--ease-out);
+      }
+
+      body {
+        overflow-x: hidden;
+        line-height: 1.6;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font: inherit;
+        border: none;
+        outline: none;
+        background: none;
+        color: inherit;
+        cursor: pointer;
+      }
+
+      button:focus-visible,
+      a:focus-visible {
+        box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.35);
+      }
+
+      /* Scroll progress hairline */
+      .scroll-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 2.5px;
+        width: 100%;
+        transform-origin: left center;
+        transform: scaleX(0);
+        background: var(--accent-grad);
+        z-index: 100;
+        pointer-events: none;
+      }
+
+      /* Navigation */
+      .nav-wrap {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        background: var(--surface-nav);
+        transition: background 0.35s var(--ease-out);
+      }
+
+      .nav {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 16px 28px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+
+      .brand-icon {
+        width: 26px;
+        height: 26px;
+        display: block;
+      }
+
+      .brand-wordmark {
+        height: 20px;
+        width: auto;
+        display: block;
+      }
+
+      .logo-for-dark {
+        display: none;
+      }
+
+      html.dark .logo-for-light {
+        display: none;
+      }
+
+      html.dark .logo-for-dark {
+        display: block;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--text-soft);
+      }
+
+      .nav-links a {
+        transition: color 0.2s ease;
+      }
+
+      .nav-links a:hover {
+        color: var(--accent);
+      }
+
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      /* Buttons (no outlines, soft tonal fills & teal gradient) */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 11px 22px;
+        border-radius: 999px;
+        font-size: 14px;
+        font-weight: 600;
+        transition: transform 0.25s var(--ease-out), background 0.25s ease, box-shadow 0.25s ease, opacity 0.2s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .btn:active {
+        transform: translateY(0);
+      }
+
+      .btn-primary {
+        background: var(--accent-grad);
+        color: #ffffff;
+        box-shadow: 0 10px 28px rgba(13, 148, 136, 0.28);
+      }
+
+      .btn-primary:hover {
+        background: var(--accent-grad-hover);
+        box-shadow: 0 14px 34px rgba(13, 148, 136, 0.36);
+      }
+
+      .btn-soft {
+        background: var(--surface);
+        color: var(--text);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .btn-soft:hover {
+        background: var(--surface-hover);
+      }
+
+      .btn-sm {
+        padding: 8px 16px;
+        font-size: 13px;
+      }
+
+      .btn-icon {
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        border-radius: 999px;
+        background: var(--surface);
+        color: var(--text-soft);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .btn-icon:hover {
+        background: var(--surface-hover);
+        color: var(--accent);
+      }
+
+      .container {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 28px;
+      }
+
+      /* Hero */
+      .hero {
+        position: relative;
+        padding: 78px 0 72px;
+        text-align: center;
+      }
+
+      .hero-aura {
+        position: absolute;
+        inset: -120px 0 auto 0;
+        height: 680px;
+        background: var(--glow);
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .hero-inner {
+        position: relative;
+        z-index: 1;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: var(--accent-pill);
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        margin-bottom: 22px;
+      }
+
+      .pill-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+
+      .hero h1 {
+        font-size: clamp(36px, 5.4vw, 62px);
+        font-weight: 800;
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+        max-width: 760px;
+        margin: 0 auto 20px;
+      }
+
+      .gradient-text {
+        background: var(--accent-grad);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .hero p {
+        font-size: clamp(16px, 1.8vw, 19px);
+        color: var(--text-soft);
+        max-width: 600px;
+        margin: 0 auto 34px;
+      }
+
+      .hero-cta {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 54px;
+      }
+
+      /* Studio Preview Showcase */
+      .showcase-wrap {
+        max-width: 1020px;
+        margin: 0 auto;
+      }
+
+      .showcase-frame {
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        background: var(--surface);
+        box-shadow: var(--shadow-lg);
+        transition: transform 0.6s var(--ease-out), box-shadow 0.4s ease;
+      }
+
+      .showcase-frame img {
+        width: 100%;
+        height: auto;
+        display: block;
+        transition: opacity 0.35s ease;
+      }
+
+      .showcase-tabs {
+        display: inline-flex;
+        gap: 6px;
+        padding: 5px;
+        border-radius: 999px;
+        background: var(--bg-soft);
+        margin-top: 20px;
+      }
+
+      .showcase-tab {
+        padding: 7px 16px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-soft);
+        transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+      }
+
+      .showcase-tab.active {
+        background: var(--surface-hover);
+        color: var(--text);
+        box-shadow: var(--shadow-sm);
+      }
+
+      /* Sections */
+      section {
+        padding: 88px 0;
+      }
+
+      .section-head {
+        text-align: center;
+        max-width: 620px;
+        margin: 0 auto 56px;
+      }
+
+      .section-eyebrow {
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        margin-bottom: 10px;
+      }
+
+      .section-head h2 {
+        font-size: clamp(28px, 3.6vw, 40px);
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        line-height: 1.15;
+        margin-bottom: 14px;
+      }
+
+      .section-head p {
+        font-size: 16px;
+        color: var(--text-soft);
+      }
+
+      /* Borderless Feature Cards */
+      .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .feature-card {
+        background: var(--surface);
+        border-radius: var(--radius-md);
+        padding: 28px;
+        box-shadow: var(--shadow-sm);
+        transition: transform 0.35s var(--ease-out), background 0.25s ease, box-shadow 0.35s ease;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-5px);
+        background: var(--surface-hover);
+        box-shadow: var(--shadow-md);
+      }
+
+      .feature-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 13px;
+        background: var(--accent-pill);
+        color: var(--accent);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 18px;
+      }
+
+      .feature-card h3 {
+        font-size: 17px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        letter-spacing: -0.01em;
+      }
+
+      .feature-card p {
+        font-size: 14px;
+        color: var(--text-soft);
+        line-height: 1.62;
+      }
+
+      /* Workflow & Interactive 4x4 Keypad Section */
+      .workflow-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+        gap: 44px;
+        align-items: center;
+      }
+
+      .workflow-copy h2 {
+        font-size: clamp(26px, 3.2vw, 36px);
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        line-height: 1.16;
+        margin-bottom: 16px;
+      }
+
+      .workflow-copy p {
+        font-size: 15.5px;
+        color: var(--text-soft);
+        margin-bottom: 24px;
+      }
+
+      .workflow-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .workflow-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        font-size: 14.5px;
+        color: var(--text-soft);
+      }
+
+      .workflow-bullet {
+        width: 24px;
+        height: 24px;
+        border-radius: 8px;
+        background: var(--accent-pill);
+        color: var(--accent);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+
+      .keypad-panel {
+        background: var(--surface);
+        border-radius: var(--radius-lg);
+        padding: 26px;
+        box-shadow: var(--shadow-md);
+      }
+
+      .keypad-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 16px;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--text-soft);
+      }
+
+      .keypad-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .keycap {
+        background: var(--bg-soft);
+        border-radius: 14px;
+        padding: 14px 10px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        transition: transform 0.22s var(--ease-out), background 0.22s ease, box-shadow 0.22s ease, color 0.22s ease;
+      }
+
+      .keycap:hover,
+      .keycap.active {
+        transform: translateY(-3px);
+        background: var(--accent-grad);
+        color: #ffffff;
+        box-shadow: 0 12px 24px rgba(13, 148, 136, 0.28);
+      }
+
+      .keycap .k-key {
+        font-size: 11px;
+        font-weight: 800;
+        opacity: 0.65;
+        letter-spacing: 0.04em;
+      }
+
+      .keycap .k-label {
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .keycap.muted {
+        opacity: 0.55;
+      }
+
+      .keycap.muted:hover {
+        opacity: 1;
+      }
+
+      .keypad-detail {
+        margin-top: 16px;
+        padding: 13px 16px;
+        border-radius: 14px;
+        background: var(--bg-soft);
+        font-size: 13.5px;
+        color: var(--text-soft);
+        min-height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .keypad-detail strong {
+        color: var(--text);
+      }
+
+      /* Metrics Strip */
+      .metrics-strip {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .metric-card {
+        background: var(--surface);
+        border-radius: var(--radius-md);
+        padding: 26px 22px;
+        text-align: center;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .metric-value {
+        font-size: 30px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        margin-bottom: 4px;
+      }
+
+      .metric-label {
+        font-size: 13px;
+        color: var(--text-soft);
+      }
+
+      /* Download Section */
+      .download-panel {
+        background: var(--surface);
+        border-radius: var(--radius-lg);
+        padding: 52px 40px;
+        box-shadow: var(--shadow-md);
+        text-align: center;
+      }
+
+      .download-panel h2 {
+        font-size: clamp(26px, 3.4vw, 38px);
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        margin-bottom: 12px;
+      }
+
+      .download-panel > p {
+        font-size: 15.5px;
+        color: var(--text-soft);
+        max-width: 540px;
+        margin: 0 auto 34px;
+      }
+
+      .download-cards {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+        max-width: 960px;
+        margin: 0 auto 24px;
+      }
+
+      .beta-disclaimer {
+        max-width: 780px;
+        margin: 26px auto 0;
+        padding: 16px 20px;
+        border-radius: var(--radius-sm);
+        background: var(--bg-soft);
+        font-size: 12.5px;
+        line-height: 1.6;
+        color: var(--text-soft);
+        text-align: left;
+      }
+
+      .beta-disclaimer strong {
+        color: var(--text);
+      }
+
+      .dl-card {
+        background: var(--bg-soft);
+        border-radius: var(--radius-md);
+        padding: 26px 24px;
+        text-align: left;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        transition: transform 0.3s var(--ease-out), background 0.25s ease;
+      }
+
+      .dl-card:hover {
+        transform: translateY(-4px);
+        background: var(--surface-hover);
+      }
+
+      .dl-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 17px;
+        font-weight: 700;
+      }
+
+      .dl-badge {
+        font-size: 11px;
+        font-weight: 700;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: var(--accent-pill);
+        color: var(--accent);
+      }
+
+      .dl-card p {
+        font-size: 13.5px;
+        color: var(--text-soft);
+      }
+
+      .dl-links {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 4px;
+      }
+
+      .dl-note {
+        font-size: 13px;
+        color: var(--text-muted);
+      }
+
+      .dl-note a {
+        color: var(--accent);
+        font-weight: 600;
+      }
+
+      /* Footer */
+      footer {
+        padding: 40px 0 56px;
+        color: var(--text-muted);
+        font-size: 13px;
+      }
+
+      .footer-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .footer-links {
+        display: flex;
+        gap: 22px;
+      }
+
+      .footer-links a:hover {
+        color: var(--accent);
+      }
+
+      /* Scroll Reveal Animations */
+      [data-reveal] {
+        opacity: 0;
+        transform: translateY(22px);
+        transition: opacity 0.72s var(--ease-out), transform 0.72s var(--ease-out);
+      }
+
+      [data-reveal].is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      [data-delay="1"] {
+        transition-delay: 0.06s;
+      }
+      [data-delay="2"] {
+        transition-delay: 0.12s;
+      }
+      [data-delay="3"] {
+        transition-delay: 0.18s;
+      }
+      [data-delay="4"] {
+        transition-delay: 0.24s;
+      }
+      [data-delay="5"] {
+        transition-delay: 0.3s;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        [data-reveal] {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+      }
+
+      @media (max-width: 900px) {
+        .feature-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .workflow-grid,
+        .download-cards {
+          grid-template-columns: 1fr;
+        }
+        .metrics-strip {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .nav-links {
+          display: none;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .nav {
+          padding: 12px 16px;
+          gap: 10px;
+        }
+        .brand-wordmark {
+          height: 16px;
+        }
+        .feature-grid {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          padding: 48px 0 44px;
+        }
+        section {
+          padding: 58px 0;
+        }
+        .download-panel {
+          padding: 34px 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <header class="nav-wrap">
+      <nav class="nav" aria-label="Primary">
+        <a href="#top" class="brand" aria-label="SketchToolZ Home">
+          <img src="./assets/icon-light.svg" alt="" class="brand-icon logo-for-light" />
+          <img src="./assets/icon-dark.svg" alt="" class="brand-icon logo-for-dark" />
+          <img src="./assets/logo-light.svg" alt="SketchToolZ" class="brand-wordmark logo-for-light" />
+          <img src="./assets/logo-dark.svg" alt="SketchToolZ" class="brand-wordmark logo-for-dark" />
+        </a>
+
+        <div class="nav-links">
+          <a href="#features">Features</a>
+          <a href="#workflow">Workflow</a>
+          <a href="#download">Download</a>
+          <a href="https://github.com/greenmachine25/SketchtoolZ-releases/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        </div>
+
+        <div class="nav-actions">
+          <button
+            type="button"
+            class="btn btn-icon"
+            id="themeToggle"
+            aria-label="Toggle light or dark theme"
+            title="Switch Theme"
+          >
+            <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+          <a href="#download" class="btn btn-primary btn-sm">Download</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="hero-aura" aria-hidden="true"></div>
+        <div class="container hero-inner">
+          <div class="pill" data-reveal>
+            <span class="pill-dot"></span>
+            <span>Public Beta · Windows, Linux &amp; Android</span>
+          </div>
+
+          <h1 data-reveal>
+            Fast, lightweight illustration <span class="gradient-text">built for flow.</span>
+          </h1>
+
+          <p data-reveal data-delay="1">
+            Engineered for instant responsiveness. Draw on sparse tiled canvases up to 100,000 px with
+            silky stroke stabilization, rich textured brushes, layer folders, pixel art tools, and zero telemetry.
+          </p>
+
+          <div class="hero-cta" data-reveal data-delay="2">
+            <a href="#download" class="btn btn-primary">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              Download Latest Beta
+            </a>
+            <a
+              href="https://github.com/greenmachine25/SketchtoolZ-releases/releases"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-soft"
+            >
+              Browse Releases
+            </a>
+          </div>
+
+          <div class="showcase-wrap" data-reveal data-delay="4">
+            <div class="showcase-frame" id="heroFrame">
+              <img
+                id="showcaseImg"
+                src="./assets/studio-workspace.png"
+                alt="SketchToolZ studio workspace showing tools, color wheel, and layer folders"
+              />
+            </div>
+            <div class="showcase-tabs" role="tablist" aria-label="Workspace previews">
+              <button type="button" class="showcase-tab active" data-src="./assets/studio-workspace.png" role="tab" aria-selected="true">
+                Workspace &amp; Folders
+              </button>
+              <button type="button" class="showcase-tab" data-src="./assets/studio-selections.png" role="tab" aria-selected="false">
+                Selections, Gradients &amp; Zoom Handle
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Metrics Strip -->
+      <section style="padding: 24px 0 40px">
+        <div class="container">
+          <div class="metrics-strip">
+            <div class="metric-card" data-reveal>
+              <div class="metric-value gradient-text">100K px</div>
+              <div class="metric-label">Sparse tiled canvas limit</div>
+            </div>
+            <div class="metric-card" data-reveal data-delay="1">
+              <div class="metric-value gradient-text">S-1 to S-7</div>
+              <div class="metric-label">Catch-up stroke stabilizer</div>
+            </div>
+            <div class="metric-card" data-reveal data-delay="2">
+              <div class="metric-value gradient-text">11 Modes</div>
+              <div class="metric-label">W3C-accurate layer blending</div>
+            </div>
+            <div class="metric-card" data-reveal data-delay="3">
+              <div class="metric-value gradient-text">0 Tracking</div>
+              <div class="metric-label">Offline by default</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Core Features -->
+      <section id="features">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <div class="section-eyebrow">Capabilities</div>
+            <h2>Everything you need to sketch, ink, and paint without clutter.</h2>
+            <p>
+              Designed to stay quiet and responsive so your pen always feels directly connected to the canvas.
+            </p>
+          </div>
+
+          <div class="feature-grid">
+            <article class="feature-card" data-reveal>
+              <div class="feature-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                  <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                  <path d="M2 2l7.586 7.586"></path>
+                </svg>
+              </div>
+              <h3>Natural Brushes &amp; Pixel Art</h3>
+              <p>
+                Smooth inks, pencils, watercolor, blenders, and 30 built-in tip shapes with pen direction, turn,
+                glazed and buildup modes, and full-contrast paper textures. Switch to Pixel Art for binary lines,
+                pixel-perfect 1px, and ordered dithering.
+              </p>
+            </article>
+
+            <article class="feature-card" data-reveal data-delay="1">
+              <div class="feature-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                  <polyline points="2 17 12 22 22 17"></polyline>
+                  <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+              </div>
+              <h3>Layer Folders &amp; Multi-Select</h3>
+              <p>
+                Organize artwork into nested folders, group layers with Ctrl+G, and use Ctrl or Shift click to
+                multi-select, drag, reorder, or move multiple layers together. Full multi-layer .psd and .sktz support.
+              </p>
+            </article>
+
+            <article class="feature-card" data-reveal data-delay="2">
+              <div class="feature-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 3a2 2 0 0 0-2 2"></path>
+                  <path d="M19 3a2 2 0 0 1 2 2"></path>
+                  <path d="M21 19a2 2 0 0 1-2 2"></path>
+                  <path d="M5 21a2 2 0 0 1-2-2"></path>
+                  <path d="M9 3h1"></path>
+                  <path d="M9 21h1"></path>
+                  <path d="M14 3h1"></path>
+                  <path d="M14 21h1"></path>
+                  <path d="M3 9v1"></path>
+                  <path d="M21 9v1"></path>
+                  <path d="M3 14v1"></path>
+                  <path d="M21 14v1"></path>
+                </svg>
+              </div>
+              <h3>Selections, Gradients &amp; Warp</h3>
+              <p>
+                Freehand Lasso, Magic Wand, Erode and Dilate, Selection Invert, selection-clipped Linear and Radial
+                gradients, plus Free Transform, Perspective, Bicubic Mesh, and Liquify Warp sculpting.
+              </p>
+            </article>
+
+            <article class="feature-card" data-reveal data-delay="3">
+              <div class="feature-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                  <path d="M9 3v18"></path>
+                  <path d="M15 3v18"></path>
+                  <path d="M3 9h18"></path>
+                  <path d="M3 15h18"></path>
+                </svg>
+              </div>
+              <h3>Seam-Free Sparse Engine</h3>
+              <p>
+                Only painted 256x256 tiles allocate memory and empty tiles prune automatically. Seam-free viewport
+                stitching keeps large 8K+ illustrations crisp and fast without faint tile lines.
+              </p>
+            </article>
+
+            <article class="feature-card" data-reveal data-delay="4">
+              <div class="feature-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 22l1-1h3l9-9"></path>
+                  <path d="M3 21v-3l9-9"></path>
+                  <path d="M15 6l3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4z"></path>
+                </svg>
+              </div>
+              <h3>Universal Stylus &amp; Hardware Tuning</h3>
+              <p>
+                Tuned for Windows Ink, WinTab, Linux Wayland and X11/XWayland, Android S-Pen and USI styluses, and
+                touchscreens. Includes Auto, GPU, and CPU performance modes, custom pressure curves, and pinch-inward zoom reset.
+              </p>
+            </article>
+
+            <article class="feature-card" data-reveal data-delay="5">
+              <div class="feature-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+              </div>
+              <h3>Offline First &amp; Personal</h3>
+              <p>
+                Bundled fonts and zero background network calls keep your studio completely local. Set your own project
+                save folder, open recent files on startup, and check for updates only when you choose.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Workflow & Interactive Keypad -->
+      <section id="workflow">
+        <div class="container">
+          <div class="workflow-grid">
+            <div class="workflow-copy" data-reveal>
+              <div class="section-eyebrow">One-Handed Speed</div>
+              <h2>Spring-loaded shortcuts and a rebindable 4x4 tool grid.</h2>
+              <p>
+                Tap any shortcut key to switch tools permanently, or hold it down, draw or erase, and release to spring
+                right back to your previous brush. Double-tap any slot in the app to rebind it to your favorite key.
+              </p>
+              <ul class="workflow-list">
+                <li>
+                  <span class="workflow-bullet">✓</span>
+                  <span><strong>Movable UI docks:</strong> Place tools and layers on the left, right, or split sides and keep your layout saved automatically.</span>
+                </li>
+                <li>
+                  <span class="workflow-bullet">✓</span>
+                  <span><strong>Smart zoom navigation:</strong> Drag the right-edge magnifying glass handle up or down, hold Alt and drag your pen, or pinch inward on touch to fit the canvas.</span>
+                </li>
+                <li>
+                  <span class="workflow-bullet">✓</span>
+                  <span><strong>Instant startup flow:</strong> Jump straight into canvas presets, reopen recent artwork, or save directly into your custom project folder.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="keypad-panel" data-reveal data-delay="2">
+              <div class="keypad-header">
+                <span>Default Digital Art Keypad</span>
+                <span style="color: var(--accent)">Hover or tap a key</span>
+              </div>
+              <div class="keypad-grid" id="keypadGrid">
+                <button type="button" class="keycap" data-info="Oil Bristle: Rich painterly bristle brush with wet color mixing."><span class="k-key">1</span><span class="k-label">Oil</span></button>
+                <button type="button" class="keycap" data-info="Z-Pen: Crisp manga inking pen with responsive pressure taper."><span class="k-key">2</span><span class="k-label">Z-Pen</span></button>
+                <button type="button" class="keycap" data-info="Rough Sketch: Textured organic sketching tool for loose thumbnails."><span class="k-key">3</span><span class="k-label">Rough</span></button>
+                <button type="button" class="keycap" data-info="Watercolor: Soft wet-edge pigment wash with smooth blending."><span class="k-key">4</span><span class="k-label">Water</span></button>
+
+                <button type="button" class="keycap active" data-info="Magic Wand (Q): Contiguous selection with tolerance, All Layers, Shift Add, and Alt Subtract."><span class="k-key">Q</span><span class="k-label">Wand</span></button>
+                <button type="button" class="keycap" data-info="Wet Blender: Smooth directional pigment mixing and edge softening."><span class="k-key">W</span><span class="k-label">Blender</span></button>
+                <button type="button" class="keycap" data-info="Hard Eraser (E): Clean eraser with spring-loaded hold-to-erase support."><span class="k-key">E</span><span class="k-label">Eraser</span></button>
+                <button type="button" class="keycap" data-info="Soft Eraser (R): Gentle feathered erasing for subtle lighting transitions."><span class="k-key">R</span><span class="k-label">Soft Era</span></button>
+
+                <button type="button" class="keycap" data-info="Lasso Selection (A): Freehand selection with Erode, Dilate, and Invert (I)."><span class="k-key">A</span><span class="k-label">Lasso</span></button>
+                <button type="button" class="keycap" data-info="Graphite Pencil (S): Natural toothy pencil feel with tilt and pressure sensitivity."><span class="k-key">S</span><span class="k-label">Pencil</span></button>
+                <button type="button" class="keycap muted" data-info="Custom Slot (D): Click in SketchToolZ to assign any built-in or custom brush."><span class="k-key">D</span><span class="k-label">+ Add</span></button>
+                <button type="button" class="keycap" data-info="Ink Pen (F): Smooth, clean linework pen tuned for responsive stabilization."><span class="k-key">F</span><span class="k-label">Ink Pen</span></button>
+
+                <button type="button" class="keycap" data-info="Paint Bucket (Z): Selection-aware flood fill with live tolerance control."><span class="k-key">Z</span><span class="k-label">Bucket</span></button>
+                <button type="button" class="keycap muted" data-info="Custom Slot (X): Open slot ready for your custom brushes (Shift+X swaps colors)."><span class="k-key">X</span><span class="k-label">+ Add</span></button>
+                <button type="button" class="keycap" data-info="Move Tool (C): Move a single layer, multi-selected layers, a folder, or a selection."><span class="k-key">C</span><span class="k-label">Move</span></button>
+                <button type="button" class="keycap muted" data-info="Custom Slot (V): Open slot ready for your favorite brush or scatter tool."><span class="k-key">V</span><span class="k-label">+ Add</span></button>
+              </div>
+              <div class="keypad-detail" id="keypadDetail">
+                <span><strong>Magic Wand (Q):</strong> Contiguous selection with tolerance, All Layers, Shift Add, and Alt Subtract.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Download Section -->
+      <section id="download">
+        <div class="container">
+          <div class="download-panel" data-reveal>
+            <div class="section-eyebrow">Get SketchToolZ</div>
+            <h2>Ready to start drawing?</h2>
+            <p>
+              Download the beta build for Windows, Linux, or Android. Local, offline-first, and built with manual
+              one-click desktop updates from GitHub Releases.
+            </p>
+
+            <div class="download-cards">
+              <div class="dl-card">
+                <div class="dl-title">
+                  <span>Windows</span>
+                  <span class="dl-badge">64-bit .exe</span>
+                </div>
+                <p>Windows 11 and Windows 10 installer with Windows Ink, WinTab profile, and one-click in-place updates.</p>
+                <div class="dl-links">
+                  <a
+                    href="https://github.com/greenmachine25/SketchtoolZ-releases/releases/latest"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-primary btn-sm"
+                  >
+                    Download Windows Setup
+                  </a>
+                </div>
+              </div>
+
+              <div class="dl-card">
+                <div class="dl-title">
+                  <span>Linux</span>
+                  <span class="dl-badge">AppImage &amp; .deb</span>
+                </div>
+                <p>Portable AppImage and Debian/Ubuntu .deb packages with Wayland and X11 stylus backend switching.</p>
+                <div class="dl-links">
+                  <a
+                    href="https://github.com/greenmachine25/SketchtoolZ-releases/releases/latest"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-primary btn-sm"
+                  >
+                    Download Linux Builds
+                  </a>
+                </div>
+              </div>
+
+              <div class="dl-card">
+                <div class="dl-title">
+                  <span>Android</span>
+                  <span class="dl-badge">Sideload .apk</span>
+                </div>
+                <p>Android 8.0+ sideloadable test APK with S-Pen and USI pressure, palm rejection, and 2-finger touch gestures.</p>
+                <div class="dl-links">
+                  <a
+                    href="https://github.com/greenmachine25/SketchtoolZ-releases/releases/latest"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-primary btn-sm"
+                  >
+                    Download Android APK
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="dl-note">
+              Looking for previous versions or release notes? Browse all builds on
+              <a href="https://github.com/greenmachine25/SketchtoolZ-releases/releases" target="_blank" rel="noopener noreferrer">
+                GitHub Releases
+              </a>.
+            </div>
+
+            <div class="beta-disclaimer">
+              <strong>Beta Software Disclaimer:</strong> SketchToolZ is currently in beta and under active development.
+              We are just trying to build a fast, quality drawing application, and we are not responsible or liable for
+              any bugs, crashes, data loss, file corruption, or other issues that may happen while using it. The software
+              is provided "as is" without warranty of any kind, so please keep backups of important artwork.
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <div class="brand">
+          <img src="./assets/icon-light.svg" alt="" class="brand-icon logo-for-light" style="width: 20px; height: 20px" />
+          <img src="./assets/icon-dark.svg" alt="" class="brand-icon logo-for-dark" style="width: 20px; height: 20px" />
+          <span>SketchToolZ by <strong>cgWorks</strong> · All Rights Reserved</span>
+        </div>
+        <div class="footer-links">
+          <a href="#features">Features</a>
+          <a href="#workflow">Workflow</a>
+          <a href="https://github.com/greenmachine25/SketchtoolZ-releases/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+          <a href="https://github.com/greenmachine25/SketchtoolZ-releases" target="_blank" rel="noopener noreferrer">Release Hub</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var html = document.documentElement;
+        var toggleBtn = document.getElementById('themeToggle');
+        var sunIcon = document.getElementById('themeIconSun');
+        var moonIcon = document.getElementById('themeIconMoon');
+
+        function applyTheme(mode) {
+          var isDark = mode === 'dark';
+          html.classList.toggle('dark', isDark);
+          html.classList.toggle('light', !isDark);
+          if (sunIcon) sunIcon.style.display = isDark ? 'block' : 'none';
+          if (moonIcon) moonIcon.style.display = isDark ? 'none' : 'block';
+          try {
+            localStorage.setItem('stz_site_theme', mode);
+          } catch (e) {}
+        }
+
+        try {
+          var saved = localStorage.getItem('stz_site_theme');
+          if (saved === 'dark' || saved === 'light') {
+            applyTheme(saved);
+          } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            applyTheme('dark');
+          }
+        } catch (e) {}
+
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', function () {
+            applyTheme(html.classList.contains('dark') ? 'light' : 'dark');
+          });
+        }
+
+        // Scroll progress hairline + subtle hero preview parallax
+        var progressBar = document.getElementById('scrollProgress');
+        var heroFrame = document.getElementById('heroFrame');
+        var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function onScroll() {
+          var maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          var pct = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+          if (progressBar) {
+            progressBar.style.transform = 'scaleX(' + pct.toFixed(4) + ')';
+          }
+          if (heroFrame && !reduceMotion && window.scrollY < 700) {
+            heroFrame.style.transform = 'translateY(' + (window.scrollY * -0.025).toFixed(1) + 'px)';
+          }
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        // Subtle scroll reveal observer
+        var revealNodes = document.querySelectorAll('[data-reveal]');
+        if (!reduceMotion && 'IntersectionObserver' in window) {
+          var observer = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+          );
+          revealNodes.forEach(function (node) {
+            observer.observe(node);
+          });
+        } else {
+          revealNodes.forEach(function (node) {
+            node.classList.add('is-visible');
+          });
+        }
+
+        // Showcase preview switcher
+        var showcaseImg = document.getElementById('showcaseImg');
+        var tabs = document.querySelectorAll('.showcase-tab');
+        tabs.forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            var nextSrc = tab.getAttribute('data-src');
+            if (!nextSrc || !showcaseImg) return;
+            tabs.forEach(function (t) {
+              t.classList.remove('active');
+              t.setAttribute('aria-selected', 'false');
+            });
+            tab.classList.add('active');
+            tab.setAttribute('aria-selected', 'true');
+            showcaseImg.style.opacity = '0.35';
+            setTimeout(function () {
+              showcaseImg.src = nextSrc;
+              showcaseImg.style.opacity = '1';
+            }, 130);
+          });
+        });
+
+        // Interactive 4x4 keypad preview
+        var keycaps = document.querySelectorAll('.keycap');
+        var keypadDetail = document.getElementById('keypadDetail');
+        function activateKey(btn) {
+          keycaps.forEach(function (k) {
+            k.classList.remove('active');
+          });
+          btn.classList.add('active');
+          var info = btn.getAttribute('data-info') || '';
+          var colonIdx = info.indexOf(':');
+          if (keypadDetail) {
+            keypadDetail.textContent = '';
+            var span = document.createElement('span');
+            if (colonIdx > 0) {
+              var strong = document.createElement('strong');
+              strong.textContent = info.slice(0, colonIdx + 1);
+              span.appendChild(strong);
+              span.appendChild(document.createTextNode(info.slice(colonIdx + 1)));
+            } else {
+              span.textContent = info;
+            }
+            keypadDetail.appendChild(span);
+          }
+        }
+        keycaps.forEach(function (btn) {
+          btn.addEventListener('mouseenter', function () {
+            activateKey(btn);
+          });
+          btn.addEventListener('click', function () {
+            activateKey(btn);
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
