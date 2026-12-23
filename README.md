@@ -43,7 +43,7 @@ Grab the latest installers and packages from the **[Releases](https://github.com
 
 | Platform | File | Notes |
 | :--- | :--- | :--- |
-| **Windows (64-bit)** | `SketchtoolZ-Setup-<version>.exe` | Windows 10/11 installer with one-click in-app updates via **Check for Updates**. |
+| **Windows (64-bit)** | `SketchtoolZ-<version>-win-x64-setup.exe` | Windows 10/11 installer with one-click in-app updates via **Check for Updates**. |
 | **Linux (x86_64)** | `.AppImage` / `.deb` | Portable AppImage and Debian/Ubuntu package with Wayland and X11 stylus switching. |
 | **Android (8.0+)** | `SketchtoolZ-<version>-android-sideload.apk` | Sideloadable test APK (enable *Install unknown apps* on your device). |
 
