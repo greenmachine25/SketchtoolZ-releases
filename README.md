@@ -51,27 +51,27 @@ Grab the latest installers and packages from the **[Releases](https://github.com
 
 ## Features
 
-- **Sparse Tiled Canvas Engine**: Supports canvases up to `100,000 x 100,000 px`, allocates memory only for painted 256x256 tiles, prunes empty tiles automatically, and uses seam-free viewport stitching for crisp rendering at every zoom and rotation angle.
-- **Custom Brush & Texture Engine**:
-  - 30 built-in tip shapes with independent width, height, base angle, pen direction (`Fixed`, `Follow Stroke`, `Initial`, `Stylus Tilt`, `Random`), incremental pen turn, flip X/Y jitter, start taper, and custom PNG tip and texture uploads.
-  - Full-contrast paper and surface textures (`Height`, `Multiply`, `Subtract`) with scale, depth, contrast, angle, spacing, jitter, canvas-lock, and stroke-ribbon alignment.
-  - Both **Glazed** (even stroke opacity cap) and **Buildup** modes, wet-mix blending, smudge, scatter brushes, and live pressure curves for size, opacity, and flow/density.
-- **Accurate Stroke Stabilizer**:
-  - `0-15` responsive smoothing and `S-1` to `S-7` catch-up S-curve stabilization, time-normalized across 60Hz, 120Hz, and 240Hz+ styluses.
+- **Fast on Huge Canvases**: Draw on canvases up to `100,000 x 100,000 px` while only using memory where you actually paint, keeping large 4K and 8K pieces quick and smooth at every zoom and rotation angle.
+- **Customizable Brushes & Paper Textures**:
+  - 30 built-in brush tip shapes with width, height, angle, pen direction (`Fixed`, `Follow Stroke`, `Initial`, `Stylus Tilt`, `Random`), pen turn, flip jitter, start taper, and custom PNG tip and texture uploads.
+  - Paper and surface textures (`Height`, `Multiply`, `Subtract`) with scale, depth, contrast, angle, spacing, jitter, and canvas-lock or brush-shape alignment.
+  - Both **Glazed** (smooth, even opacity) and **Buildup** modes, wet-mix blending, smudge, scatter brushes, and custom pressure curves.
+- **Smooth Line Stabilizer**:
+  - Levels `0-15` for everyday smoothing and `S-1` to `S-7` for extra-smooth inking and linework, feeling consistent across 60Hz, 120Hz, and 240Hz+ pens.
 - **Dedicated Pixel Art Workspace**:
-  - Binary Bresenham pixel brushes, Pixel-Perfect 1px mode, Bayer 25%/75% and Checker 50% dithering, and pixel shading tools.
-- **Multi-Layer Workflow & Folders**:
-  - Nested layer folders (`Ctrl+G` to group, `Ctrl+Shift+G` to ungroup, flatten folder, drag-and-drop nesting), `Ctrl` and `Shift` multi-select layers, 11 W3C-accurate blend modes, Alpha Lock, Clipping Masks, and tile-diff Undo/Redo.
+  - Crisp pixel brushes, clean 1px pixel-perfect lines, retro dithering patterns (Bayer 25%/75% and Checker 50%), and pixel shading tools.
+- **Layers & Folders**:
+  - Nested layer folders (`Ctrl+G` to group, `Ctrl+Shift+G` to ungroup, flatten folder, drag-and-drop), `Ctrl` and `Shift` multi-select layers, 11 layer blend modes, Alpha Lock, Clipping Masks, and Undo/Redo.
 - **Selections, Gradients, Effects & Transforms**:
-  - **Lasso (`A`)**, **Magic Wand (`Q`)**, and **Mask Pen (`M`)** with `Tolerance`, `All Layers`, `Shift` Add / `Alt` Subtract, **Erode & Dilate**, **Select All (`Ctrl+A`)**, and **Invert (`I`)**.
-  - **Paint Bucket (`Z`)**, selection-clipped **Linear & Radial Gradients (`G`)**, **Move (`C`)**, **Gradient Map**, **Hue/Levels**, and **Outline** effects.
-  - **Free Transform (`Ctrl+T`)**, **Perspective**, **Bicubic Mesh**, and **Liquify Warp** sculpting.
-- **Universal Stylus, Touch & Hardware Acceleration**:
-  - Tuned for Windows Ink, WinTab, Linux Wayland and X11/XWayland, and Android S-Pen/USI pens with pressure, tilt, twist, palm rejection, and 2-finger pinch/pan/rotate.
-  - Selectable **Auto**, **GPU Assisted**, and **CPU Software** performance modes to match your device's hardware cleanly.
-- **Project Formats & Offline Privacy**:
-  - Native `.sktz` projects, multi-layer `.psd` Open/Save (preserving layer folders), PNG, JPG, WEBP, BMP, and local crash recovery.
-  - 100% offline by default with zero telemetry or tracking. Network access is only used when you manually click **Check for Updates**.
+  - **Lasso (`A`)**, **Magic Wand (`Q`)**, and **Mask Pen (`M`)** with Tolerance, All Layers, `Shift` Add / `Alt` Subtract, shrink and expand, Select All (`Ctrl+A`), and Invert (`I`).
+  - **Paint Bucket (`Z`)**, **Linear & Radial Gradients (`G`)**, **Move (`C`)**, **Gradient Map**, **Hue/Levels**, and **Outline** effects.
+  - **Free Transform (`Ctrl+T`)**, **Perspective**, **Mesh**, and **Liquify Warp** tools.
+- **Drawing Tablets, Touch & Performance Modes**:
+  - Works smoothly with Wacom, Huion, XP-Pen, Windows Ink, Linux tablets, and Android S-Pen and USI pens with pressure, tilt, twist, palm rejection, and 2-finger pinch/pan/rotate.
+  - Switch between **Auto**, **GPU Assisted**, and **CPU Software** performance modes to best match your device.
+- **File Formats & Offline Privacy**:
+  - Save native `.sktz` projects, open and save multi-layer `.psd` files (including folders), export PNG, JPG, WEBP, and BMP, with automatic local crash recovery.
+  - 100% offline by default with no accounts or tracking. Updates only check when you manually click **Check for Updates**.
 
 <div align="center">
   <img src="./docs/assets/studio-selections.png" alt="SketchtoolZ Selections, Gradients, and Zoom Handle" width="900" />
