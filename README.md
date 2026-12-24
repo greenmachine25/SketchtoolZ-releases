@@ -5,7 +5,7 @@
     <img alt="SketchtoolZ" src="./docs/assets/logo-light.svg" height="56" />
   </picture>
 
-  <p><strong>Lightweight, high-responsiveness digital illustration and pixel art studio for Windows, Linux, and Android.</strong></p>
+  <p><strong>Lightweight, high-responsiveness digital illustration, animation, and pixel art studio for Windows, Linux, and Android.</strong></p>
 
   <p>
     <a href="https://github.com/greenmachine25/SketchtoolZ-releases/releases/latest">
@@ -26,8 +26,6 @@
     ·
     <a href="#beta-disclaimer">Beta Disclaimer</a>
   </p>
-
-  <img src="./docs/assets/studio-workspace.png" alt="SketchtoolZ Studio Workspace" width="900" />
 </div>
 
 > [!NOTE]
@@ -43,39 +41,42 @@ Grab the latest installers and packages from the **[Releases](https://github.com
 
 | Platform | File | Notes |
 | :--- | :--- | :--- |
-| **Windows (64-bit)** | `SketchtoolZ-<version>-win-x64-setup.exe` | Windows 10/11 installer with one-click in-app updates via **Check for Updates**. |
+| **Windows (64-bit)** | `SketchtoolZ-<version>-win-x64-setup.exe` | Windows 10/11 installer with background update indicator dot and one-click in-place updates. |
 | **Linux (x86_64)** | `.AppImage` / `.deb` | Portable AppImage and Debian/Ubuntu package with Wayland and X11 stylus switching. |
-| **Android (8.0+)** | `SketchtoolZ-<version>-android-sideload.apk` | Sideloadable test APK (enable *Install unknown apps* on your device). |
+| **Android (8.0+)** | `SketchtoolZ-<version>-android-sideload.apk` | Desktop-optimized APK for Android laptops, ChromeOS, DeX, and tablets with visible hardware mouse cursor, keyboard shortcuts, and S-Pen/USI stylus support. |
 
 ---
 
 ## Features
 
 - **Fast on Huge Canvases**: Draw on canvases up to `100,000 x 100,000 px` while only using memory where you actually paint, keeping large 4K and 8K pieces quick and smooth at every zoom and rotation angle.
-- **Customizable Brushes & Paper Textures**:
-  - 30 built-in brush tip shapes with width, height, angle, pen direction (`Fixed`, `Follow Stroke`, `Initial`, `Stylus Tilt`, `Random`), pen turn, flip jitter, start taper, and custom PNG tip and texture uploads.
-  - Paper and surface textures (`Height`, `Multiply`, `Subtract`) with scale, depth, contrast, angle, spacing, jitter, and canvas-lock or brush-shape alignment.
-  - Both **Glazed** (smooth, even opacity) and **Buildup** modes, wet-mix blending, smudge, scatter brushes, and custom pressure curves.
-- **Smooth Line Stabilizer**:
-  - Levels `0-15` for everyday smoothing and `S-1` to `S-7` for extra-smooth inking and linework, feeling consistent across 60Hz, 120Hz, and 240Hz+ pens.
-- **Dedicated Pixel Art Workspace**:
-  - Crisp pixel brushes, clean 1px pixel-perfect lines, retro dithering patterns (Bayer 25%/75% and Checker 50%), and pixel shading tools.
-- **Layers & Folders**:
-  - Nested layer folders (`Ctrl+G` to group, `Ctrl+Shift+G` to ungroup, flatten folder, drag-and-drop), `Ctrl` and `Shift` multi-select layers, 11 layer blend modes, Alpha Lock, Clipping Masks, and Undo/Redo.
-- **Selections, Gradients, Effects & Transforms**:
-  - **Lasso (`A`)**, **Magic Wand (`Q`)**, and **Mask Pen (`M`)** with Tolerance, All Layers, `Shift` Add / `Alt` Subtract, shrink and expand, Select All (`Ctrl+A`), and Invert (`I`).
-  - **Paint Bucket (`Z`)**, **Linear & Radial Gradients (`G`)**, **Move (`C`)**, **Gradient Map**, **Hue/Levels**, and **Outline** effects.
-  - **Free Transform (`Ctrl+T`)**, **Perspective**, **Mesh**, and **Liquify Warp** tools.
-- **Drawing Tablets, Touch & Performance Modes**:
-  - Works smoothly with Wacom, Huion, XP-Pen, Windows Ink, Linux tablets, and Android S-Pen and USI pens with pressure, tilt, twist, palm rejection, and 2-finger pinch/pan/rotate.
-  - Switch between **Auto**, **GPU Assisted**, and **CPU Software** performance modes to best match your device.
-- **File Formats & Offline Privacy**:
-  - Save native `.sktz` projects, open and save multi-layer `.psd` files (including folders), export PNG, JPG, WEBP, and BMP, with automatic local crash recovery.
-  - 100% offline by default with no accounts or tracking. Updates only check when you manually click **Check for Updates**.
-
-<div align="center">
-  <img src="./docs/assets/studio-selections.png" alt="SketchtoolZ Selections, Gradients, and Zoom Handle" width="900" />
-</div>
+- **Customizable Brushes & 10 Built-In Surface Textures**:
+  - 33+ built-in brushes (including **S. Pencil** on `S` and **Airbrush** on `D`), 30 tip shapes, and 10 surface textures (4 procedural + 6 CC0 scanned paper/fabric/stone surfaces) plus custom PNG tip and texture uploads.
+  - **Brush Size Preset Dots** on the slider (right-click to add/delete presets, double-click size readout to type an exact value), double-tap slider values to reset, and **Eraser Pen-Mimic** (`Use negative of current pen`).
+  - Smooth line stabilizer (`0-15` and `S-1` to `S-7` catch-up smoothing), Glazed & Buildup stroke modes, wet-mix blending, smudge, scatter brushes, Screen Eyedropper, and a curated 6-row artist palette.
+- **Animation Timeline & GIF Workflow**:
+  - Hideable bottom animation timeline (open/closed state saved per `.sktz` project) with shared layers and independent per-frame artwork, playback, FPS, and loop controls.
+  - Right-click **Onion Skin** for customizable Before/After colors, 0-5 frames each way, opacity, and tint toggle.
+  - Open animated `.gif` files directly frame-by-frame into the timeline, and export animations as **Spritesheet**, **Animated GIF**, or **Frames (.zip)**.
+- **Pro Effects & Adjustments**:
+  - **Tone Curve (RGB + Master)** with live histogram, **Color Balance** (Shadows/Midtones/Highlights), **Hue & Levels (`Ctrl+U`)**, **Gradient Map**, and **Palette Helper**.
+  - **Bloom / Glow**, **Drop Shadow**, **Gaussian Blur**, **Motion Blur**, **Radial / Zoom & Spin Blur**, **Sharpen (Unsharp Mask)**, **Layer Outline**, **Chromatic Aberration**, **Noise & Texture Library Grain**, **Halftone / Manga Screentone**, and **Color Condenser**.
+  - Check **"Apply to All Animation Frames"** in any adjustment popover to apply effects across the active layer on every frame in one Undo step.
+- **Multi-Frame Canvas Menu**:
+  - Resize Canvas (9-point anchor), Scale Canvas (Nearest Neighbor, Bilinear, Bicubic), Crop to Selection, Trim Transparent Edges, Flip H/V, Rotate 90 CW / 90 CCW / 180, Canvas Background/Paper, Grid Settings, Seamless Tiled Mode, and Canvas Info & DPI across all frames.
+- **Dedicated Pixel Art Studio**:
+  - Crisp nearest-neighbor previews on canvases `<= 256 px`, dedicated non-AA **Pixel Paint Bucket (`Z`)** with Flood Fill and Fill All + tolerance, zoomed-in integer pixel snapping for Lasso & Rectangle Select, clean 1px pixel-perfect lines, Bayer & Checker dithering, and Color Condenser.
+- **Layers, Folders & 15 Blend Modes**:
+  - Nested layer folders (`Ctrl+G` group, `Ctrl+Shift+G` ungroup, flatten, drag-and-drop) and `Ctrl`/`Shift` multi-select layers.
+  - 15 W3C blend modes (including `Hue`, `Saturation`, `Color` grayscale, and `Luminosity`) with live hover preview, plus inline per-layer Clipping and Alpha Lock icons.
+- **Selections, Gradients & Transforms**:
+  - **Lasso (`A`)**, **Rectangle Select**, **Magic Wand (`Q`)**, and **Mask Pen (`M`)** with Tolerance, All Layers, `Shift` Add / `Alt` Subtract, Erode/Dilate, Select All (`Ctrl+A`), and Invert (`I`).
+  - **Paint Bucket (`Z`)**, **Linear & Radial Gradients (`G`)**, **Move (`C`)**, **Free Transform (`Ctrl+T`)**, **Perspective**, **Mesh**, and **Liquify Warp**.
+- **Drawing Tablets, Touch & Desktop Android**:
+  - Works smoothly with Wacom, Huion, XP-Pen, Windows Ink, Linux tablets, and Android laptop/tablet S-Pen and USI styluses with pressure, tilt, twist, palm rejection, right-edge Pan (`↔`/`↕`) & Zoom drag handles, and Auto/GPU/CPU performance modes.
+- **Unified File Formats & Offline Privacy**:
+  - Unified **Open File...** for `.sktz`, multi-layer `.psd`, animated `.gif`, `.png`, `.jpg`, `.webp`, and `.bmp`, plus automatic local crash recovery.
+  - 100% offline with no accounts or tracking. Desktop checks quietly for new GitHub Releases and shows a small green indicator dot when an update is ready.
 
 ---
 
@@ -87,12 +88,14 @@ All 16 slots in the `1234 / QWER / ASDF / ZXCV` keypad support **spring-loaded s
 | :--- | :--- |
 | `1` `2` `3` `4` | Oil Bristle, Z-Pen, Rough Sketch 2B, Watercolor |
 | `Q` `W` `E` `R` | Magic Wand, Wet Blender, Hard Eraser, Soft Eraser |
-| `A` `S` `F` | Lasso Selection, Graphite Pencil, Ink Pen |
-| `Z` `C` `G` | Paint Bucket, Move Layer/Selection, Gradient |
+| `A` `S` `D` `F` | Lasso Selection, S. Pencil, Airbrush, Ink Pen |
+| `Z` `C` `G` | Paint Bucket (Px Fill in Pixel Art), Move Layer/Selection, Gradient |
 | `M` / `I` | Mask Pen / Invert Active Selection |
 | `Space` (hold) | Hand Pan |
 | `Alt` + Drag | Targeted Scrubby Zoom (Up = In, Down = Out) |
 | `Shift` / `Alt` (in Lasso or Wand) | Add (`+`) / Subtract (`-`) Selection |
+| `,` / `.` | Previous / Next Animation Frame |
+| `Ctrl+U` | Hue & Levels Adjustment |
 | `Ctrl+A` / `Ctrl+D` | Select All / Deselect |
 | `Ctrl+G` / `Ctrl+Shift+G` | Group Selected Layers into Folder / Ungroup Folder |
 | `Ctrl+T` | Free Transform / Perspective / Mesh / Liquify Warp |

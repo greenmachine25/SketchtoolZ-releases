@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SketchtoolZ - Lightweight Digital Illustration Studio</title>
+    <title>SketchtoolZ - Digital Illustration, Animation &amp; Pixel Art Studio</title>
     <meta
       name="description"
-      content="SketchtoolZ is a fast, lightweight digital drawing and pixel art app for Windows, Linux, and Android with smooth line stabilization, customizable brushes, layer folders, and drawing tablet support."
+      content="SketchtoolZ is a fast, lightweight digital illustration, frame-by-frame animation, and pixel art studio for Windows, Linux, and Android laptops and tablets."
     />
     <link rel="icon" type="image/svg+xml" href="./assets/app-icon.svg" />
     <link rel="icon" type="image/png" href="./assets/app-icon.png" />
@@ -34,6 +34,20 @@
         --radius-md: 18px;
         --radius-lg: 26px;
         --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+        /* Stylized CSS Studio UI tokens (Light) */
+        --ui-shell: #dfe5ed;
+        --ui-bar: #edf1f6;
+        --ui-panel: #e7ecf3;
+        --ui-card: #f6f8fb;
+        --ui-card-soft: #dce3ec;
+        --ui-card-active: rgba(13, 148, 136, 0.15);
+        --ui-stage: #d5dce6;
+        --ui-canvas: #ffffff;
+        --ui-border: rgba(22, 32, 38, 0.08);
+        --ui-popover: #f8fafc;
+        --ui-popover-shadow: 0 18px 40px rgba(15, 32, 42, 0.16);
+        --ui-pill-dark: #1f2933;
       }
 
       html.dark {
@@ -54,6 +68,20 @@
         --shadow-md: 0 22px 54px rgba(0, 0, 0, 0.36);
         --shadow-lg: 0 36px 96px rgba(0, 0, 0, 0.5);
         --glow: radial-gradient(circle at 50% 40%, rgba(20, 184, 166, 0.2), rgba(6, 182, 212, 0.07) 45%, transparent 72%);
+
+        /* Stylized CSS Studio UI tokens (Dark) */
+        --ui-shell: #171b22;
+        --ui-bar: #1f252e;
+        --ui-panel: #1d232c;
+        --ui-card: #262e39;
+        --ui-card-soft: #2c3542;
+        --ui-card-active: rgba(20, 184, 166, 0.2);
+        --ui-stage: #14181e;
+        --ui-canvas: #f3f6f9;
+        --ui-border: rgba(237, 244, 246, 0.08);
+        --ui-popover: #222933;
+        --ui-popover-shadow: 0 22px 48px rgba(0, 0, 0, 0.5);
+        --ui-pill-dark: #11161c;
       }
 
       * {
@@ -183,7 +211,7 @@
         gap: 10px;
       }
 
-      /* Buttons (no outlines, soft tonal fills & teal gradient) */
+      /* Buttons */
       .btn {
         display: inline-flex;
         align-items: center;
@@ -254,7 +282,7 @@
       /* Hero */
       .hero {
         position: relative;
-        padding: 78px 0 72px;
+        padding: 72px 0 68px;
         text-align: center;
       }
 
@@ -298,7 +326,7 @@
         font-weight: 800;
         line-height: 1.08;
         letter-spacing: -0.03em;
-        max-width: 760px;
+        max-width: 780px;
         margin: 0 auto 20px;
       }
 
@@ -312,7 +340,7 @@
       .hero p {
         font-size: clamp(16px, 1.8vw, 19px);
         color: var(--text-soft);
-        max-width: 600px;
+        max-width: 640px;
         margin: 0 auto 34px;
       }
 
@@ -322,28 +350,942 @@
         justify-content: center;
         gap: 12px;
         flex-wrap: wrap;
-        margin-bottom: 54px;
+        margin-bottom: 48px;
       }
 
-      /* Studio Preview Showcase */
+      /* ========================================================
+         Stylized Simplified CSS Studio UI Showcase
+         ======================================================== */
       .showcase-wrap {
         max-width: 1020px;
         margin: 0 auto;
+        text-align: left;
       }
 
       .showcase-frame {
         border-radius: var(--radius-lg);
         overflow: hidden;
-        background: var(--surface);
+        background: var(--ui-shell);
+        border: 1px solid var(--ui-border);
         box-shadow: var(--shadow-lg);
-        transition: transform 0.6s var(--ease-out), box-shadow 0.4s ease;
+        transition: transform 0.6s var(--ease-out), box-shadow 0.4s ease, background 0.35s ease;
+        user-select: none;
       }
 
-      .showcase-frame img {
+      .ui-scene {
+        display: none;
+        animation: uiFadeIn 0.28s var(--ease-out);
+      }
+
+      .ui-scene.active {
+        display: flex;
+        flex-direction: column;
+      }
+
+      @keyframes uiFadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Top Studio Bar */
+      .ui-topbar {
+        height: 44px;
+        padding: 0 14px;
+        background: var(--ui-bar);
+        border-bottom: 1px solid var(--ui-border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--text-soft);
+      }
+
+      .ui-topbar-group {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+      }
+
+      .ui-dot-brand {
+        width: 18px;
+        height: 18px;
+        border-radius: 6px;
+        background: var(--accent-grad);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 10px;
+        font-weight: 800;
+        margin-right: 4px;
+        flex-shrink: 0;
+      }
+
+      .ui-menu-pill {
+        padding: 4px 10px;
+        border-radius: 8px;
+        color: var(--text-soft);
+        white-space: nowrap;
+      }
+
+      .ui-menu-pill.active {
+        background: var(--ui-card-active);
+        color: var(--accent);
+        font-weight: 700;
+      }
+
+      .ui-stat-pill {
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--ui-card);
+        color: var(--text);
+        font-size: 11px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        white-space: nowrap;
+      }
+
+      .ui-stat-pill span {
+        color: var(--accent);
+      }
+
+      .ui-icon-btn {
+        width: 26px;
+        height: 26px;
+        border-radius: 8px;
+        background: var(--ui-card);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-soft);
+        position: relative;
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .ui-icon-btn.active {
+        background: var(--accent-grad);
+        color: #ffffff;
+      }
+
+      .ui-update-dot {
+        position: absolute;
+        top: 3px;
+        right: 3px;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #22c55e;
+        box-shadow: 0 0 0 2px var(--ui-card);
+      }
+
+      /* Studio Main 3-Column Layout */
+      .ui-body {
+        display: grid;
+        grid-template-columns: 188px minmax(0, 1fr) 186px;
+        min-height: 368px;
+      }
+
+      .ui-body.two-col {
+        grid-template-columns: 204px minmax(0, 1fr);
+      }
+
+      .ui-dock {
+        background: var(--ui-panel);
+        padding: 11px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        border-right: 1px solid var(--ui-border);
+      }
+
+      .ui-dock.right {
+        border-right: none;
+        border-left: 1px solid var(--ui-border);
+      }
+
+      .ui-box {
+        background: var(--ui-card);
+        border-radius: 12px;
+        padding: 9px;
+        border: 1px solid var(--ui-border);
+      }
+
+      .ui-box-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--text-muted);
+        margin-bottom: 7px;
+      }
+
+      /* Stylized Color Wheel + Palette */
+      .ui-color-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .ui-wheel {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: conic-gradient(
+          #ef4444,
+          #f59e0b,
+          #eab308,
+          #22c55e,
+          #06b6d4,
+          #3b82f6,
+          #8b5cf6,
+          #ec4899,
+          #ef4444
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        position: relative;
+      }
+
+      .ui-wheel-inner {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: var(--ui-card);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .ui-wheel-sv {
+        width: 22px;
+        height: 22px;
+        border-radius: 4px;
+        background: linear-gradient(135deg, #ffffff 0%, #14b8a6 55%, #0f172a 100%);
+      }
+
+      .ui-palette-meta {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        min-width: 0;
+      }
+
+      .ui-hex-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 4px;
+      }
+
+      .ui-hex-chip {
+        padding: 2px 7px;
+        border-radius: 6px;
+        background: var(--ui-card-soft);
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-size: 9.5px;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .ui-mini-swatches {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 3px;
+      }
+
+      .ui-swatch {
+        height: 9px;
+        border-radius: 3px;
+      }
+
+      /* Stylized 4x4 Mini Keypad */
+      .ui-seg {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3px;
+        padding: 3px;
+        border-radius: 9px;
+        background: var(--ui-card-soft);
+        margin-bottom: 7px;
+      }
+
+      .ui-seg-item {
+        text-align: center;
+        font-size: 10px;
+        font-weight: 700;
+        padding: 3px 4px;
+        border-radius: 6px;
+        color: var(--text-soft);
+      }
+
+      .ui-seg-item.active {
+        background: var(--ui-card);
+        color: var(--accent);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      }
+
+      .ui-mini-keys {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 4px;
+      }
+
+      .ui-mkey {
+        height: 24px;
+        border-radius: 6px;
+        background: var(--ui-card-soft);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 9.5px;
+        font-weight: 800;
+        color: var(--text-soft);
+      }
+
+      .ui-mkey.active {
+        background: var(--accent-grad);
+        color: #ffffff;
+        box-shadow: 0 4px 10px rgba(13, 148, 136, 0.3);
+      }
+
+      /* Brush Size Slider + Preset Dots */
+      .ui-slider-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--text-soft);
+        margin-bottom: 6px;
+      }
+
+      .ui-slider-track {
+        height: 5px;
+        border-radius: 999px;
+        background: var(--ui-card-soft);
+        position: relative;
+        margin-bottom: 8px;
+      }
+
+      .ui-slider-fill {
+        height: 100%;
+        border-radius: 999px;
+        background: var(--accent-grad);
+      }
+
+      .ui-slider-thumb {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: var(--accent-grad);
+        position: absolute;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        box-shadow: 0 2px 6px rgba(13, 148, 136, 0.45);
+      }
+
+      .ui-preset-dots {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 4px;
+      }
+
+      .ui-pdot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--text-muted);
+        opacity: 0.5;
+      }
+
+      .ui-pdot.active {
+        background: var(--accent);
+        opacity: 1;
+        transform: scale(1.25);
+      }
+
+      /* Center Viewport & Clean Blank Canvas */
+      .ui-stage {
+        position: relative;
+        background: var(--ui-stage);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 22px 46px 22px 24px;
+        overflow: hidden;
+      }
+
+      .ui-canvas-card {
         width: 100%;
-        height: auto;
-        display: block;
-        transition: opacity 0.35s ease;
+        max-width: 440px;
+        aspect-ratio: 4 / 3;
+        background: var(--ui-canvas);
+        border-radius: 8px;
+        box-shadow: 0 18px 42px rgba(15, 23, 42, 0.16);
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .ui-canvas-guides {
+        position: absolute;
+        inset: 14px;
+        border: 1px dashed rgba(13, 148, 136, 0.22);
+        border-radius: 4px;
+        pointer-events: none;
+      }
+
+      .ui-canvas-center-tag {
+        padding: 5px 12px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.05);
+        color: #64748b;
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+      }
+
+      /* Right-edge Floating Pan / Zoom Pill */
+      .ui-edge-pill {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .ui-handle-chip {
+        width: 24px;
+        height: 36px;
+        border-radius: 999px;
+        background: var(--ui-pill-dark);
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 700;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.24);
+      }
+
+      /* Layers Dock */
+      .ui-layer-list {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        flex: 1;
+      }
+
+      .ui-layer-row {
+        padding: 7px 8px;
+        border-radius: 10px;
+        background: var(--ui-card);
+        border: 1px solid var(--ui-border);
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .ui-layer-row.active {
+        background: var(--ui-card-active);
+        border-color: rgba(13, 148, 136, 0.45);
+      }
+
+      .ui-layer-row.nested {
+        margin-left: 10px;
+      }
+
+      .ui-layer-thumb {
+        width: 24px;
+        height: 24px;
+        border-radius: 5px;
+        background-image:
+          linear-gradient(45deg, rgba(148, 163, 184, 0.28) 25%, transparent 25%),
+          linear-gradient(-45deg, rgba(148, 163, 184, 0.28) 25%, transparent 25%),
+          linear-gradient(45deg, transparent 75%, rgba(148, 163, 184, 0.28) 75%),
+          linear-gradient(-45deg, transparent 75%, rgba(148, 163, 184, 0.28) 75%);
+        background-size: 8px 8px;
+        background-position: 0 0, 0 4px, 4px -4px, -4px 0;
+        background-color: var(--ui-canvas);
+        flex-shrink: 0;
+      }
+
+      .ui-layer-meta {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .ui-layer-name {
+        font-size: 10.5px;
+        font-weight: 700;
+        color: var(--text);
+        line-height: 1.2;
+      }
+
+      .ui-layer-sub {
+        font-size: 9px;
+        color: var(--text-muted);
+      }
+
+      .ui-layer-flags {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .ui-flag-badge {
+        width: 15px;
+        height: 15px;
+        border-radius: 4px;
+        background: var(--ui-card-soft);
+        color: var(--text-muted);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 8px;
+        font-weight: 800;
+      }
+
+      .ui-flag-badge.on {
+        background: var(--accent-grad);
+        color: #ffffff;
+      }
+
+      .ui-layer-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 5px;
+      }
+
+      .ui-add-layer-btn {
+        flex: 1;
+        padding: 6px 8px;
+        border-radius: 8px;
+        background: var(--accent-grad);
+        color: #ffffff;
+        font-size: 10px;
+        font-weight: 700;
+        text-align: center;
+      }
+
+      /* Bottom Animation Timeline Bar */
+      .ui-timeline {
+        background: var(--ui-bar);
+        border-top: 1px solid var(--ui-border);
+        padding: 9px 14px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .ui-tl-controls {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+
+      .ui-tl-chip {
+        padding: 4px 8px;
+        border-radius: 7px;
+        background: var(--ui-card);
+        border: 1px solid var(--ui-border);
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--text-soft);
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .ui-tl-chip.play {
+        background: var(--accent-grad);
+        border-color: transparent;
+        color: #ffffff;
+      }
+
+      .ui-onion-dots {
+        display: inline-flex;
+        gap: 3px;
+      }
+
+      .ui-onion-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+      }
+
+      .ui-tl-frames {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        overflow: hidden;
+        flex: 1;
+      }
+
+      .ui-frame-card {
+        width: 58px;
+        height: 36px;
+        border-radius: 8px;
+        background: var(--ui-card);
+        border: 1.5px solid var(--ui-border);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-size: 9.5px;
+        font-weight: 800;
+        color: var(--text-soft);
+        position: relative;
+        flex-shrink: 0;
+      }
+
+      .ui-frame-card.onion-prev {
+        border-color: rgba(236, 72, 153, 0.65);
+        background: rgba(236, 72, 153, 0.08);
+      }
+
+      .ui-frame-card.active {
+        border-color: var(--accent);
+        background: var(--ui-card-active);
+        color: var(--accent);
+      }
+
+      .ui-frame-card.onion-next {
+        border-color: rgba(6, 182, 212, 0.65);
+        background: rgba(6, 182, 212, 0.08);
+      }
+
+      .ui-frame-card.add {
+        width: 36px;
+        border-style: dashed;
+        color: var(--text-muted);
+      }
+
+      /* Scene 2: Pro Effects & Tone Curve */
+      .ui-effects-stage {
+        background: var(--ui-stage);
+        padding: 28px 26px;
+        min-height: 422px;
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: 20px;
+        align-items: center;
+      }
+
+      .ui-popover {
+        background: var(--ui-popover);
+        border: 1px solid var(--ui-border);
+        border-radius: 16px;
+        padding: 16px;
+        box-shadow: var(--ui-popover-shadow);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .ui-pop-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .ui-pop-title {
+        font-size: 13px;
+        font-weight: 800;
+        color: var(--text);
+      }
+
+      .ui-pop-sub {
+        font-size: 10.5px;
+        color: var(--text-muted);
+      }
+
+      .ui-channel-pills {
+        display: flex;
+        gap: 5px;
+      }
+
+      .ui-ch-pill {
+        padding: 3px 9px;
+        border-radius: 7px;
+        font-size: 10px;
+        font-weight: 700;
+        background: var(--ui-card-soft);
+        color: var(--text-soft);
+      }
+
+      .ui-ch-pill.active {
+        background: var(--accent-grad);
+        color: #ffffff;
+      }
+
+      .ui-curve-box {
+        position: relative;
+        height: 158px;
+        border-radius: 12px;
+        background: var(--ui-panel);
+        border: 1px solid var(--ui-border);
+        overflow: hidden;
+        background-image:
+          linear-gradient(to right, var(--ui-border) 1px, transparent 1px),
+          linear-gradient(to bottom, var(--ui-border) 1px, transparent 1px);
+        background-size: 25% 25%;
+      }
+
+      .ui-histogram {
+        position: absolute;
+        inset: auto 0 0 0;
+        height: 100%;
+        display: flex;
+        align-items: flex-end;
+        gap: 3px;
+        padding: 0 6px;
+        opacity: 0.25;
+      }
+
+      .ui-hist-bar {
+        flex: 1;
+        border-radius: 3px 3px 0 0;
+        background: var(--accent);
+      }
+
+      .ui-curve-svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      .ui-check-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 8px 10px;
+        border-radius: 10px;
+        background: var(--ui-card-active);
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .ui-check-box {
+        width: 15px;
+        height: 15px;
+        border-radius: 4px;
+        background: var(--accent-grad);
+        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 10px;
+        margin-right: 6px;
+      }
+
+      .ui-pop-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+      }
+
+      .ui-btn-mini {
+        padding: 6px 14px;
+        border-radius: 9px;
+        font-size: 11px;
+        font-weight: 700;
+        background: var(--ui-card-soft);
+        color: var(--text-soft);
+      }
+
+      .ui-btn-mini.primary {
+        background: var(--accent-grad);
+        color: #ffffff;
+      }
+
+      .ui-chip-cloud {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .ui-fx-chip {
+        padding: 5px 10px;
+        border-radius: 8px;
+        background: var(--ui-card-soft);
+        font-size: 10.5px;
+        font-weight: 700;
+        color: var(--text-soft);
+      }
+
+      .ui-fx-chip.active {
+        background: var(--ui-card-active);
+        color: var(--accent);
+      }
+
+      .ui-blend-list {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .ui-blend-item {
+        padding: 6px 10px;
+        border-radius: 8px;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--text-soft);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .ui-blend-item.active {
+        background: var(--accent-grad);
+        color: #ffffff;
+        font-weight: 700;
+      }
+
+      /* Scene 3: Pixel Art & Canvas Menu */
+      .ui-pixel-stage {
+        background: var(--ui-stage);
+        padding: 22px 24px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 232px;
+        gap: 18px;
+        align-items: center;
+      }
+
+      .ui-pixel-grid-card {
+        width: 100%;
+        max-width: 340px;
+        aspect-ratio: 1 / 1;
+        margin: 0 auto;
+        border-radius: 10px;
+        background-color: var(--ui-canvas);
+        background-image:
+          linear-gradient(to right, rgba(100, 116, 139, 0.16) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(100, 116, 139, 0.16) 1px, transparent 1px);
+        background-size: 20px 20px;
+        box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .ui-pixel-marquee {
+        position: absolute;
+        left: 60px;
+        top: 60px;
+        width: 140px;
+        height: 120px;
+        border: 2px dashed var(--accent);
+        background: rgba(13, 148, 136, 0.12);
+      }
+
+      .ui-pixel-badge {
+        position: absolute;
+        left: 12px;
+        bottom: 12px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--ui-pill-dark);
+        color: #ffffff;
+        font-size: 10px;
+        font-weight: 700;
+      }
+
+      .ui-anchor-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 28px);
+        gap: 4px;
+        justify-content: center;
+        padding: 6px 0;
+      }
+
+      .ui-anchor-cell {
+        width: 28px;
+        height: 28px;
+        border-radius: 7px;
+        background: var(--ui-card-soft);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 10px;
+        color: var(--text-muted);
+      }
+
+      .ui-anchor-cell.active {
+        background: var(--accent-grad);
+        color: #ffffff;
+        font-weight: 800;
+      }
+
+      .ui-dim-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+      }
+
+      .ui-dim-pill {
+        padding: 5px 8px;
+        border-radius: 8px;
+        background: var(--ui-card-soft);
+        font-size: 10.5px;
+        font-weight: 700;
+        color: var(--text);
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .ui-dim-pill span {
+        color: var(--text-muted);
+      }
+
+      .ui-condenser-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        padding-top: 4px;
+      }
+
+      .ui-dot-group {
+        display: flex;
+        gap: 3px;
+      }
+
+      .ui-cdot {
+        width: 11px;
+        height: 11px;
+        border-radius: 3px;
+      }
+
+      .showcase-tabs-wrap {
+        text-align: center;
       }
 
       .showcase-tabs {
@@ -353,6 +1295,8 @@
         border-radius: 999px;
         background: var(--bg-soft);
         margin-top: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
       }
 
       .showcase-tab {
@@ -377,7 +1321,7 @@
 
       .section-head {
         text-align: center;
-        max-width: 620px;
+        max-width: 640px;
         margin: 0 auto 56px;
       }
 
@@ -626,7 +1570,7 @@
       .download-panel > p {
         font-size: 15.5px;
         color: var(--text-soft);
-        max-width: 540px;
+        max-width: 560px;
         margin: 0 auto 34px;
       }
 
@@ -786,9 +1730,19 @@
         .nav-links {
           display: none;
         }
+        .ui-body {
+          grid-template-columns: 170px minmax(0, 1fr);
+        }
+        .ui-dock.right {
+          display: none;
+        }
+        .ui-effects-stage,
+        .ui-pixel-stage {
+          grid-template-columns: 1fr;
+        }
       }
 
-      @media (max-width: 600px) {
+      @media (max-width: 640px) {
         .nav {
           padding: 12px 16px;
           gap: 10px;
@@ -807,6 +1761,21 @@
         }
         .download-panel {
           padding: 34px 22px;
+        }
+        .ui-body,
+        .ui-body.two-col {
+          grid-template-columns: 1fr;
+        }
+        .ui-dock {
+          border-right: none;
+          border-bottom: 1px solid var(--ui-border);
+        }
+        .ui-topbar-hide-sm {
+          display: none;
+        }
+        .ui-timeline {
+          flex-direction: column;
+          align-items: stretch;
         }
       }
     </style>
@@ -858,16 +1827,16 @@
         <div class="container hero-inner">
           <div class="pill" data-reveal>
             <span class="pill-dot"></span>
-            <span>Public Beta · Windows, Linux &amp; Android</span>
+            <span>Public Beta · Windows, Linux &amp; Android Laptops</span>
           </div>
 
           <h1 data-reveal>
-            Fast, lightweight illustration <span class="gradient-text">built for flow.</span>
+            Fast illustration, animation &amp; pixel art <span class="gradient-text">built for flow.</span>
           </h1>
 
           <p data-reveal data-delay="1">
-            Built to feel instant under your pen. Draw on huge canvases with smooth line stabilization,
-            customizable textured brushes, layer folders, pixel art tools, and complete privacy.
+            Built to feel instant under your pen. Sketch with smooth line stabilization and 10 surface textures,
+            animate on a shared-layer timeline with onion skin, grade with RGB tone curves and pro effects, and keep everything 100% offline.
           </p>
 
           <div class="hero-cta" data-reveal data-delay="2">
@@ -889,21 +1858,463 @@
             </a>
           </div>
 
+          <!-- Stylized Simplified CSS UI Showcase -->
           <div class="showcase-wrap" data-reveal data-delay="4">
-            <div class="showcase-frame" id="heroFrame">
-              <img
-                id="showcaseImg"
-                src="./assets/studio-workspace.png"
-                alt="SketchtoolZ studio workspace showing tools, color wheel, and layer folders"
-              />
+            <div class="showcase-frame" id="heroFrame" aria-label="Stylized SketchtoolZ user interface preview">
+
+              <!-- VIEW 1: Studio Workspace & Animation Timeline -->
+              <div class="ui-scene active" data-scene="studio">
+                <div class="ui-topbar">
+                  <div class="ui-topbar-group">
+                    <span class="ui-dot-brand">Z</span>
+                    <span class="ui-menu-pill">File</span>
+                    <span class="ui-menu-pill">Canvas</span>
+                    <span class="ui-menu-pill">Effects</span>
+                  </div>
+                  <div class="ui-topbar-group ui-topbar-hide-sm">
+                    <span class="ui-stat-pill">Stab <span>S-4</span></span>
+                    <span class="ui-stat-pill">100%</span>
+                  </div>
+                  <div class="ui-topbar-group">
+                    <span class="ui-icon-btn active" title="Timeline">TL</span>
+                    <span class="ui-icon-btn" title="Updates">↓<span class="ui-update-dot"></span></span>
+                    <span class="ui-icon-btn" title="Focus Mode">[ ]</span>
+                  </div>
+                </div>
+
+                <div class="ui-body">
+                  <!-- Left Dock: Color + Keypad + Size Presets -->
+                  <div class="ui-dock">
+                    <div class="ui-box">
+                      <div class="ui-box-head">
+                        <span>Color</span>
+                        <span>Eyedrop</span>
+                      </div>
+                      <div class="ui-color-row">
+                        <div class="ui-wheel">
+                          <div class="ui-wheel-inner">
+                            <div class="ui-wheel-sv"></div>
+                          </div>
+                        </div>
+                        <div class="ui-palette-meta">
+                          <div class="ui-hex-row">
+                            <span class="ui-hex-chip">#0D9488</span>
+                          </div>
+                          <div class="ui-mini-swatches">
+                            <span class="ui-swatch" style="background:#18181b"></span>
+                            <span class="ui-swatch" style="background:#7c4a32"></span>
+                            <span class="ui-swatch" style="background:#5b21b6"></span>
+                            <span class="ui-swatch" style="background:#1d4ed8"></span>
+                            <span class="ui-swatch" style="background:#0f766e"></span>
+                            <span class="ui-swatch" style="background:#be123c"></span>
+                            <span class="ui-swatch" style="background:#71717a"></span>
+                            <span class="ui-swatch" style="background:#d69e72"></span>
+                            <span class="ui-swatch" style="background:#9333ea"></span>
+                            <span class="ui-swatch" style="background:#38bdf8"></span>
+                            <span class="ui-swatch" style="background:#2dd4bf"></span>
+                            <span class="ui-swatch" style="background:#fb7185"></span>
+                            <span class="ui-swatch" style="background:#f4f4f5"></span>
+                            <span class="ui-swatch" style="background:#fde0c8"></span>
+                            <span class="ui-swatch" style="background:#ddd6fe"></span>
+                            <span class="ui-swatch" style="background:#bae6fd"></span>
+                            <span class="ui-swatch" style="background:#99f6e4"></span>
+                            <span class="ui-swatch" style="background:#fecdd3"></span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="ui-box">
+                      <div class="ui-seg">
+                        <span class="ui-seg-item active">Digital</span>
+                        <span class="ui-seg-item">Pixel</span>
+                      </div>
+                      <div class="ui-mini-keys">
+                        <span class="ui-mkey">1</span>
+                        <span class="ui-mkey">2</span>
+                        <span class="ui-mkey">3</span>
+                        <span class="ui-mkey">4</span>
+                        <span class="ui-mkey">Q</span>
+                        <span class="ui-mkey">W</span>
+                        <span class="ui-mkey">E</span>
+                        <span class="ui-mkey">R</span>
+                        <span class="ui-mkey">A</span>
+                        <span class="ui-mkey active">S</span>
+                        <span class="ui-mkey">D</span>
+                        <span class="ui-mkey">F</span>
+                        <span class="ui-mkey">Z</span>
+                        <span class="ui-mkey">X</span>
+                        <span class="ui-mkey">C</span>
+                        <span class="ui-mkey">V</span>
+                      </div>
+                    </div>
+
+                    <div class="ui-box">
+                      <div class="ui-slider-row">
+                        <span>S. Pencil</span>
+                        <span style="color:var(--accent)">14 px</span>
+                      </div>
+                      <div class="ui-slider-track">
+                        <div class="ui-slider-fill" style="width:38%"></div>
+                        <div class="ui-slider-thumb" style="left:38%"></div>
+                      </div>
+                      <div class="ui-preset-dots" title="Brush size presets">
+                        <span class="ui-pdot"></span>
+                        <span class="ui-pdot"></span>
+                        <span class="ui-pdot active"></span>
+                        <span class="ui-pdot"></span>
+                        <span class="ui-pdot"></span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Center Canvas Stage -->
+                  <div class="ui-stage">
+                    <div class="ui-canvas-card">
+                      <div class="ui-canvas-guides"></div>
+                      <span class="ui-canvas-center-tag">2048 x 2048 px · Sparse Tiled Canvas</span>
+                    </div>
+                    <div class="ui-edge-pill" aria-hidden="true">
+                      <span class="ui-handle-chip">↔</span>
+                      <span class="ui-handle-chip">↕</span>
+                      <span class="ui-handle-chip">⌕</span>
+                    </div>
+                  </div>
+
+                  <!-- Right Dock: Layers -->
+                  <div class="ui-dock right">
+                    <div class="ui-box">
+                      <div class="ui-box-head">
+                        <span>Blend</span>
+                        <span style="color:var(--accent)">Color</span>
+                      </div>
+                      <div class="ui-slider-row">
+                        <span>Opacity</span>
+                        <span>88%</span>
+                      </div>
+                      <div class="ui-slider-track" style="margin-bottom:0">
+                        <div class="ui-slider-fill" style="width:88%"></div>
+                        <div class="ui-slider-thumb" style="left:88%"></div>
+                      </div>
+                    </div>
+
+                    <div class="ui-layer-list">
+                      <div class="ui-layer-row">
+                        <span class="ui-flag-badge on">F</span>
+                        <div class="ui-layer-meta">
+                          <div class="ui-layer-name">Character</div>
+                          <div class="ui-layer-sub">Folder · 2 layers</div>
+                        </div>
+                      </div>
+                      <div class="ui-layer-row active nested">
+                        <div class="ui-layer-thumb"></div>
+                        <div class="ui-layer-meta">
+                          <div class="ui-layer-name">Lineart</div>
+                          <div class="ui-layer-sub">Normal · 100%</div>
+                        </div>
+                        <div class="ui-layer-flags">
+                          <span class="ui-flag-badge on" title="Clip">C</span>
+                          <span class="ui-flag-badge on" title="Alpha Lock">A</span>
+                        </div>
+                      </div>
+                      <div class="ui-layer-row nested">
+                        <div class="ui-layer-thumb"></div>
+                        <div class="ui-layer-meta">
+                          <div class="ui-layer-name">Base Flats</div>
+                          <div class="ui-layer-sub">Multiply · 88%</div>
+                        </div>
+                        <div class="ui-layer-flags">
+                          <span class="ui-flag-badge">C</span>
+                          <span class="ui-flag-badge">A</span>
+                        </div>
+                      </div>
+                      <div class="ui-layer-row">
+                        <div class="ui-layer-thumb"></div>
+                        <div class="ui-layer-meta">
+                          <div class="ui-layer-name">Paper Tone</div>
+                          <div class="ui-layer-sub">Normal · 100%</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="ui-layer-footer">
+                      <span class="ui-add-layer-btn">+ Add Layer</span>
+                      <span class="ui-icon-btn">+</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Bottom Animation Timeline -->
+                <div class="ui-timeline">
+                  <div class="ui-tl-controls">
+                    <span class="ui-tl-chip play">▶ Play</span>
+                    <span class="ui-tl-chip">12 fps</span>
+                    <span class="ui-tl-chip">
+                      Onion
+                      <span class="ui-onion-dots">
+                        <span class="ui-onion-dot" style="background:#ec4899"></span>
+                        <span class="ui-onion-dot" style="background:#06b6d4"></span>
+                      </span>
+                    </span>
+                  </div>
+                  <div class="ui-tl-frames">
+                    <span class="ui-frame-card">F1</span>
+                    <span class="ui-frame-card onion-prev">F2</span>
+                    <span class="ui-frame-card active">F3</span>
+                    <span class="ui-frame-card onion-next">F4</span>
+                    <span class="ui-frame-card">F5</span>
+                    <span class="ui-frame-card add">+</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- VIEW 2: Pro Effects & Tone Curve -->
+              <div class="ui-scene" data-scene="effects">
+                <div class="ui-topbar">
+                  <div class="ui-topbar-group">
+                    <span class="ui-dot-brand">Z</span>
+                    <span class="ui-menu-pill">File</span>
+                    <span class="ui-menu-pill">Canvas</span>
+                    <span class="ui-menu-pill active">Effects &amp; Adjustments</span>
+                  </div>
+                  <div class="ui-topbar-group ui-topbar-hide-sm">
+                    <span class="ui-stat-pill">Live Preview <span>ON</span></span>
+                  </div>
+                </div>
+
+                <div class="ui-effects-stage">
+                  <!-- Floating Tone Curve Popover -->
+                  <div class="ui-popover">
+                    <div class="ui-pop-header">
+                      <div>
+                        <div class="ui-pop-title">Tone Curve (RGB + Master)</div>
+                        <div class="ui-pop-sub">Live histogram with draggable spline points</div>
+                      </div>
+                      <div class="ui-channel-pills">
+                        <span class="ui-ch-pill active">M</span>
+                        <span class="ui-ch-pill">R</span>
+                        <span class="ui-ch-pill">G</span>
+                        <span class="ui-ch-pill">B</span>
+                      </div>
+                    </div>
+
+                    <div class="ui-curve-box">
+                      <div class="ui-histogram" aria-hidden="true">
+                        <span class="ui-hist-bar" style="height:18%"></span>
+                        <span class="ui-hist-bar" style="height:32%"></span>
+                        <span class="ui-hist-bar" style="height:56%"></span>
+                        <span class="ui-hist-bar" style="height:74%"></span>
+                        <span class="ui-hist-bar" style="height:64%"></span>
+                        <span class="ui-hist-bar" style="height:48%"></span>
+                        <span class="ui-hist-bar" style="height:82%"></span>
+                        <span class="ui-hist-bar" style="height:90%"></span>
+                        <span class="ui-hist-bar" style="height:68%"></span>
+                        <span class="ui-hist-bar" style="height:44%"></span>
+                        <span class="ui-hist-bar" style="height:30%"></span>
+                        <span class="ui-hist-bar" style="height:20%"></span>
+                      </div>
+                      <svg class="ui-curve-svg" viewBox="0 0 280 158" preserveAspectRatio="none" aria-hidden="true">
+                        <line x1="0" y1="158" x2="280" y2="0" stroke="currentColor" stroke-opacity="0.16" stroke-dasharray="4 4" />
+                        <path
+                          d="M 0 158 C 70 152, 95 105, 145 70 C 195 35, 225 12, 280 0"
+                          fill="none"
+                          stroke="#14b8a6"
+                          stroke-width="2.8"
+                          stroke-linecap="round"
+                        />
+                        <circle cx="82" cy="118" r="5" fill="#14b8a6" stroke="#ffffff" stroke-width="2" />
+                        <circle cx="145" cy="70" r="5.5" fill="#0d9488" stroke="#ffffff" stroke-width="2" />
+                        <circle cx="212" cy="24" r="5" fill="#06b6d4" stroke="#ffffff" stroke-width="2" />
+                      </svg>
+                    </div>
+
+                    <div class="ui-check-row">
+                      <span><span class="ui-check-box">✓</span>Apply to all 6 animation frames</span>
+                      <span style="color:var(--accent)">1-step Undo</span>
+                    </div>
+
+                    <div class="ui-pop-actions">
+                      <span class="ui-btn-mini">Reset</span>
+                      <span class="ui-btn-mini">Cancel</span>
+                      <span class="ui-btn-mini primary">✓ Apply</span>
+                    </div>
+                  </div>
+
+                  <!-- Pro Effects & Live Blend Hover Stack -->
+                  <div style="display:flex; flex-direction:column; gap:14px;">
+                    <div class="ui-popover">
+                      <div class="ui-pop-header">
+                        <div class="ui-pop-title">14+ Built-In Filters &amp; Effects</div>
+                      </div>
+                      <div class="ui-chip-cloud">
+                        <span class="ui-fx-chip active">Bloom / Glow</span>
+                        <span class="ui-fx-chip active">Drop Shadow</span>
+                        <span class="ui-fx-chip">Color Balance</span>
+                        <span class="ui-fx-chip">Motion Blur</span>
+                        <span class="ui-fx-chip">Radial Blur</span>
+                        <span class="ui-fx-chip">Sharpen</span>
+                        <span class="ui-fx-chip">Halftone</span>
+                        <span class="ui-fx-chip">Chromatic</span>
+                        <span class="ui-fx-chip">CC0 Grain</span>
+                        <span class="ui-fx-chip">Gradient Map</span>
+                      </div>
+                    </div>
+
+                    <div class="ui-popover">
+                      <div class="ui-pop-header">
+                        <div class="ui-pop-title">15 Blend Modes · Live Hover</div>
+                      </div>
+                      <div class="ui-blend-list">
+                        <div class="ui-blend-item"><span>Multiply</span><span>Darken</span></div>
+                        <div class="ui-blend-item"><span>Screen / Overlay</span><span>Light</span></div>
+                        <div class="ui-blend-item active"><span>Color (Grayscale Check)</span><span>Previewing</span></div>
+                        <div class="ui-blend-item"><span>Hue / Saturation / Luminosity</span><span>HSL</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- VIEW 3: Pixel Art Studio & Canvas Menu -->
+              <div class="ui-scene" data-scene="pixel">
+                <div class="ui-topbar">
+                  <div class="ui-topbar-group">
+                    <span class="ui-dot-brand">Z</span>
+                    <span class="ui-menu-pill">File</span>
+                    <span class="ui-menu-pill active">Canvas</span>
+                    <span class="ui-menu-pill">Effects</span>
+                  </div>
+                  <div class="ui-topbar-group ui-topbar-hide-sm">
+                    <span class="ui-stat-pill">Zoom <span>800% · Pixel Snap</span></span>
+                    <span class="ui-stat-pill">Crisp Preview</span>
+                  </div>
+                </div>
+
+                <div class="ui-body two-col">
+                  <!-- Pixel Art Tool Dock -->
+                  <div class="ui-dock">
+                    <div class="ui-box">
+                      <div class="ui-seg">
+                        <span class="ui-seg-item">Digital</span>
+                        <span class="ui-seg-item active">Pixel</span>
+                      </div>
+                      <div class="ui-box-head" style="margin-bottom:5px;">
+                        <span>Pixel Paint Bucket</span>
+                        <span style="color:var(--accent)">Key Z</span>
+                      </div>
+                      <div class="ui-seg" style="margin-bottom:8px;">
+                        <span class="ui-seg-item active">Flood Fill</span>
+                        <span class="ui-seg-item">Fill All</span>
+                      </div>
+                      <div class="ui-slider-row">
+                        <span>Tolerance · No AA</span>
+                        <span style="color:var(--accent)">0</span>
+                      </div>
+                      <div class="ui-slider-track" style="margin-bottom:0">
+                        <div class="ui-slider-fill" style="width:6%"></div>
+                        <div class="ui-slider-thumb" style="left:6%"></div>
+                      </div>
+                    </div>
+
+                    <div class="ui-box">
+                      <div class="ui-box-head">
+                        <span>Color Condenser</span>
+                        <span style="color:var(--accent)">Perceptual</span>
+                      </div>
+                      <div style="font-size:10px; color:var(--text-soft); margin-bottom:6px;">
+                        Merges close neighbor tones while preserving distinct hues.
+                      </div>
+                      <div class="ui-condenser-bar">
+                        <div class="ui-dot-group">
+                          <span class="ui-cdot" style="background:#0f766e"></span>
+                          <span class="ui-cdot" style="background:#0d9488"></span>
+                          <span class="ui-cdot" style="background:#14b8a6"></span>
+                          <span class="ui-cdot" style="background:#7c3aed"></span>
+                          <span class="ui-cdot" style="background:#8b5cf6"></span>
+                        </div>
+                        <span style="font-size:11px; font-weight:800; color:var(--accent)">→</span>
+                        <div class="ui-dot-group">
+                          <span class="ui-cdot" style="background:#0d9488"></span>
+                          <span class="ui-cdot" style="background:#8b5cf6"></span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="ui-box">
+                      <div class="ui-box-head" style="margin-bottom:4px;">
+                        <span>Export</span>
+                      </div>
+                      <div class="ui-chip-cloud">
+                        <span class="ui-fx-chip active">Spritesheet</span>
+                        <span class="ui-fx-chip">GIF</span>
+                        <span class="ui-fx-chip">.ZIP</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Crisp Pixel Grid + Floating Canvas Operations Card -->
+                  <div class="ui-pixel-stage">
+                    <div class="ui-pixel-grid-card">
+                      <div class="ui-pixel-marquee"></div>
+                      <span class="ui-pixel-badge">32 x 32 px · Pixel-Snapped Selection</span>
+                    </div>
+
+                    <div class="ui-popover" style="padding:14px;">
+                      <div class="ui-pop-header">
+                        <div>
+                          <div class="ui-pop-title">Canvas Operations</div>
+                          <div class="ui-pop-sub">Applies across all frames</div>
+                        </div>
+                      </div>
+
+                      <div class="ui-dim-row">
+                        <div class="ui-dim-pill"><span>W</span>64 px</div>
+                        <div class="ui-dim-pill"><span>H</span>64 px</div>
+                      </div>
+
+                      <div class="ui-anchor-grid" aria-label="9-point resize anchor grid">
+                        <span class="ui-anchor-cell">↖</span>
+                        <span class="ui-anchor-cell">↑</span>
+                        <span class="ui-anchor-cell">↗</span>
+                        <span class="ui-anchor-cell">←</span>
+                        <span class="ui-anchor-cell active">●</span>
+                        <span class="ui-anchor-cell">→</span>
+                        <span class="ui-anchor-cell">↙</span>
+                        <span class="ui-anchor-cell">↓</span>
+                        <span class="ui-anchor-cell">↘</span>
+                      </div>
+
+                      <div class="ui-seg" style="grid-template-columns:repeat(3,1fr); margin-bottom:2px;">
+                        <span class="ui-seg-item active">Nearest</span>
+                        <span class="ui-seg-item">Bilinear</span>
+                        <span class="ui-seg-item">Bicubic</span>
+                      </div>
+
+                      <div class="ui-chip-cloud">
+                        <span class="ui-fx-chip">Crop</span>
+                        <span class="ui-fx-chip">Trim</span>
+                        <span class="ui-fx-chip">Flip H/V</span>
+                        <span class="ui-fx-chip">Rot 90°</span>
+                        <span class="ui-fx-chip">Tiled</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div class="showcase-tabs" role="tablist" aria-label="Workspace previews">
-              <button type="button" class="showcase-tab active" data-src="./assets/studio-workspace.png" role="tab" aria-selected="true">
-                Workspace &amp; Folders
-              </button>
-              <button type="button" class="showcase-tab" data-src="./assets/studio-selections.png" role="tab" aria-selected="false">
-                Selections, Gradients &amp; Zoom Handle
-              </button>
+
+            <div class="showcase-tabs-wrap">
+              <div class="showcase-tabs" role="tablist" aria-label="Workspace interface previews">
+                <button type="button" class="showcase-tab active" data-target="studio" role="tab" aria-selected="true">
+                  Studio &amp; Animation Timeline
+                </button>
+                <button type="button" class="showcase-tab" data-target="effects" role="tab" aria-selected="false">
+                  Pro Effects &amp; Tone Curve
+                </button>
+                <button type="button" class="showcase-tab" data-target="pixel" role="tab" aria-selected="false">
+                  Pixel Art &amp; Canvas Menu
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -915,19 +2326,19 @@
           <div class="metrics-strip">
             <div class="metric-card" data-reveal>
               <div class="metric-value gradient-text">100K px</div>
-              <div class="metric-label">Max canvas size</div>
+              <div class="metric-label">Max sparse canvas size</div>
             </div>
             <div class="metric-card" data-reveal data-delay="1">
-              <div class="metric-value gradient-text">S-1 to S-7</div>
-              <div class="metric-label">Smooth line stabilizer</div>
+              <div class="metric-value gradient-text">15 Modes</div>
+              <div class="metric-label">W3C blend modes with live preview</div>
             </div>
             <div class="metric-card" data-reveal data-delay="2">
-              <div class="metric-value gradient-text">11 Modes</div>
-              <div class="metric-label">Layer blend modes</div>
+              <div class="metric-value gradient-text">14+ Effects</div>
+              <div class="metric-label">Tone curves, blurs, glow &amp; halftone</div>
             </div>
             <div class="metric-card" data-reveal data-delay="3">
               <div class="metric-value gradient-text">100% Offline</div>
-              <div class="metric-label">No accounts or tracking</div>
+              <div class="metric-label">No accounts, cloud lock-in, or tracking</div>
             </div>
           </div>
         </div>
@@ -938,7 +2349,7 @@
         <div class="container">
           <div class="section-head" data-reveal>
             <div class="section-eyebrow">Capabilities</div>
-            <h2>Everything you need to sketch, ink, and paint without clutter.</h2>
+            <h2>Everything you need to sketch, animate, and finish without clutter.</h2>
             <p>
               Designed to stay quiet and responsive so your pen always feels directly connected to the canvas.
             </p>
@@ -953,15 +2364,72 @@
                   <path d="M2 2l7.586 7.586"></path>
                 </svg>
               </div>
-              <h3>Natural Brushes &amp; Pixel Art</h3>
+              <h3>33+ Brushes &amp; 10 Surface Textures</h3>
               <p>
-                Smooth inks, pencils, watercolor, blenders, and 30 brush tip shapes with customizable angle,
-                direction, paper textures, and custom PNG uploads. Switch to the Pixel Art tab for crisp pixel
-                brushes, clean 1px lines, and retro dithering patterns.
+                Tuned inks, S. Pencil, Airbrush, watercolor, blenders, 30 tip shapes, and 10 built-in procedural and
+                CC0 scanned textures. Includes slider brush-size preset dots, pen-mimic erasers, and S-1 to S-7 line stabilization.
               </p>
             </article>
 
             <article class="feature-card" data-reveal data-delay="1">
+              <div class="feature-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="M7 4v16M17 4v16M2 9h5M17 9h5M2 15h5M17 15h5"></path>
+                </svg>
+              </div>
+              <h3>Animation Timeline &amp; GIF Export</h3>
+              <p>
+                Shared layers across frames with independent per-frame artwork, customizable pink/cyan Onion Skin
+                (0-5 frames each way), hideable timeline saved per project, animated .gif import, and Spritesheet, GIF, or .zip export.
+              </p>
+            </article>
+
+            <article class="feature-card" data-reveal data-delay="2">
+              <div class="feature-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M7 15c2-4 5-6 10-7"></path>
+                </svg>
+              </div>
+              <h3>Pro Effects &amp; RGB Tone Curve</h3>
+              <p>
+                Grade and finish with Tone Curve (RGB + Master) + live histogram, Color Balance, Bloom/Glow, Drop Shadow,
+                Gaussian/Motion/Radial Blur, Sharpen, Halftone, Chromatic Aberration, Texture Grain, and 1-click Apply to All Frames.
+              </p>
+            </article>
+
+            <article class="feature-card" data-reveal>
+              <div class="feature-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                  <path d="M9 3v18M15 3v18M3 9h18M3 15h18"></path>
+                </svg>
+              </div>
+              <h3>Multi-Frame Canvas Menu</h3>
+              <p>
+                Resize with a 9-point anchor, scale with Nearest/Bilinear/Bicubic resampling, crop to selection, trim
+                transparent edges, flip, rotate, toggle Seamless Tiled Mode, or edit DPI across every animation frame in one undo step.
+              </p>
+            </article>
+
+            <article class="feature-card" data-reveal data-delay="1">
+              <div class="feature-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="14" width="7" height="7"></rect>
+                  <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+              </div>
+              <h3>Dedicated Pixel Art Studio</h3>
+              <p>
+                Crisp nearest-neighbor previews on canvases up to 256px, non-AA Pixel Paint Bucket (Flood Fill &amp; Fill All),
+                zoomed pixel-snapped Lasso and Rect Select, Pixel-Perfect 1px lines, dithering, and perceptual Color Condenser.
+              </p>
+            </article>
+
+            <article class="feature-card" data-reveal data-delay="2">
               <div class="feature-icon">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
@@ -969,55 +2437,31 @@
                   <polyline points="2 12 12 17 22 12"></polyline>
                 </svg>
               </div>
-              <h3>Layer Folders &amp; Multi-Select</h3>
+              <h3>Layer Folders &amp; 15 Blend Modes</h3>
               <p>
-                Organize artwork into nested folders, group layers with Ctrl+G, and use Ctrl or Shift click to
-                select, reorder, or move multiple layers together. Opens and saves both .sktz and multi-layer .psd files.
+                Nested folders, Ctrl/Shift multi-select batch edits, live hover preview across all 15 W3C blend modes
+                (including Color grayscale), inline Clip &amp; Alpha Lock icons, and unified Open File for .sktz, .psd, .gif, and images.
               </p>
             </article>
 
-            <article class="feature-card" data-reveal data-delay="2">
+            <article class="feature-card" data-reveal>
               <div class="feature-icon">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M5 3a2 2 0 0 0-2 2"></path>
                   <path d="M19 3a2 2 0 0 1 2 2"></path>
                   <path d="M21 19a2 2 0 0 1-2 2"></path>
                   <path d="M5 21a2 2 0 0 1-2-2"></path>
-                  <path d="M9 3h1"></path>
-                  <path d="M9 21h1"></path>
-                  <path d="M14 3h1"></path>
-                  <path d="M14 21h1"></path>
-                  <path d="M3 9v1"></path>
-                  <path d="M21 9v1"></path>
-                  <path d="M3 14v1"></path>
-                  <path d="M21 14v1"></path>
+                  <path d="M9 3h1M9 21h1M14 3h1M14 21h1M3 9v1M21 9v1M3 14v1M21 14v1"></path>
                 </svg>
               </div>
               <h3>Selections, Gradients &amp; Warp</h3>
               <p>
-                Lasso, Magic Wand, Mask Pen, expand and shrink selections, linear and radial gradients, plus
-                Free Transform, Perspective, Mesh, and Liquify warp tools to reshape your art cleanly.
+                Lasso, Rectangle Select, Magic Wand, and Mask Pen with Erode/Dilate and Invert, plus selection-clipped
+                Linear &amp; Radial Gradients, Free Transform, Perspective, Bicubic Mesh, and Liquify Warp.
               </p>
             </article>
 
-            <article class="feature-card" data-reveal data-delay="3">
-              <div class="feature-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="3" width="18" height="18" rx="3"></rect>
-                  <path d="M9 3v18"></path>
-                  <path d="M15 3v18"></path>
-                  <path d="M3 9h18"></path>
-                  <path d="M3 15h18"></path>
-                </svg>
-              </div>
-              <h3>Fast on Huge Canvases</h3>
-              <p>
-                SketchtoolZ only uses memory where you actually paint, so even massive 4K and 8K pieces stay quick,
-                smooth, and lightweight without slowing down your computer or tablet.
-              </p>
-            </article>
-
-            <article class="feature-card" data-reveal data-delay="4">
+            <article class="feature-card" data-reveal data-delay="1">
               <div class="feature-icon">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M2 22l1-1h3l9-9"></path>
@@ -1025,24 +2469,24 @@
                   <path d="M15 6l3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4z"></path>
                 </svg>
               </div>
-              <h3>Drawing Tablets &amp; Touch Ready</h3>
+              <h3>Desktop, Tablets &amp; Android Laptops</h3>
               <p>
-                Works smoothly with Wacom, Huion, XP-Pen, Windows Ink, Linux tablets, and Android S-Pen and USI
-                styluses. Includes custom pressure curves, touch gestures, and Auto, GPU, or CPU performance modes.
+                Works with Wacom, Huion, XP-Pen, Windows Ink, Linux Wayland/X11, and a desktop-optimized Android APK
+                featuring a visible mouse cursor, freeform windowing, keyboard shortcuts, and S-Pen/USI pressure.
               </p>
             </article>
 
-            <article class="feature-card" data-reveal data-delay="5">
+            <article class="feature-card" data-reveal data-delay="2">
               <div class="feature-icon">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="3" y="11" width="18" height="11" rx="2"></rect>
                   <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
                 </svg>
               </div>
-              <h3>Offline &amp; Yours to Keep</h3>
+              <h3>Offline-First &amp; Quiet Updates</h3>
               <p>
-                No sign-ins, no subscriptions, and no tracking. Everything stays local on your device, you pick your
-                own save folder, and updates only check when you decide to click the button.
+                No sign-ins, no subscriptions, and zero telemetry. Local crash recovery keeps work safe, while desktop
+                shows a small green dot on the update button whenever a new GitHub Release is ready to install.
               </p>
             </article>
           </div>
@@ -1063,15 +2507,15 @@
               <ul class="workflow-list">
                 <li>
                   <span class="workflow-bullet">✓</span>
-                  <span><strong>Movable UI docks:</strong> Place tools and layers on the left, right, or split sides and keep your layout saved automatically.</span>
+                  <span><strong>Right-edge pan &amp; zoom handles:</strong> Drag the white ↔, ↕, and magnifying-glass pills on the screen edge, hold Alt and drag your pen, or pinch inward to fit.</span>
                 </li>
                 <li>
                   <span class="workflow-bullet">✓</span>
-                  <span><strong>Smart zoom navigation:</strong> Drag the right-edge magnifying glass handle up or down, hold Alt and drag your pen, or pinch inward on touch to fit the canvas.</span>
+                  <span><strong>Fast tactile controls:</strong> Right-click brush size dots to save presets, double-tap slider numbers to type or reset, and drag the screen eyedropper across displays.</span>
                 </li>
                 <li>
                   <span class="workflow-bullet">✓</span>
-                  <span><strong>Instant startup flow:</strong> Jump straight into canvas presets, reopen recent artwork, or save directly into your custom project folder.</span>
+                  <span><strong>Movable docks &amp; unified Open File:</strong> Rearrange left/right docks freely and open .sktz, .psd, animated .gif, or static images from one button.</span>
                 </li>
               </ul>
             </div>
@@ -1082,28 +2526,28 @@
                 <span style="color: var(--accent)">Hover or tap a key</span>
               </div>
               <div class="keypad-grid" id="keypadGrid">
-                <button type="button" class="keycap" data-info="Oil Bristle: Rich painterly bristle brush with wet color mixing."><span class="k-key">1</span><span class="k-label">Oil</span></button>
-                <button type="button" class="keycap" data-info="Z-Pen: Crisp manga inking pen with responsive pressure taper."><span class="k-key">2</span><span class="k-label">Z-Pen</span></button>
-                <button type="button" class="keycap" data-info="Rough Sketch: Textured organic sketching tool for loose thumbnails."><span class="k-key">3</span><span class="k-label">Rough</span></button>
-                <button type="button" class="keycap" data-info="Watercolor: Soft wet-edge pigment wash with smooth blending."><span class="k-key">4</span><span class="k-label">Water</span></button>
+                <button type="button" class="keycap" data-info="Oil Bristle (1): Rich painterly bristle brush with wet color mixing."><span class="k-key">1</span><span class="k-label">Oil</span></button>
+                <button type="button" class="keycap" data-info="Z-Pen (2): Crisp manga inking pen with responsive pressure taper."><span class="k-key">2</span><span class="k-label">Z-Pen</span></button>
+                <button type="button" class="keycap" data-info="Rough Sketch (3): Textured organic sketching tool for loose thumbnails."><span class="k-key">3</span><span class="k-label">Rough</span></button>
+                <button type="button" class="keycap" data-info="Watercolor (4): Soft wet-edge pigment wash with smooth blending."><span class="k-key">4</span><span class="k-label">Water</span></button>
 
-                <button type="button" class="keycap active" data-info="Magic Wand (Q): Click to select matching color areas, with All Layers, Shift Add, and Alt Subtract."><span class="k-key">Q</span><span class="k-label">Wand</span></button>
-                <button type="button" class="keycap" data-info="Wet Blender: Smooth directional pigment mixing and edge softening."><span class="k-key">W</span><span class="k-label">Blender</span></button>
-                <button type="button" class="keycap" data-info="Hard Eraser (E): Clean eraser with spring-loaded hold-to-erase support."><span class="k-key">E</span><span class="k-label">Eraser</span></button>
+                <button type="button" class="keycap" data-info="Magic Wand (Q): Click to select matching color areas, with All Layers, Shift Add, and Alt Subtract."><span class="k-key">Q</span><span class="k-label">Wand</span></button>
+                <button type="button" class="keycap" data-info="Wet Blender (W): Smooth directional pigment mixing and edge softening."><span class="k-key">W</span><span class="k-label">Blender</span></button>
+                <button type="button" class="keycap" data-info="Hard Eraser (E): Hold to erase and spring back, with optional 'Use negative of current pen' mimic mode."><span class="k-key">E</span><span class="k-label">Eraser</span></button>
                 <button type="button" class="keycap" data-info="Soft Eraser (R): Gentle feathered erasing for subtle lighting transitions."><span class="k-key">R</span><span class="k-label">Soft Era</span></button>
 
-                <button type="button" class="keycap" data-info="Lasso Selection (A): Freehand selection with Erode, Dilate, and Invert (I)."><span class="k-key">A</span><span class="k-label">Lasso</span></button>
-                <button type="button" class="keycap" data-info="Graphite Pencil (S): Natural toothy pencil feel with tilt and pressure sensitivity."><span class="k-key">S</span><span class="k-label">Pencil</span></button>
-                <button type="button" class="keycap muted" data-info="Custom Slot (D): Click in SketchtoolZ to assign any built-in or custom brush."><span class="k-key">D</span><span class="k-label">+ Add</span></button>
+                <button type="button" class="keycap" data-info="Lasso Selection (A): Freehand selection with zoomed pixel snapping, Erode, Dilate, and Invert (I)."><span class="k-key">A</span><span class="k-label">Lasso</span></button>
+                <button type="button" class="keycap active" data-info="S. Pencil (S): Grainy vertical-rectangle sketching pencil built for loose, tactile linework."><span class="k-key">S</span><span class="k-label">S. Pencil</span></button>
+                <button type="button" class="keycap" data-info="Airbrush (D): Smooth soft-feathered airbrush for gradients, blush, and atmospheric shading."><span class="k-key">D</span><span class="k-label">Airbrush</span></button>
                 <button type="button" class="keycap" data-info="Ink Pen (F): Smooth, clean linework pen tuned for responsive stabilization."><span class="k-key">F</span><span class="k-label">Ink Pen</span></button>
 
-                <button type="button" class="keycap" data-info="Paint Bucket (Z): Selection-aware flood fill with live tolerance control."><span class="k-key">Z</span><span class="k-label">Bucket</span></button>
+                <button type="button" class="keycap" data-info="Paint Bucket (Z): Flood Fill or Fill All with tolerance; switches to crisp non-AA Pixel Bucket in Pixel Art mode."><span class="k-key">Z</span><span class="k-label">Bucket</span></button>
                 <button type="button" class="keycap muted" data-info="Custom Slot (X): Open slot ready for your custom brushes (Shift+X swaps colors)."><span class="k-key">X</span><span class="k-label">+ Add</span></button>
                 <button type="button" class="keycap" data-info="Move Tool (C): Move a single layer, multi-selected layers, a folder, or a selection."><span class="k-key">C</span><span class="k-label">Move</span></button>
                 <button type="button" class="keycap muted" data-info="Custom Slot (V): Open slot ready for your favorite brush or scatter tool."><span class="k-key">V</span><span class="k-label">+ Add</span></button>
               </div>
               <div class="keypad-detail" id="keypadDetail">
-                <span><strong>Magic Wand (Q):</strong> Click to select matching color areas, with All Layers, Shift Add, and Alt Subtract.</span>
+                <span><strong>S. Pencil (S):</strong> Grainy vertical-rectangle sketching pencil built for loose, tactile linework.</span>
               </div>
             </div>
           </div>
@@ -1117,8 +2561,8 @@
             <div class="section-eyebrow">Get SketchtoolZ</div>
             <h2>Ready to start drawing?</h2>
             <p>
-              Download the beta build for Windows, Linux, or Android. Local, offline-first, and built with manual
-              one-click desktop updates from GitHub Releases.
+              Download the beta build for Windows, Linux, or Android laptops and tablets. Local, offline-first, and built
+              with quiet release checks and one-click desktop updates.
             </p>
 
             <div class="download-cards">
@@ -1127,7 +2571,7 @@
                   <span>Windows</span>
                   <span class="dl-badge">64-bit .exe</span>
                 </div>
-                <p>Windows 11 and Windows 10 installer with Windows Ink, WinTab profile, and one-click in-place updates.</p>
+                <p>Windows 11 and Windows 10 installer with Windows Ink, WinTab profile, update indicator dot, and one-click in-place updates.</p>
                 <div class="dl-links">
                   <a
                     href="https://github.com/greenmachine25/SketchtoolZ-releases/releases/latest"
@@ -1161,9 +2605,9 @@
               <div class="dl-card">
                 <div class="dl-title">
                   <span>Android</span>
-                  <span class="dl-badge">Sideload .apk</span>
+                  <span class="dl-badge">Laptops &amp; Tablets</span>
                 </div>
-                <p>Android 8.0+ sideloadable test APK with S-Pen and USI pressure, palm rejection, and 2-finger touch gestures.</p>
+                <p>Desktop-optimized sideload APK for Android laptops, ChromeOS, DeX, and tablets with visible mouse pointer, keyboard shortcuts, and S-Pen/USI stylus.</p>
                 <div class="dl-links">
                   <a
                     href="https://github.com/greenmachine25/SketchtoolZ-releases/releases/latest"
@@ -1285,24 +2729,22 @@
           });
         }
 
-        // Showcase preview switcher
-        var showcaseImg = document.getElementById('showcaseImg');
+        // Stylized CSS UI scene switcher
+        var scenes = document.querySelectorAll('.ui-scene');
         var tabs = document.querySelectorAll('.showcase-tab');
         tabs.forEach(function (tab) {
           tab.addEventListener('click', function () {
-            var nextSrc = tab.getAttribute('data-src');
-            if (!nextSrc || !showcaseImg) return;
+            var target = tab.getAttribute('data-target');
+            if (!target) return;
             tabs.forEach(function (t) {
               t.classList.remove('active');
               t.setAttribute('aria-selected', 'false');
             });
             tab.classList.add('active');
             tab.setAttribute('aria-selected', 'true');
-            showcaseImg.style.opacity = '0.35';
-            setTimeout(function () {
-              showcaseImg.src = nextSrc;
-              showcaseImg.style.opacity = '1';
-            }, 130);
+            scenes.forEach(function (scene) {
+              scene.classList.toggle('active', scene.getAttribute('data-scene') === target);
+            });
           });
         });
 
