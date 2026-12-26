@@ -25,6 +25,8 @@
     <a href="#default-keyboard-shortcuts">Shortcuts</a>
     ·
     <a href="#beta-disclaimer">Beta Disclaimer</a>
+    ·
+    <a href="#ai-disclosure">AI Disclosure</a>
   </p>
 </div>
 
@@ -50,10 +52,15 @@ Grab the latest installers and packages from the **[Releases](https://github.com
 ## Features
 
 - **Fast on Huge Canvases**: Draw on canvases up to `100,000 x 100,000 px` while only using memory where you actually paint, keeping large 4K and 8K pieces quick and smooth at every zoom and rotation angle.
-- **Customizable Brushes & 10 Built-In Surface Textures**:
-  - 33+ built-in brushes (including **S. Pencil** on `S` and **Airbrush** on `D`), 30 tip shapes, and 10 surface textures (4 procedural + 6 CC0 scanned paper/fabric/stone surfaces) plus custom PNG tip and texture uploads.
+- **Customizable Brushes, Dual Textures & `.sktz-pen` Sharing**:
+  - 48 built-in brushes (including **S. Pencil** on `S`, **Airbrush** on `D`, **Fluffy Cloud**, and smooth/textured inking pens like **Rough G-Pen**, **Fude Brush Pen**, **Dry Ink Brush**, **Chalk Inker**, and **Wedge Ink Pen**), 35 tip shapes (including `D. Pencil`, `Chalk`, `Rounded Triangle`, and `Cloud Billow`), and 22 crisp 512x512 seamless surface textures (16 procedural + 6 CC0 scanned surfaces) with **2-Texture Combine** (6 blend modes), Dual Brush tips, and Color Dynamics.
+  - **Curved Pressure Splines**, a **Dual-Handle Start/End Taper** slider, scroll-safe pen sliders, custom `.png`/`.bmp` tip and texture uploads (with auto-invert detection), **Edit Brush** in the full Pen Editor, and portable **`.sktz-pen`** export/import (embedding custom tips and textures automatically).
   - **Brush Size Preset Dots** on the slider (right-click to add/delete presets, double-click size readout to type an exact value), double-tap slider values to reset, and **Eraser Pen-Mimic** (`Use negative of current pen`).
-  - Smooth line stabilizer (`0-15` and `S-1` to `S-7` catch-up smoothing), Glazed & Buildup stroke modes, wet-mix blending, smudge, scatter brushes, Screen Eyedropper, and a curated 6-row artist palette.
+  - Smooth arc-length line stabilizer (`0-15` and `S-1` to `S-7` catch-up smoothing), Glazed & Buildup stroke modes, wet-mix blending, smudge, scatter brushes, Screen Eyedropper, and a curated 6-row artist palette.
+- **On-Canvas Hot Dial**:
+  - Clean translucent rotary donut + filled center circle anchored in the lower-right of the canvas (strictly above the animation timeline).
+  - Drag clockwise or counter-clockwise for context-aware controls: dilate/erode active selections when something is selected, or scale brush size while painting. Tap the filled center circle to mimic pressing `Enter`.
+  - Dedicated **Hot Dial** tab in Settings to customize size, transparency, corner placement, sensitivity, direction, per-tool ring actions, and center tap action.
 - **Animation Timeline & GIF Workflow**:
   - Hideable bottom animation timeline (open/closed state saved per `.sktz` project) with shared layers and independent per-frame artwork, playback, FPS, and loop controls.
   - Right-click **Onion Skin** for customizable Before/After colors, 0-5 frames each way, opacity, and tint toggle.
@@ -74,9 +81,10 @@ Grab the latest installers and packages from the **[Releases](https://github.com
   - **Paint Bucket (`Z`)**, **Linear & Radial Gradients (`G`)**, **Move (`C`)**, **Free Transform (`Ctrl+T`)**, **Perspective**, **Mesh**, and **Liquify Warp**.
 - **Drawing Tablets, Touch & Desktop Android**:
   - Works smoothly with Wacom, Huion, XP-Pen, Windows Ink, Linux tablets, and Android laptop/tablet S-Pen and USI styluses with pressure, tilt, twist, palm rejection, right-edge Pan (`↔`/`↕`) & Zoom drag handles, and Auto/GPU/CPU performance modes.
-- **Unified File Formats & Offline Privacy**:
-  - Unified **Open File...** for `.sktz`, multi-layer `.psd`, animated `.gif`, `.png`, `.jpg`, `.webp`, and `.bmp`, plus automatic local crash recovery.
-  - 100% offline with no accounts or tracking. Desktop checks quietly for new GitHub Releases and shows a small green indicator dot when an update is ready.
+- **Unified File Formats, Smart Startup & Offline Privacy**:
+  - Start Screen and New Canvas remember and highlight your last used or saved canvas automatically.
+  - Unified **Open File...** for `.sktz`, multi-layer `.psd`, animated `.gif`, `.png`, `.jpg`, `.webp`, `.bmp`, and `.sktz-pen` brush files, plus automatic local crash recovery and full Settings Backup & Sync.
+  - 100% offline with no accounts, tracking, or AI training. Desktop checks quietly for new GitHub Releases and shows a small green indicator dot when an update is ready.
 
 ---
 
@@ -110,6 +118,10 @@ All 16 slots in the `1234 / QWER / ASDF / ZXCV` keypad support **spring-loaded s
 ## Beta Disclaimer
 
 SketchtoolZ is currently in **beta**. We are working to build a reliable, responsive drawing application, and features or file behavior may change between beta updates. By downloading or using SketchtoolZ, you acknowledge that it is provided **"as is"** without warranty of any kind, and that the developer is not responsible or liable for any data loss, unexpected behavior, crashes, or damages resulting from its use. Please back up important artwork regularly.
+
+## AI Disclosure
+
+SketchtoolZ is not vibe coded. Every feature, interface, and workflow is completely directed and designed by humans. Our code has been AI assisted for optimizations, security testing, and performance checks, while keeping all functions clear and intentional. Human direction, human creation. Nothing you draw, import, or save in this app is ever fed to AI. SketchtoolZ is simply a specialized, offline tool built for specific kinds of digital artists.
 
 ## Copyright & License
 
