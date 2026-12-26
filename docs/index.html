@@ -1376,7 +1376,7 @@
         color: var(--text-soft);
       }
 
-      /* Borderless Feature Cards */
+      /* Visual-First Feature Showcase Cards */
       .feature-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1386,8 +1386,11 @@
       .feature-card {
         background: var(--surface);
         border-radius: var(--radius-md);
-        padding: 28px;
+        padding: 16px 16px 20px;
         box-shadow: var(--shadow-sm);
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
         transition: transform 0.35s var(--ease-out), background 0.25s ease, box-shadow 0.35s ease;
       }
 
@@ -1397,29 +1400,219 @@
         box-shadow: var(--shadow-md);
       }
 
-      .feature-icon {
-        width: 44px;
-        height: 44px;
+      .feature-graphic {
+        height: 150px;
         border-radius: 13px;
-        background: var(--accent-pill);
-        color: var(--accent);
-        display: inline-flex;
+        background: var(--ui-stage);
+        border: 1px solid var(--ui-border);
+        position: relative;
+        overflow: hidden;
+        display: flex;
         align-items: center;
         justify-content: center;
-        margin-bottom: 18px;
+        padding: 14px;
+      }
+
+      .feature-card-copy {
+        padding: 0 4px;
       }
 
       .feature-card h3 {
-        font-size: 17px;
-        font-weight: 700;
-        margin-bottom: 8px;
-        letter-spacing: -0.01em;
+        font-size: 16.5px;
+        font-weight: 750;
+        margin-bottom: 5px;
+        letter-spacing: -0.015em;
       }
 
       .feature-card p {
+        font-size: 13.5px;
+        color: var(--text-soft);
+        line-height: 1.5;
+      }
+
+      /* Mini graphic helpers inside visual feature cards */
+      .fg-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 3px 9px;
+        border-radius: 999px;
+        background: var(--ui-card);
+        border: 1px solid var(--ui-border);
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--text);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+      }
+
+      .fg-pill.accent {
+        background: var(--accent-grad);
+        border-color: transparent;
+        color: #ffffff;
+      }
+
+      .fg-tile-3x3 {
+        display: grid;
+        grid-template-columns: repeat(3, 30px);
+        grid-template-rows: repeat(3, 30px);
+        gap: 4px;
+        padding: 6px;
+        border-radius: 10px;
+        background: var(--ui-card);
+        border: 1px solid var(--ui-border);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+      }
+
+      .fg-tile-cell {
+        border-radius: 5px;
+        background: var(--ui-card-soft);
+        border: 1px solid var(--ui-border);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .fg-tile-cell.center {
+        background: var(--accent-pill);
+        border-color: var(--accent);
+        box-shadow: 0 0 0 1.5px var(--accent);
+      }
+
+      .fg-tile-cell::after {
+        content: '';
+        position: absolute;
+        inset: 7px;
+        border-radius: 3px;
+        background: var(--accent);
+        opacity: 0.28;
+      }
+
+      .fg-tile-cell.center::after {
+        opacity: 0.92;
+      }
+
+      .fg-taper-track {
+        width: 100%;
+        height: 8px;
+        border-radius: 999px;
+        background: var(--ui-card-soft);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .fg-taper-left {
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 34%;
+        background: var(--accent-grad);
+        border-radius: 999px 0 0 999px;
+      }
+
+      .fg-taper-right {
+        position: absolute;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        width: 28%;
+        background: linear-gradient(135deg, #06b6d4, #0d9488);
+        border-radius: 0 999px 999px 0;
+      }
+
+      .fg-onion-stage {
+        position: relative;
+        width: 150px;
+        height: 84px;
+      }
+
+      .fg-onion-frame {
+        position: absolute;
+        width: 58px;
+        height: 58px;
+        border-radius: 14px;
+        top: 12px;
+        border: 2px solid transparent;
+      }
+
+      .fg-onion-frame.prev {
+        left: 8px;
+        background: rgba(236, 72, 153, 0.16);
+        border-color: rgba(236, 72, 153, 0.55);
+        transform: rotate(-8deg);
+      }
+
+      .fg-onion-frame.curr {
+        left: 46px;
+        top: 8px;
+        background: var(--accent-pill);
+        border-color: var(--accent);
+        box-shadow: 0 8px 20px rgba(13, 148, 136, 0.25);
+        z-index: 2;
+      }
+
+      .fg-onion-frame.next {
+        left: 84px;
+        background: rgba(6, 182, 212, 0.16);
+        border-color: rgba(6, 182, 212, 0.55);
+        transform: rotate(8deg);
+      }
+
+      /* Full Feature Rounded-Rectangle Wall */
+      .all-features-wrap {
+        margin-top: 56px;
+      }
+
+      .all-features-head {
+        text-align: center;
+        margin-bottom: 24px;
+      }
+
+      .all-features-head h3 {
+        font-size: clamp(20px, 2.4vw, 26px);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        margin-bottom: 4px;
+      }
+
+      .all-features-head p {
         font-size: 14px;
         color: var(--text-soft);
-        line-height: 1.62;
+      }
+
+      .feature-pills-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .feature-pill-card {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 14px;
+        border-radius: 14px;
+        background: var(--surface);
+        border: 1px solid var(--ui-border);
+        box-shadow: var(--shadow-sm);
+        font-size: 13px;
+        font-weight: 650;
+        color: var(--text);
+        transition: transform 0.22s var(--ease-out), border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+      }
+
+      .feature-pill-card:hover {
+        transform: translateY(-2px);
+        background: var(--surface-hover);
+        border-color: rgba(13, 148, 136, 0.45);
+        box-shadow: var(--shadow-md);
+      }
+
+      .feature-pill-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 3px;
+        background: var(--accent-grad);
+        flex-shrink: 0;
       }
 
       /* Workflow & Interactive 4x4 Keypad Section */
@@ -1749,6 +1942,9 @@
         .feature-grid {
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
+        .feature-pills-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
         .workflow-grid,
         .download-cards {
           grid-template-columns: 1fr;
@@ -1781,6 +1977,9 @@
         }
         .feature-grid {
           grid-template-columns: 1fr;
+        }
+        .feature-pills-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
         }
         .hero {
           padding: 48px 0 44px;
@@ -2390,148 +2589,225 @@
         <div class="container">
           <div class="section-head" data-reveal>
             <div class="section-eyebrow">Capabilities</div>
-            <h2>Everything you need to sketch, animate, and finish without clutter.</h2>
+            <h2>Built to show, not slow you down.</h2>
             <p>
-              Designed to stay quiet and responsive so your pen always feels directly connected to the canvas.
+              Clean studio tools designed to stay quiet and responsive under your pen.
             </p>
           </div>
 
+          <!-- 6 Visual Graphic Cards -->
           <div class="feature-grid">
+            <!-- 1. Custom Pens, Curved Pressure & Dual Textures -->
             <article class="feature-card" data-reveal>
-              <div class="feature-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
-                  <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
-                  <path d="M2 2l7.586 7.586"></path>
-                </svg>
+              <div class="feature-graphic" aria-hidden="true">
+                <div style="width:100%; max-width:240px; display:flex; flex-direction:column; gap:9px;">
+                  <div style="height:64px; border-radius:10px; background:var(--ui-card); border:1px solid var(--ui-border); position:relative; overflow:hidden; padding:8px;">
+                    <svg width="100%" height="100%" viewBox="0 0 180 48" preserveAspectRatio="none">
+                      <line x1="8" y1="42" x2="172" y2="6" stroke="currentColor" stroke-opacity="0.16" stroke-dasharray="3 3" stroke-width="1"></line>
+                      <path d="M 8 42 C 56 40, 88 28, 118 18 C 142 10, 158 7, 172 6" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"></path>
+                      <circle cx="8" cy="42" r="3.5" fill="var(--accent)" stroke="#ffffff" stroke-width="1.5"></circle>
+                      <circle cx="106" cy="22" r="4" fill="var(--accent)" stroke="#ffffff" stroke-width="1.5"></circle>
+                      <circle cx="172" cy="6" r="3.5" fill="var(--accent)" stroke="#ffffff" stroke-width="1.5"></circle>
+                    </svg>
+                  </div>
+                  <div style="display:flex; flex-direction:column; gap:5px; padding:7px 9px; border-radius:10px; background:var(--ui-card); border:1px solid var(--ui-border);">
+                    <div style="display:flex; justify-content:space-between; font-size:9.5px; font-weight:700; color:var(--text-muted);">
+                      <span>Start Taper</span>
+                      <span style="color:var(--accent)">.sktz-pen</span>
+                      <span>End Taper</span>
+                    </div>
+                    <div class="fg-taper-track">
+                      <div class="fg-taper-left"></div>
+                      <div class="fg-taper-right"></div>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <h3>48 Brushes, Dual Textures &amp; .sktz-pen</h3>
-              <p>
-                Smooth and textured inking pens (including Rough G-Pen, Fude Brush, Dry Ink, and Chalk Inker), Fluffy
-                Cloud, S. Pencil, 35 tip shapes, and 22 crisp 512px textures with 2-texture combining. Includes curved
-                pressure splines, dual-handle Start/End Taper, PNG/BMP uploads, full Pen Editor access, and portable .sktz-pen sharing.
-              </p>
+              <div class="feature-card-copy">
+                <h3>Custom Pens &amp; Dual Textures</h3>
+                <p>48 brushes, 35 tips, 22 crisp textures, curved pressure splines, and portable .sktz-pen export.</p>
+              </div>
             </article>
 
+            <!-- 2. On-Canvas Hot Dial -->
             <article class="feature-card" data-reveal data-delay="1">
-              <div class="feature-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-                  <path d="M7 4v16M17 4v16M2 9h5M17 9h5M2 15h5M17 15h5"></path>
-                </svg>
+              <div class="feature-graphic" aria-hidden="true">
+                <div style="display:flex; align-items:center; gap:16px;">
+                  <div style="position:relative; width:84px; height:84px; display:flex; align-items:center; justify-content:center;">
+                    <svg width="84" height="84" viewBox="0 0 100 100" style="filter:drop-shadow(0 6px 14px rgba(0,0,0,0.22));">
+                      <circle cx="50" cy="50" r="38.5" fill="none" stroke="#181d26" stroke-width="17" opacity="0.68"></circle>
+                      <circle cx="50" cy="50" r="47" fill="none" stroke="var(--accent)" stroke-width="1.8" opacity="0.85"></circle>
+                      <circle cx="50" cy="50" r="30" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1.2"></circle>
+                      <circle cx="80" cy="27" r="4.5" fill="var(--accent)" stroke="#ffffff" stroke-width="1.4"></circle>
+                      <circle cx="50" cy="50" r="22" fill="#181d26" opacity="0.72" stroke="rgba(255,255,255,0.28)" stroke-width="1.4"></circle>
+                    </svg>
+                  </div>
+                  <div style="display:flex; flex-direction:column; gap:6px; align-items:flex-start;">
+                    <span class="fg-pill accent">Size 28 px</span>
+                    <span class="fg-pill">Dilate +3 px</span>
+                    <span class="fg-pill">Center: Enter</span>
+                  </div>
+                </div>
               </div>
-              <h3>Animation Timeline &amp; GIF Export</h3>
-              <p>
-                Shared layers across frames with independent per-frame artwork, customizable pink/cyan Onion Skin
-                (0-5 frames each way), hideable timeline saved per project, animated .gif import, and Spritesheet, GIF, or .zip export.
-              </p>
+              <div class="feature-card-copy">
+                <h3>On-Canvas Hot Dial</h3>
+                <p>Drag CW or CCW to scale brushes or dilate selections. Tap the center to press Enter.</p>
+              </div>
             </article>
 
+            <!-- 3. Mesh Transform & Liquify Warp -->
             <article class="feature-card" data-reveal data-delay="2">
-              <div class="feature-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="9"></circle>
-                  <path d="M7 15c2-4 5-6 10-7"></path>
+              <div class="feature-graphic" aria-hidden="true">
+                <svg width="210" height="118" viewBox="0 0 210 118" fill="none">
+                  <path d="M 28 24 C 76 8, 134 10, 182 28 C 194 58, 184 82, 174 96 C 128 110, 72 104, 24 92 C 16 66, 20 44, 28 24 Z" fill="var(--accent-pill)" stroke="var(--accent)" stroke-width="2"></path>
+                  <path d="M 78 15 C 74 48, 72 74, 72 100" stroke="var(--accent)" stroke-opacity="0.55" stroke-width="1.4" stroke-dasharray="3 3"></path>
+                  <path d="M 134 16 C 140 48, 136 74, 128 103" stroke="var(--accent)" stroke-opacity="0.55" stroke-width="1.4" stroke-dasharray="3 3"></path>
+                  <path d="M 22 58 C 76 46, 134 52, 186 62" stroke="var(--accent)" stroke-opacity="0.55" stroke-width="1.4" stroke-dasharray="3 3"></path>
+                  <circle cx="28" cy="24" r="4" fill="var(--accent)" stroke="#ffffff" stroke-width="1.5"></circle>
+                  <circle cx="105" cy="14" r="4.5" fill="var(--accent)" stroke="#ffffff" stroke-width="1.5"></circle>
+                  <circle cx="182" cy="28" r="4" fill="var(--accent)" stroke="#ffffff" stroke-width="1.5"></circle>
+                  <circle cx="104" cy="52" r="5" fill="#06b6d4" stroke="#ffffff" stroke-width="1.6"></circle>
+                  <circle cx="24" cy="92" r="4" fill="var(--accent)" stroke="#ffffff" stroke-width="1.5"></circle>
+                  <circle cx="174" cy="96" r="4" fill="var(--accent)" stroke="#ffffff" stroke-width="1.5"></circle>
                 </svg>
               </div>
-              <h3>Pro Effects &amp; RGB Tone Curve</h3>
-              <p>
-                Grade and finish with Tone Curve (RGB + Master) + live histogram, Color Balance, Bloom/Glow, Drop Shadow,
-                Gaussian/Motion/Radial Blur, Sharpen, Halftone, Chromatic Aberration, Texture Grain, and 1-click Apply to All Frames.
-              </p>
+              <div class="feature-card-copy">
+                <h3>Mesh Transform &amp; Liquify</h3>
+                <p>Sculpt with Bicubic Mesh grids, Perspective warp, Free Corner, and smooth Liquify Push.</p>
+              </div>
             </article>
 
+            <!-- 4. Animation Timeline & Onion Skin -->
             <article class="feature-card" data-reveal>
-              <div class="feature-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="3" width="18" height="18" rx="3"></rect>
-                  <path d="M9 3v18M15 3v18M3 9h18M3 15h18"></path>
-                </svg>
+              <div class="feature-graphic" aria-hidden="true">
+                <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
+                  <div class="fg-onion-stage">
+                    <div class="fg-onion-frame prev"></div>
+                    <div class="fg-onion-frame curr"></div>
+                    <div class="fg-onion-frame next"></div>
+                  </div>
+                  <div style="display:flex; gap:6px;">
+                    <span class="fg-pill accent">▶ 12 fps</span>
+                    <span class="fg-pill">GIF</span>
+                    <span class="fg-pill">Sheet</span>
+                  </div>
+                </div>
               </div>
-              <h3>Multi-Frame Canvas Menu</h3>
-              <p>
-                Resize with a 9-point anchor, scale with Nearest/Bilinear/Bicubic resampling, crop to selection, trim
-                transparent edges, flip, rotate, toggle Seamless Tiled Mode, or edit DPI across every animation frame in one undo step.
-              </p>
+              <div class="feature-card-copy">
+                <h3>Animation &amp; Onion Skin</h3>
+                <p>Shared-layer timeline with pink/cyan Onion Skin, GIF import, and Spritesheet or .zip export.</p>
+              </div>
             </article>
 
+            <!-- 5. Seamless Tile Mode & Pixel Art -->
             <article class="feature-card" data-reveal data-delay="1">
-              <div class="feature-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="3" width="7" height="7"></rect>
-                  <rect x="14" y="3" width="7" height="7"></rect>
-                  <rect x="14" y="14" width="7" height="7"></rect>
-                  <rect x="3" y="14" width="7" height="7"></rect>
-                </svg>
+              <div class="feature-graphic" aria-hidden="true">
+                <div style="display:flex; align-items:center; gap:14px;">
+                  <div class="fg-tile-3x3">
+                    <div class="fg-tile-cell"></div>
+                    <div class="fg-tile-cell"></div>
+                    <div class="fg-tile-cell"></div>
+                    <div class="fg-tile-cell"></div>
+                    <div class="fg-tile-cell center"></div>
+                    <div class="fg-tile-cell"></div>
+                    <div class="fg-tile-cell"></div>
+                    <div class="fg-tile-cell"></div>
+                    <div class="fg-tile-cell"></div>
+                  </div>
+                  <div style="display:flex; flex-direction:column; gap:6px; align-items:flex-start;">
+                    <span class="fg-pill accent">3x3 Live Wrap</span>
+                    <span class="fg-pill">1px Perfect</span>
+                    <span class="fg-pill">No-AA Fill</span>
+                  </div>
+                </div>
               </div>
-              <h3>Dedicated Pixel Art Studio</h3>
-              <p>
-                Crisp nearest-neighbor previews on canvases up to 256px, non-AA Pixel Paint Bucket (Flood Fill &amp; Fill All),
-                zoomed pixel-snapped Lasso and Rect Select, Pixel-Perfect 1px lines, dithering, and perceptual Color Condenser.
-              </p>
+              <div class="feature-card-copy">
+                <h3>Seamless Tile &amp; Pixel Art</h3>
+                <p>Live 3x3 wrap-around game tiles, crisp nearest-neighbor zoom, dithering, and Color Condenser.</p>
+              </div>
             </article>
 
+            <!-- 6. Pro Effects & RGB Tone Curve -->
             <article class="feature-card" data-reveal data-delay="2">
-              <div class="feature-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-                  <polyline points="2 17 12 22 22 17"></polyline>
-                  <polyline points="2 12 12 17 22 12"></polyline>
-                </svg>
+              <div class="feature-graphic" aria-hidden="true">
+                <div style="width:100%; max-width:236px; display:flex; flex-direction:column; gap:8px;">
+                  <div style="height:76px; border-radius:10px; background:var(--ui-card); border:1px solid var(--ui-border); position:relative; overflow:hidden;">
+                    <div class="ui-histogram">
+                      <span class="ui-hist-bar" style="height:24%"></span>
+                      <span class="ui-hist-bar" style="height:48%"></span>
+                      <span class="ui-hist-bar" style="height:76%"></span>
+                      <span class="ui-hist-bar" style="height:60%"></span>
+                      <span class="ui-hist-bar" style="height:88%"></span>
+                      <span class="ui-hist-bar" style="height:70%"></span>
+                      <span class="ui-hist-bar" style="height:42%"></span>
+                      <span class="ui-hist-bar" style="height:28%"></span>
+                    </div>
+                    <svg class="ui-curve-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+                      <path d="M 0 100 C 26 94, 38 58, 56 38 C 72 20, 82 8, 100 0" fill="none" stroke="var(--accent)" stroke-width="2.6" vector-effect="non-scaling-stroke"></path>
+                    </svg>
+                  </div>
+                  <div style="display:flex; gap:6px; justify-content:center;">
+                    <span class="fg-pill accent">Bloom</span>
+                    <span class="fg-pill">Halftone</span>
+                    <span class="fg-pill">15 Blends</span>
+                  </div>
+                </div>
               </div>
-              <h3>Layer Folders &amp; 15 Blend Modes</h3>
-              <p>
-                Nested folders, Ctrl/Shift multi-select batch edits, live hover preview across all 15 W3C blend modes
-                (including Color grayscale), inline Clip &amp; Alpha Lock icons, and unified Open File for .sktz, .psd, .gif, and images.
-              </p>
+              <div class="feature-card-copy">
+                <h3>Pro Effects &amp; Tone Curve</h3>
+                <p>RGB Tone Curves, Color Balance, blurs, glow, halftone, and 1-click Apply to All Frames.</p>
+              </div>
             </article>
+          </div>
 
-            <article class="feature-card" data-reveal>
-              <div class="feature-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M5 3a2 2 0 0 0-2 2"></path>
-                  <path d="M19 3a2 2 0 0 1 2 2"></path>
-                  <path d="M21 19a2 2 0 0 1-2 2"></path>
-                  <path d="M5 21a2 2 0 0 1-2-2"></path>
-                  <path d="M9 3h1M9 21h1M14 3h1M14 21h1M3 9v1M21 9v1M3 14v1M21 14v1"></path>
-                </svg>
-              </div>
-              <h3>Selections, Gradients &amp; Warp</h3>
-              <p>
-                Lasso, Rectangle Select, Magic Wand, and Mask Pen with Erode/Dilate and Invert, plus selection-clipped
-                Linear &amp; Radial Gradients, Free Transform, Perspective, Bicubic Mesh, and Liquify Warp.
-              </p>
-            </article>
-
-            <article class="feature-card" data-reveal data-delay="1">
-              <div class="feature-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M2 22l1-1h3l9-9"></path>
-                  <path d="M3 21v-3l9-9"></path>
-                  <path d="M15 6l3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4z"></path>
-                </svg>
-              </div>
-              <h3>Canvas Hot Dial &amp; Stylus Flow</h3>
-              <p>
-                Drag the translucent on-canvas Hot Dial clockwise or counter-clockwise to resize brushes or dilate and
-                erode active selections, and tap the center to mimic Enter. Fully customizable in its own Settings tab,
-                paired with scroll-safe pen sliders and tuned Windows, Linux, and Android S-Pen/USI stylus input.
-              </p>
-            </article>
-
-            <article class="feature-card" data-reveal data-delay="2">
-              <div class="feature-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="11" width="18" height="11" rx="2"></rect>
-                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                </svg>
-              </div>
-              <h3>Offline-First &amp; Quiet Updates</h3>
-              <p>
-                No sign-ins, no subscriptions, and zero telemetry. Local crash recovery keeps work safe, while desktop
-                shows a small green dot on the update button whenever a new GitHub Release is ready to install.
-              </p>
-            </article>
+          <!-- Dedicated All-Features Rounded Rectangle Wall -->
+          <div class="all-features-wrap" data-reveal>
+            <div class="all-features-head">
+              <h3>Everything inside SketchtoolZ</h3>
+              <p>Every core studio tool ready out of the box.</p>
+            </div>
+            <div class="feature-pills-grid">
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Animation Timeline</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Pink &amp; Cyan Onion Skin</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Canvas Hot Dial</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Mesh Transform</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Liquify Warp</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Perspective &amp; Free Corner</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Custom Pen Editor</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Portable .sktz-pen Files</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>2-Texture Combine</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Dual Brush Tips</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Curved Pressure Splines</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Dual Start / End Taper</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>48 Built-In Brushes</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>35 Tip Shapes (PNG &amp; BMP)</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>22 Seamless 512px Textures</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Seamless Tile Mode (3x3)</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Pixel Art Studio</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Pixel-Perfect 1px</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Non-AA Pixel Bucket</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Color Condenser</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Sprite Sheet Slicer</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>GIF &amp; .ZIP Export</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Symmetry &amp; Mirror Guides</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Perspective &amp; Circle Rulers</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>QuickShape Recognition</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Text Tool &amp; Outlines</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Layer Masks &amp; Clipping</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Nested Layer Folders</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>15 W3C Blend Modes</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>RGB Tone Curve</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Color Balance &amp; Gradient Map</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Bloom, Shadow &amp; Halftone</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Lasso, Wand &amp; Mask Pen</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Selection Dilate &amp; Erode</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Multi-Layer .PSD Support</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>100K Sparse Canvases</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Spring-Loaded 4x4 Keypad</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Scroll-Safe Pen Sliders</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Settings Backup &amp; Sync</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>100% Offline &amp; Local</span></div>
+            </div>
           </div>
         </div>
       </section>
