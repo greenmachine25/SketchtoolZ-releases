@@ -53,7 +53,7 @@ Grab the latest installers and packages from the **[Releases](https://github.com
 
 ## Features
 
-- **Fast on Huge Canvases**: Draw on canvases up to `100,000 x 100,000 px` while only using memory where you actually paint, keeping large 4K and 8K pieces quick and smooth at every zoom and rotation angle.
+- **High-Resolution Canvases**: Draw smoothly on large, high-res 4K and 8K pieces while staying quick and responsive at every zoom and rotation angle.
 - **Per-Document Notes, Reference Viewer & Custom Document Swatches (`Shift+N`)**:
   - Store reference images, bold-formatted text notes, and custom 12-color **Document Swatches** right inside each `.sktz` file.
   - Dock as a full vertical side panel, resize directly under Layers, or pop out into a **Floating / Hovering** window with saved screen position and semi-transparent **Draw-Over** click-through tracing mode.

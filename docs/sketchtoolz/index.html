@@ -64,37 +64,37 @@
       }
 
       html.dark {
-        --bg: #181c22;
-        --bg-soft: #1f242c;
-        --surface: #232932;
-        --surface-hover: #2a313c;
-        --surface-nav: rgba(24, 28, 34, 0.78);
-        --text: #edf4f6;
-        --text-soft: #9fb2ba;
-        --text-muted: #6e818a;
+        --bg: #1e1d22;
+        --bg-soft: #25242a;
+        --surface: #2a292e;
+        --surface-hover: #333238;
+        --surface-nav: rgba(30, 29, 34, 0.82);
+        --text: #ecebef;
+        --text-soft: #b2b0ba;
+        --text-muted: #84828d;
         --accent: #14b8a6;
         --accent-deep: #2dd4bf;
         --accent-grad: linear-gradient(135deg, #0d9488 0%, #14b8a6 55%, #06b6d4 100%);
         --accent-grad-hover: linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #0891b2 100%);
-        --accent-pill: rgba(20, 184, 166, 0.16);
-        --shadow-sm: 0 10px 26px rgba(0, 0, 0, 0.24);
-        --shadow-md: 0 22px 54px rgba(0, 0, 0, 0.36);
-        --shadow-lg: 0 36px 96px rgba(0, 0, 0, 0.5);
-        --glow: radial-gradient(circle at 50% 40%, rgba(20, 184, 166, 0.2), rgba(6, 182, 212, 0.07) 45%, transparent 72%);
+        --accent-pill: rgba(20, 184, 166, 0.2);
+        --shadow-sm: 0 10px 26px rgba(0, 0, 0, 0.28);
+        --shadow-md: 0 22px 54px rgba(0, 0, 0, 0.4);
+        --shadow-lg: 0 36px 96px rgba(0, 0, 0, 0.54);
+        --glow: radial-gradient(circle at 50% 40%, rgba(20, 184, 166, 0.18), rgba(6, 182, 212, 0.06) 45%, transparent 72%);
 
-        /* Stylized CSS Studio UI tokens (Dark) */
-        --ui-shell: #171b22;
-        --ui-bar: #1f252e;
-        --ui-panel: #1d232c;
-        --ui-card: #262e39;
-        --ui-card-soft: #2c3542;
-        --ui-card-active: rgba(20, 184, 166, 0.2);
-        --ui-stage: #14181e;
-        --ui-canvas: #f3f6f9;
-        --ui-border: rgba(237, 244, 246, 0.08);
-        --ui-popover: #222933;
-        --ui-popover-shadow: 0 22px 48px rgba(0, 0, 0, 0.5);
-        --ui-pill-dark: #11161c;
+        /* Stylized CSS Studio UI tokens (Dark Charcoal) */
+        --ui-shell: #201f24;
+        --ui-bar: #2a292e;
+        --ui-panel: #27262b;
+        --ui-card: #333238;
+        --ui-card-soft: #3d3c43;
+        --ui-card-active: rgba(20, 184, 166, 0.22);
+        --ui-stage: #1b1a1f;
+        --ui-canvas: #f3f5f7;
+        --ui-border: rgba(255, 255, 255, 0.08);
+        --ui-popover: #2c2b31;
+        --ui-popover-shadow: 0 22px 48px rgba(0, 0, 0, 0.52);
+        --ui-pill-dark: #2a292e;
       }
 
       * {
@@ -410,16 +410,14 @@
 
       /* Top Studio Bar */
       .ui-topbar {
-        height: 44px;
-        padding: 0 14px;
+        height: 40px;
+        padding: 0 12px;
         background: var(--ui-bar);
         border-bottom: 1px solid var(--ui-border);
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 10px;
-        font-size: 11.5px;
-        font-weight: 600;
         color: var(--text-soft);
       }
 
@@ -430,85 +428,95 @@
         min-width: 0;
       }
 
-      .ui-dot-brand {
+      .ui-brand-mark {
         width: 18px;
         height: 18px;
-        border-radius: 6px;
-        background: var(--accent-grad);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        color: #fff;
-        font-size: 10px;
-        font-weight: 800;
-        margin-right: 4px;
+        object-fit: contain;
+        display: block;
         flex-shrink: 0;
       }
 
-      .ui-menu-pill {
-        padding: 4px 10px;
-        border-radius: 8px;
-        color: var(--text-soft);
-        white-space: nowrap;
+      .ui-skel-bar {
+        display: inline-block;
+        height: 6px;
+        border-radius: 999px;
+        background: var(--text-muted);
+        opacity: 0.34;
+        flex-shrink: 0;
       }
 
-      .ui-menu-pill.active {
-        background: var(--ui-card-active);
-        color: var(--accent);
-        font-weight: 700;
+      .ui-skel-bar.strong {
+        opacity: 0.56;
+      }
+
+      .ui-skel-bar.accent {
+        background: var(--accent);
+        opacity: 0.72;
+      }
+
+      .ui-doc-tabs {
+        display: flex;
+        align-items: flex-end;
+        gap: 4px;
+        padding: 5px 12px 0;
+        background: var(--ui-panel);
+        border-bottom: 1px solid var(--ui-border);
+      }
+
+      .ui-doc-tab {
+        height: 22px;
+        padding: 0 12px;
+        border-radius: 7px 7px 0 0;
+        background: var(--ui-card-soft);
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .ui-doc-tab.active {
+        background: var(--ui-card);
+        box-shadow: 0 -1px 0 var(--ui-border);
       }
 
       .ui-stat-pill {
-        padding: 4px 10px;
+        height: 24px;
+        padding: 0 9px;
         border-radius: 999px;
         background: var(--ui-card);
-        color: var(--text);
-        font-size: 11px;
-        font-weight: 700;
+        color: var(--text-soft);
         display: inline-flex;
         align-items: center;
-        gap: 5px;
-        white-space: nowrap;
-      }
-
-      .ui-stat-pill span {
-        color: var(--accent);
+        gap: 6px;
+        flex-shrink: 0;
       }
 
       .ui-icon-btn {
-        width: 26px;
-        height: 26px;
-        border-radius: 8px;
+        width: 24px;
+        height: 24px;
+        border-radius: 7px;
         background: var(--ui-card);
         display: inline-flex;
         align-items: center;
         justify-content: center;
         color: var(--text-soft);
         position: relative;
-        font-size: 11px;
-        font-weight: 700;
+        flex-shrink: 0;
       }
 
       .ui-icon-btn.active {
-        background: var(--accent-grad);
+        background: #115e59;
         color: #ffffff;
       }
 
-      .ui-update-dot {
-        position: absolute;
-        top: 3px;
-        right: 3px;
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: #22c55e;
-        box-shadow: 0 0 0 2px var(--ui-card);
+      .ui-icon-btn.teal {
+        background: var(--accent-grad);
+        color: #ffffff;
       }
 
       /* Studio Main 3-Column Layout */
       .ui-body {
         display: grid;
-        grid-template-columns: 188px minmax(0, 1fr) 186px;
+        grid-template-columns: 192px minmax(0, 1fr) 196px;
         min-height: 368px;
       }
 
@@ -518,10 +526,10 @@
 
       .ui-dock {
         background: var(--ui-panel);
-        padding: 11px;
+        padding: 10px;
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: 9px;
         border-right: 1px solid var(--ui-border);
       }
 
@@ -532,32 +540,21 @@
 
       .ui-box {
         background: var(--ui-card);
-        border-radius: 12px;
-        padding: 9px;
+        border-radius: 11px;
+        padding: 8px;
         border: 1px solid var(--ui-border);
-      }
-
-      .ui-box-head {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        font-size: 10.5px;
-        font-weight: 700;
-        letter-spacing: 0.01em;
-        color: var(--text-muted);
-        margin-bottom: 7px;
       }
 
       /* Stylized Color Wheel + Palette */
       .ui-color-row {
         display: flex;
         align-items: center;
-        gap: 10px;
+        gap: 9px;
       }
 
       .ui-wheel {
-        width: 56px;
-        height: 56px;
+        width: 54px;
+        height: 54px;
         border-radius: 50%;
         background: conic-gradient(
           #ef4444,
@@ -578,8 +575,8 @@
       }
 
       .ui-wheel-inner {
-        width: 36px;
-        height: 36px;
+        width: 34px;
+        height: 34px;
         border-radius: 50%;
         background: var(--ui-card);
         display: flex;
@@ -588,8 +585,8 @@
       }
 
       .ui-wheel-sv {
-        width: 22px;
-        height: 22px;
+        width: 20px;
+        height: 20px;
         border-radius: 4px;
         background: linear-gradient(135deg, #ffffff 0%, #14b8a6 55%, #0f172a 100%);
       }
@@ -602,23 +599,6 @@
         min-width: 0;
       }
 
-      .ui-hex-row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 4px;
-      }
-
-      .ui-hex-chip {
-        padding: 2px 7px;
-        border-radius: 6px;
-        background: var(--ui-card-soft);
-        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-        font-size: 9.5px;
-        font-weight: 700;
-        color: var(--text);
-      }
-
       .ui-mini-swatches {
         display: grid;
         grid-template-columns: repeat(6, 1fr);
@@ -626,34 +606,60 @@
       }
 
       .ui-swatch {
-        height: 9px;
+        height: 10px;
         border-radius: 3px;
       }
 
-      /* Stylized Mini Tool Keypad */
-      .ui-seg {
+      .ui-swatch.empty {
+        background: transparent;
+        border: 1px dashed var(--ui-border);
+      }
+
+      /* Utility Strip + Seamless File-Tabs + Icon Tool Grid */
+      .ui-util-strip {
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(5, 1fr);
         gap: 3px;
         padding: 3px;
-        border-radius: 9px;
+        border-radius: 8px;
         background: var(--ui-card-soft);
         margin-bottom: 7px;
       }
 
-      .ui-seg-item {
-        text-align: center;
-        font-size: 10px;
-        font-weight: 700;
-        padding: 3px 4px;
-        border-radius: 6px;
-        color: var(--text-soft);
+      .ui-util-cell {
+        height: 20px;
+        border-radius: 5px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--accent);
       }
 
-      .ui-seg-item.active {
-        background: var(--ui-card);
+      .ui-folder-tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3px;
+      }
+
+      .ui-folder-tab {
+        height: 22px;
+        border-radius: 7px 7px 0 0;
+        background: var(--ui-card-soft);
+        color: var(--text-muted);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .ui-folder-tab.active {
+        background: var(--ui-panel);
         color: var(--accent);
-        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      }
+
+      .ui-folder-body {
+        background: var(--ui-panel);
+        border-radius: 0 0 8px 8px;
+        padding: 5px;
       }
 
       .ui-mini-keys {
@@ -665,38 +671,54 @@
       .ui-mkey {
         height: 24px;
         border-radius: 6px;
-        background: var(--ui-card-soft);
+        background: var(--ui-card);
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 9.5px;
-        font-weight: 800;
-        color: var(--text-soft);
+        color: var(--accent);
+      }
+
+      .ui-mkey.muted {
+        color: var(--text-muted);
+        opacity: 0.6;
       }
 
       .ui-mkey.active {
-        background: var(--accent-grad);
+        background: #115e59;
         color: #ffffff;
-        box-shadow: 0 4px 10px rgba(13, 148, 136, 0.3);
+        box-shadow: 0 3px 8px rgba(13, 148, 136, 0.28);
       }
 
-      /* Brush Size Slider + Preset Dots */
-      .ui-slider-row {
+      .ui-tools-foot {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        font-size: 10px;
-        font-weight: 700;
-        color: var(--text-soft);
-        margin-bottom: 6px;
+        margin-top: 5px;
       }
 
+      .ui-foot-chip {
+        height: 16px;
+        min-width: 18px;
+        padding: 0 5px;
+        border-radius: 5px;
+        background: var(--ui-card);
+        color: var(--text-muted);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* Brush Size Slider + Preset Dots */
       .ui-slider-track {
         height: 5px;
         border-radius: 999px;
         background: var(--ui-card-soft);
         position: relative;
         margin-bottom: 8px;
+      }
+
+      .ui-slider-track.rainbow {
+        background: linear-gradient(90deg, #ef4444, #f59e0b, #22c55e, #06b6d4, #6366f1, #ec4899);
       }
 
       .ui-slider-fill {
@@ -724,27 +746,24 @@
       }
 
       .ui-pdot {
-        width: 6px;
-        height: 6px;
         border-radius: 50%;
         background: var(--text-muted);
-        opacity: 0.5;
+        opacity: 0.45;
       }
 
       .ui-pdot.active {
         background: var(--accent);
         opacity: 1;
-        transform: scale(1.25);
       }
 
-      /* Center Viewport & Clean Blank Canvas */
+      /* Center Viewport & Canvas */
       .ui-stage {
         position: relative;
         background: var(--ui-stage);
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 22px 46px 22px 24px;
+        padding: 20px 44px 20px 22px;
         overflow: hidden;
       }
 
@@ -756,33 +775,16 @@
         border-radius: 8px;
         box-shadow: 0 18px 42px rgba(15, 23, 42, 0.16);
         position: relative;
+        overflow: hidden;
         display: flex;
         align-items: center;
         justify-content: center;
       }
 
-      .ui-canvas-guides {
-        position: absolute;
-        inset: 14px;
-        border: 1px dashed rgba(13, 148, 136, 0.22);
-        border-radius: 4px;
-        pointer-events: none;
-      }
-
-      .ui-canvas-center-tag {
-        padding: 5px 12px;
-        border-radius: 999px;
-        background: rgba(15, 23, 42, 0.05);
-        color: #64748b;
-        font-size: 10.5px;
-        font-weight: 700;
-        letter-spacing: 0.03em;
-      }
-
       /* Right-edge Floating Pan / Zoom Pill */
       .ui-edge-pill {
         position: absolute;
-        right: 12px;
+        right: 11px;
         top: 50%;
         transform: translateY(-50%);
         display: flex;
@@ -791,45 +793,42 @@
       }
 
       .ui-handle-chip {
-        width: 24px;
-        height: 36px;
+        width: 22px;
+        height: 32px;
         border-radius: 999px;
-        background: var(--ui-pill-dark);
+        background: #2e2d34;
         color: #ffffff;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 11px;
-        font-weight: 700;
-        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.24);
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
       }
 
-      /* Stylized Canvas Hot Dial in Lower-Right of Stage */
+      /* Neutral Charcoal / Grey Canvas Hot Dial in Lower-Right of Stage */
       .ui-hot-dial {
         position: absolute;
-        right: 12px;
-        bottom: 12px;
+        right: 11px;
+        bottom: 11px;
         width: 44px;
         height: 44px;
-        opacity: 0.65;
+        opacity: 0.78;
         display: flex;
         align-items: center;
         justify-content: center;
         pointer-events: none;
-        filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.28));
+        filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.22));
       }
 
-      /* Layers Dock */
+      /* Layers & Split Notes Dock */
       .ui-layer-list {
         display: flex;
         flex-direction: column;
         gap: 5px;
-        flex: 1;
       }
 
       .ui-layer-row {
-        padding: 7px 8px;
-        border-radius: 10px;
+        padding: 5px 7px;
+        border-radius: 9px;
         background: var(--ui-card);
         border: 1px solid var(--ui-border);
         display: flex;
@@ -839,16 +838,12 @@
 
       .ui-layer-row.active {
         background: var(--ui-card-active);
-        border-color: rgba(13, 148, 136, 0.45);
-      }
-
-      .ui-layer-row.nested {
-        margin-left: 10px;
+        border-color: rgba(13, 148, 136, 0.38);
       }
 
       .ui-layer-thumb {
-        width: 24px;
-        height: 24px;
+        width: 22px;
+        height: 22px;
         border-radius: 5px;
         background-image:
           linear-gradient(45deg, rgba(148, 163, 184, 0.28) 25%, transparent 25%),
@@ -864,90 +859,70 @@
       .ui-layer-meta {
         flex: 1;
         min-width: 0;
-      }
-
-      .ui-layer-name {
-        font-size: 10.5px;
-        font-weight: 700;
-        color: var(--text);
-        line-height: 1.2;
-      }
-
-      .ui-layer-sub {
-        font-size: 9px;
-        color: var(--text-muted);
-      }
-
-      .ui-layer-flags {
         display: flex;
         flex-direction: column;
-        gap: 3px;
-      }
-
-      .ui-flag-badge {
-        width: 15px;
-        height: 15px;
-        border-radius: 4px;
-        background: var(--ui-card-soft);
-        color: var(--text-muted);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 8px;
-        font-weight: 800;
-      }
-
-      .ui-flag-badge.on {
-        background: var(--accent-grad);
-        color: #ffffff;
-      }
-
-      .ui-layer-footer {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 5px;
+        gap: 4px;
       }
 
       .ui-add-layer-btn {
-        flex: 1;
-        padding: 6px 8px;
-        border-radius: 8px;
+        height: 24px;
+        border-radius: 7px;
         background: var(--accent-grad);
         color: #ffffff;
-        font-size: 10px;
-        font-weight: 700;
-        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* Docked Notes & References Mini Card */
+      .ui-notes-ref-img {
+        height: 66px;
+        border-radius: 7px;
+        background: linear-gradient(135deg, rgba(13, 148, 136, 0.24), rgba(56, 189, 248, 0.18), rgba(244, 63, 94, 0.14));
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: flex-end;
+      }
+
+      .ui-notes-ref-bar {
+        width: 100%;
+        padding: 4px 7px;
+        background: rgba(15, 20, 26, 0.72);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: #ffffff;
       }
 
       /* Bottom Animation Timeline Bar */
       .ui-timeline {
         background: var(--ui-bar);
         border-top: 1px solid var(--ui-border);
-        padding: 9px 14px;
+        padding: 8px 12px;
         display: flex;
         align-items: center;
-        gap: 12px;
+        gap: 10px;
       }
 
       .ui-tl-controls {
         display: flex;
         align-items: center;
-        gap: 6px;
+        gap: 5px;
         flex-shrink: 0;
       }
 
       .ui-tl-chip {
-        padding: 4px 8px;
+        height: 26px;
+        padding: 0 8px;
         border-radius: 7px;
         background: var(--ui-card);
         border: 1px solid var(--ui-border);
-        font-size: 10px;
-        font-weight: 700;
         color: var(--text-soft);
         display: inline-flex;
         align-items: center;
-        gap: 5px;
+        justify-content: center;
+        gap: 4px;
       }
 
       .ui-tl-chip.play {
@@ -956,60 +931,50 @@
         color: #ffffff;
       }
 
-      .ui-onion-dots {
-        display: inline-flex;
-        gap: 3px;
-      }
-
       .ui-onion-dot {
-        width: 6px;
-        height: 6px;
+        width: 7px;
+        height: 7px;
         border-radius: 50%;
       }
 
       .ui-tl-frames {
         display: flex;
         align-items: center;
-        gap: 7px;
+        gap: 6px;
         overflow: hidden;
         flex: 1;
       }
 
       .ui-frame-card {
-        width: 58px;
-        height: 36px;
-        border-radius: 8px;
+        width: 54px;
+        height: 32px;
+        border-radius: 7px;
         background: var(--ui-card);
         border: 1.5px solid var(--ui-border);
         display: flex;
-        flex-direction: column;
         align-items: center;
         justify-content: center;
-        font-size: 9.5px;
-        font-weight: 800;
-        color: var(--text-soft);
         position: relative;
         flex-shrink: 0;
       }
 
       .ui-frame-card.onion-prev {
         border-color: rgba(236, 72, 153, 0.65);
-        background: rgba(236, 72, 153, 0.08);
+        background: rgba(236, 72, 153, 0.09);
       }
 
       .ui-frame-card.active {
         border-color: var(--accent);
         background: var(--ui-card-active);
-        color: var(--accent);
       }
 
       .ui-frame-card.onion-next {
         border-color: rgba(6, 182, 212, 0.65);
-        background: rgba(6, 182, 212, 0.08);
+        background: rgba(6, 182, 212, 0.09);
       }
 
       .ui-frame-card.add {
-        width: 36px;
+        width: 32px;
         border-style: dashed;
         color: var(--text-muted);
       }
@@ -1017,19 +982,19 @@
       /* Scene 2: Pro Effects & Tone Curve */
       .ui-effects-stage {
         background: var(--ui-stage);
-        padding: 28px 26px;
-        min-height: 422px;
+        padding: 26px 24px;
+        min-height: 416px;
         display: grid;
         grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-        gap: 20px;
+        gap: 18px;
         align-items: center;
       }
 
       .ui-popover {
         background: var(--ui-popover);
         border: 1px solid var(--ui-border);
-        border-radius: 16px;
-        padding: 16px;
+        border-radius: 15px;
+        padding: 15px;
         box-shadow: var(--ui-popover-shadow);
         display: flex;
         flex-direction: column;
@@ -1043,40 +1008,27 @@
         gap: 8px;
       }
 
-      .ui-pop-title {
-        font-size: 13px;
-        font-weight: 800;
-        color: var(--text);
-      }
-
-      .ui-pop-sub {
-        font-size: 10.5px;
-        color: var(--text-muted);
-      }
-
-      .ui-channel-pills {
+      .ui-channel-dots {
         display: flex;
-        gap: 5px;
+        gap: 6px;
       }
 
-      .ui-ch-pill {
-        padding: 3px 9px;
-        border-radius: 7px;
-        font-size: 10px;
-        font-weight: 700;
-        background: var(--ui-card-soft);
-        color: var(--text-soft);
+      .ui-ch-dot {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        opacity: 0.45;
       }
 
-      .ui-ch-pill.active {
-        background: var(--accent-grad);
-        color: #ffffff;
+      .ui-ch-dot.active {
+        opacity: 1;
+        box-shadow: 0 0 0 2px var(--ui-popover), 0 0 0 3.5px var(--accent);
       }
 
       .ui-curve-box {
         position: relative;
-        height: 158px;
-        border-radius: 12px;
+        height: 168px;
+        border-radius: 11px;
         background: var(--ui-panel);
         border: 1px solid var(--ui-border);
         overflow: hidden;
@@ -1126,45 +1078,23 @@
         height: 14px;
       }
 
-      .ui-check-row {
+      .ui-pop-actions {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 8px;
-        padding: 8px 10px;
-        border-radius: 10px;
-        background: var(--ui-card-active);
-        font-size: 11px;
-        font-weight: 700;
-        color: var(--text);
-      }
-
-      .ui-check-box {
-        width: 15px;
-        height: 15px;
-        border-radius: 4px;
-        background: var(--accent-grad);
-        color: #ffffff;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 10px;
-        margin-right: 6px;
-      }
-
-      .ui-pop-actions {
-        display: flex;
-        justify-content: flex-end;
-        gap: 8px;
       }
 
       .ui-btn-mini {
-        padding: 6px 14px;
-        border-radius: 9px;
-        font-size: 11px;
-        font-weight: 700;
+        height: 28px;
+        min-width: 38px;
+        padding: 0 12px;
+        border-radius: 8px;
         background: var(--ui-card-soft);
         color: var(--text-soft);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
       }
 
       .ui-btn-mini.primary {
@@ -1172,142 +1102,102 @@
         color: #ffffff;
       }
 
-      .ui-chip-cloud {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
+      .ui-fx-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
       }
 
-      .ui-fx-chip {
-        padding: 5px 10px;
-        border-radius: 8px;
+      .ui-fx-tile {
+        height: 52px;
+        border-radius: 10px;
         background: var(--ui-card-soft);
-        font-size: 10.5px;
-        font-weight: 700;
-        color: var(--text-soft);
-      }
-
-      .ui-fx-chip.active {
-        background: var(--ui-card-active);
         color: var(--accent);
-      }
-
-      .ui-blend-list {
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-      }
-
-      .ui-blend-item {
-        padding: 6px 10px;
-        border-radius: 8px;
-        font-size: 11px;
-        font-weight: 600;
-        color: var(--text-soft);
         display: flex;
         align-items: center;
-        justify-content: space-between;
+        justify-content: center;
       }
 
-      .ui-blend-item.active {
-        background: var(--accent-grad);
+      .ui-fx-tile.active {
+        background: #115e59;
         color: #ffffff;
-        font-weight: 700;
       }
 
-      /* Scene 3: Pixel Art & Canvas Menu */
+      /* Scene 3: Pixel Art & Canvas Tools */
       .ui-pixel-stage {
         background: var(--ui-stage);
         padding: 22px 24px;
         display: grid;
-        grid-template-columns: minmax(0, 1fr) 232px;
+        grid-template-columns: minmax(0, 1fr) 216px;
         gap: 18px;
         align-items: center;
       }
 
       .ui-pixel-grid-card {
         width: 100%;
-        max-width: 340px;
+        max-width: 320px;
         aspect-ratio: 1 / 1;
         margin: 0 auto;
         border-radius: 10px;
         background-color: var(--ui-canvas);
         background-image:
-          linear-gradient(to right, rgba(100, 116, 139, 0.16) 1px, transparent 1px),
-          linear-gradient(to bottom, rgba(100, 116, 139, 0.16) 1px, transparent 1px);
+          linear-gradient(to right, rgba(100, 116, 139, 0.14) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(100, 116, 139, 0.14) 1px, transparent 1px);
         background-size: 20px 20px;
         box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
         position: relative;
         overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
       }
 
       .ui-pixel-marquee {
         position: absolute;
-        left: 60px;
-        top: 60px;
-        width: 140px;
-        height: 120px;
+        inset: 40px;
         border: 2px dashed var(--accent);
-        background: rgba(13, 148, 136, 0.12);
-      }
-
-      .ui-pixel-badge {
-        position: absolute;
-        left: 12px;
-        bottom: 12px;
-        padding: 4px 10px;
-        border-radius: 999px;
-        background: var(--ui-pill-dark);
-        color: #ffffff;
-        font-size: 10px;
-        font-weight: 700;
+        background: rgba(13, 148, 136, 0.06);
+        pointer-events: none;
       }
 
       .ui-anchor-grid {
         display: grid;
-        grid-template-columns: repeat(3, 28px);
-        gap: 4px;
+        grid-template-columns: repeat(3, 30px);
+        gap: 5px;
         justify-content: center;
-        padding: 6px 0;
+        padding: 4px 0;
       }
 
       .ui-anchor-cell {
-        width: 28px;
-        height: 28px;
+        width: 30px;
+        height: 30px;
         border-radius: 7px;
         background: var(--ui-card-soft);
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 10px;
         color: var(--text-muted);
       }
 
       .ui-anchor-cell.active {
-        background: var(--accent-grad);
+        background: #115e59;
         color: #ffffff;
-        font-weight: 800;
       }
 
-      .ui-dim-row {
+      .ui-ops-row {
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(4, 1fr);
         gap: 6px;
       }
 
-      .ui-dim-pill {
-        padding: 5px 8px;
+      .ui-ops-btn {
+        height: 30px;
         border-radius: 8px;
         background: var(--ui-card-soft);
-        font-size: 10.5px;
-        font-weight: 700;
-        color: var(--text);
+        color: var(--accent);
         display: flex;
-        justify-content: space-between;
-      }
-
-      .ui-dim-pill span {
-        color: var(--text-muted);
+        align-items: center;
+        justify-content: center;
       }
 
       .ui-condenser-bar {
@@ -1315,7 +1205,6 @@
         align-items: center;
         justify-content: space-between;
         gap: 6px;
-        padding-top: 4px;
       }
 
       .ui-dot-group {
@@ -1327,6 +1216,24 @@
         width: 11px;
         height: 11px;
         border-radius: 3px;
+      }
+
+      .ui-mini-3x3 {
+        display: grid;
+        grid-template-columns: repeat(3, 18px);
+        gap: 3px;
+        justify-content: center;
+      }
+
+      .ui-mini-3x3 span {
+        width: 18px;
+        height: 18px;
+        border-radius: 4px;
+        background: var(--ui-card-soft);
+      }
+
+      .ui-mini-3x3 span.center {
+        background: #115e59;
       }
 
       .showcase-tabs-wrap {
@@ -1747,8 +1654,31 @@
         font-weight: 700;
         padding: 3px 10px;
         border-radius: 999px;
-        background: var(--accent-pill);
-        color: var(--accent);
+        background: #0f5c57;
+        color: #ffffff;
+      }
+
+      html.dark .dl-badge {
+        background: #115e59;
+        color: #ffffff;
+      }
+
+      .btn-dark-teal {
+        background: #0f5c57;
+        color: #ffffff;
+      }
+
+      .btn-dark-teal:hover {
+        background: #13706a;
+      }
+
+      html.dark .btn-dark-teal {
+        background: #115e59;
+        color: #ffffff;
+      }
+
+      html.dark .btn-dark-teal:hover {
+        background: #15736d;
       }
 
       .dl-card p {
@@ -1979,38 +1909,63 @@
             </a>
           </div>
 
-          <!-- Stylized Simplified CSS UI Showcase -->
+          <!-- Stylized Simplified CSS UI Showcase (Pure Iconography & Graphics) -->
           <div class="showcase-wrap" data-reveal data-delay="4">
             <div class="showcase-frame" id="heroFrame" aria-label="Stylized SketchtoolZ user interface preview">
 
-              <!-- VIEW 1: Studio Workspace & Animation Timeline -->
+              <!-- VIEW 1: Studio Workspace, Notes & Animation Timeline -->
               <div class="ui-scene active" data-scene="studio">
                 <div class="ui-topbar">
                   <div class="ui-topbar-group">
-                    <span class="ui-dot-brand">Z</span>
-                    <span class="ui-menu-pill">File</span>
-                    <span class="ui-menu-pill">Canvas</span>
-                    <span class="ui-menu-pill">Effects</span>
+                    <img src="../assets/icon-light.svg" alt="" class="ui-brand-mark logo-for-light" />
+                    <img src="../assets/icon-dark.svg" alt="" class="ui-brand-mark logo-for-dark" />
+                    <span class="ui-skel-bar strong" style="width:24px; margin-left:4px;"></span>
+                    <span class="ui-skel-bar" style="width:32px; margin-left:6px;"></span>
+                    <span class="ui-skel-bar" style="width:30px; margin-left:6px;"></span>
                   </div>
                   <div class="ui-topbar-group ui-topbar-hide-sm">
-                    <span class="ui-stat-pill">Stab <span>S-4</span></span>
-                    <span class="ui-stat-pill">100%</span>
+                    <span class="ui-stat-pill">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"><path d="M3 17c4-8 8-8 10 0s6 4 8-6"></path></svg>
+                      <span class="ui-skel-bar accent" style="width:18px;"></span>
+                    </span>
+                    <span class="ui-stat-pill">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                      <span class="ui-skel-bar" style="width:22px;"></span>
+                    </span>
                   </div>
                   <div class="ui-topbar-group">
-                    <span class="ui-icon-btn active" title="Timeline">TL</span>
-                    <span class="ui-icon-btn" title="Updates">↓<span class="ui-update-dot"></span></span>
-                    <span class="ui-icon-btn" title="Focus Mode">[ ]</span>
+                    <span class="ui-icon-btn active" aria-hidden="true">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                    </span>
+                    <span class="ui-icon-btn active" aria-hidden="true">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="2" y1="9" x2="22" y2="9"></line></svg>
+                    </span>
+                    <span class="ui-icon-btn" aria-hidden="true">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                    </span>
+                    <span class="ui-icon-btn active" aria-hidden="true">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    </span>
+                    <span class="ui-icon-btn" aria-hidden="true">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"></path></svg>
+                    </span>
                   </div>
                 </div>
 
+                <!-- Document File-Tab Strip (clean, no top bar) -->
+                <div class="ui-doc-tabs" aria-hidden="true">
+                  <span class="ui-doc-tab active">
+                    <span class="ui-skel-bar strong" style="width:46px;"></span>
+                  </span>
+                  <span class="ui-doc-tab">
+                    <span class="ui-skel-bar" style="width:36px;"></span>
+                  </span>
+                </div>
+
                 <div class="ui-body">
-                  <!-- Left Dock: Color + Keypad + Size Presets -->
+                  <!-- Left Dock: Color + Folder-Tab Tools + Brush Size -->
                   <div class="ui-dock">
                     <div class="ui-box">
-                      <div class="ui-box-head">
-                        <span>Color</span>
-                        <span>Eyedrop</span>
-                      </div>
                       <div class="ui-color-row">
                         <div class="ui-wheel">
                           <div class="ui-wheel-inner">
@@ -2018,214 +1973,283 @@
                           </div>
                         </div>
                         <div class="ui-palette-meta">
-                          <div class="ui-hex-row">
-                            <span class="ui-hex-chip">#0D9488</span>
+                          <div style="display:flex; align-items:center; justify-content:space-between;">
+                            <span style="width:22px; height:12px; border-radius:4px; background:#0d9488;"></span>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 22 1-1h3l9-9"></path><path d="M3 21v-3l9-9"></path><path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z"></path></svg>
                           </div>
                           <div class="ui-mini-swatches">
                             <span class="ui-swatch" style="background:#18181b"></span>
                             <span class="ui-swatch" style="background:#7c4a32"></span>
                             <span class="ui-swatch" style="background:#5b21b6"></span>
-                            <span class="ui-swatch" style="background:#1d4ed8"></span>
                             <span class="ui-swatch" style="background:#0f766e"></span>
                             <span class="ui-swatch" style="background:#be123c"></span>
-                            <span class="ui-swatch" style="background:#71717a"></span>
+                            <span class="ui-swatch" style="background:#d97706"></span>
                             <span class="ui-swatch" style="background:#d69e72"></span>
                             <span class="ui-swatch" style="background:#9333ea"></span>
                             <span class="ui-swatch" style="background:#38bdf8"></span>
                             <span class="ui-swatch" style="background:#2dd4bf"></span>
                             <span class="ui-swatch" style="background:#fb7185"></span>
-                            <span class="ui-swatch" style="background:#f4f4f5"></span>
-                            <span class="ui-swatch" style="background:#fde0c8"></span>
-                            <span class="ui-swatch" style="background:#ddd6fe"></span>
-                            <span class="ui-swatch" style="background:#bae6fd"></span>
-                            <span class="ui-swatch" style="background:#99f6e4"></span>
-                            <span class="ui-swatch" style="background:#fecdd3"></span>
+                            <span class="ui-swatch" style="background:#fde68a"></span>
                           </div>
                         </div>
                       </div>
                     </div>
 
                     <div class="ui-box">
-                      <div class="ui-seg">
-                        <span class="ui-seg-item active">Digital</span>
-                        <span class="ui-seg-item">Pixel</span>
+                      <!-- Compact Utility Tool Icon Bar -->
+                      <div class="ui-util-strip" aria-hidden="true">
+                        <span class="ui-util-cell">
+                          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m2 22 1-1h3l9-9"></path><path d="m15 6 3-3 3 3-3 3z"></path></svg>
+                        </span>
+                        <span class="ui-util-cell">
+                          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 4V2M15 16v-2M8 9h2M20 9h2M17.8 11.8 19 13M3 21l9-9"></path></svg>
+                        </span>
+                        <span class="ui-util-cell">
+                          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="3 2"><circle cx="12" cy="12" r="8"></circle></svg>
+                        </span>
+                        <span class="ui-util-cell">
+                          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m19 11-8-8-8.6 8.6a2 2 0 0 0 0 2.8l5.2 5.2c.8.8 2 .8 2.8 0L19 11Z"></path></svg>
+                        </span>
+                        <span class="ui-util-cell">
+                          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"></path></svg>
+                        </span>
                       </div>
-                      <div class="ui-mini-keys">
-                        <span class="ui-mkey">1</span>
-                        <span class="ui-mkey">2</span>
-                        <span class="ui-mkey">3</span>
-                        <span class="ui-mkey">4</span>
-                        <span class="ui-mkey">Q</span>
-                        <span class="ui-mkey">W</span>
-                        <span class="ui-mkey">E</span>
-                        <span class="ui-mkey">R</span>
-                        <span class="ui-mkey">A</span>
-                        <span class="ui-mkey active">S</span>
-                        <span class="ui-mkey">D</span>
-                        <span class="ui-mkey">F</span>
-                        <span class="ui-mkey">Z</span>
-                        <span class="ui-mkey">X</span>
-                        <span class="ui-mkey">C</span>
-                        <span class="ui-mkey">V</span>
+
+                      <!-- Seamless Folder Tabs (Digital / Pixel) -->
+                      <div class="ui-folder-tabs" aria-hidden="true">
+                        <span class="ui-folder-tab active">
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"></path><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"></path></svg>
+                        </span>
+                        <span class="ui-folder-tab">
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                        </span>
+                      </div>
+
+                      <!-- Icon-Only Customizable Tool Grid -->
+                      <div class="ui-folder-body" aria-hidden="true">
+                        <div class="ui-mini-keys">
+                          <span class="ui-mkey"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"></path><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"></path></svg></span>
+                          <span class="ui-mkey"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path></svg></span>
+                          <span class="ui-mkey"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 17c4-8 8-8 10 0s6 4 8-6"></path></svg></span>
+                          <span class="ui-mkey"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg></span>
+
+                          <span class="ui-mkey"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 4V2M15 16v-2M8 9h2M20 9h2M3 21l9-9"></path></svg></span>
+                          <span class="ui-mkey"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"></circle><circle cx="12" cy="12" r="9" stroke-dasharray="2 3"></circle></svg></span>
+                          <span class="ui-mkey"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"></path><path d="M22 21H7"></path></svg></span>
+                          <span class="ui-mkey"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></span>
+
+                          <span class="ui-mkey"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="3 2"><circle cx="12" cy="12" r="8"></circle></svg></span>
+                          <span class="ui-mkey active"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path></svg></span>
+                          <span class="ui-mkey"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="2"></circle><circle cx="6" cy="12" r="1"></circle><circle cx="18" cy="12" r="1"></circle><circle cx="12" cy="6" r="1"></circle><circle cx="12" cy="18" r="1"></circle></svg></span>
+                          <span class="ui-mkey muted"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></span>
+                        </div>
+                        <div class="ui-tools-foot">
+                          <span class="ui-foot-chip">
+                            <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="9"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path></svg>
+                          </span>
+                          <div style="display:flex; gap:3px;">
+                            <span class="ui-foot-chip">
+                              <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                            </span>
+                            <span class="ui-foot-chip">
+                              <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                            </span>
+                          </div>
+                        </div>
                       </div>
                     </div>
 
                     <div class="ui-box">
-                      <div class="ui-slider-row">
-                        <span>S. Pencil</span>
-                        <span style="color:var(--accent)">14 px</span>
-                      </div>
                       <div class="ui-slider-track">
-                        <div class="ui-slider-fill" style="width:38%"></div>
-                        <div class="ui-slider-thumb" style="left:38%"></div>
+                        <div class="ui-slider-fill" style="width:44%"></div>
+                        <div class="ui-slider-thumb" style="left:44%"></div>
                       </div>
-                      <div class="ui-preset-dots" title="Brush size presets">
-                        <span class="ui-pdot"></span>
-                        <span class="ui-pdot"></span>
-                        <span class="ui-pdot active"></span>
-                        <span class="ui-pdot"></span>
-                        <span class="ui-pdot"></span>
+                      <div class="ui-preset-dots" aria-hidden="true">
+                        <span class="ui-pdot" style="width:4px; height:4px;"></span>
+                        <span class="ui-pdot" style="width:6px; height:6px;"></span>
+                        <span class="ui-pdot active" style="width:8px; height:8px;"></span>
+                        <span class="ui-pdot" style="width:10px; height:10px;"></span>
+                        <span class="ui-pdot" style="width:12px; height:12px;"></span>
                       </div>
                     </div>
                   </div>
 
-                  <!-- Center Canvas Stage -->
+                  <!-- Center Canvas Stage with Smart Snapping Guides & Neutral Hot Dial -->
                   <div class="ui-stage">
-                    <div class="ui-canvas-card">
-                      <div class="ui-canvas-guides"></div>
-                      <span class="ui-canvas-center-tag">2048 x 2048 px · Sparse Tiled Canvas</span>
+                    <div class="ui-canvas-card" aria-hidden="true">
+                      <svg width="100%" height="100%" viewBox="0 0 360 270" fill="none">
+                        <!-- Teal canvas center snap guide -->
+                        <line x1="180" y1="14" x2="180" y2="256" stroke="#14b8a6" stroke-width="1.35" stroke-opacity="0.7"></line>
+                        <!-- Rose object edge alignment guide -->
+                        <line x1="28" y1="86" x2="332" y2="86" stroke="#f43f5e" stroke-width="1.2" stroke-dasharray="4 3" stroke-opacity="0.75"></line>
+                        <!-- Neighbor artwork silhouette -->
+                        <rect x="64" y="86" width="66" height="66" rx="10" fill="rgba(148, 163, 184, 0.16)" stroke="rgba(100, 116, 139, 0.3)" stroke-width="1.2"></rect>
+                        <!-- Centered artwork card snapped to center + top edge -->
+                        <rect x="142" y="86" width="76" height="98" rx="11" fill="rgba(13, 148, 136, 0.14)" stroke="#0d9488" stroke-width="1.8"></rect>
+                        <!-- Expressive curved ink stroke inside artwork -->
+                        <path d="M 158 156 C 168 122, 190 112, 202 130 C 194 148, 174 162, 158 156 Z" fill="#0d9488" fill-opacity="0.78"></path>
+                        <!-- Center diamond snap indicator -->
+                        <rect x="176.5" y="131.5" width="7" height="7" transform="rotate(45 180 135)" fill="#14b8a6" stroke="#ffffff" stroke-width="1.2"></rect>
+                        <!-- Shaped brush tip cursor preview -->
+                        <path d="M 252 132 C 260 116, 276 118, 278 134 C 280 150, 264 158, 252 148 C 246 142, 248 136, 252 132 Z" fill="none" stroke="#0d9488" stroke-width="1.6" stroke-opacity="0.85"></path>
+                        <circle cx="264" cy="136" r="2" fill="#0d9488"></circle>
+                      </svg>
                     </div>
                     <div class="ui-edge-pill" aria-hidden="true">
-                      <span class="ui-handle-chip">↔</span>
-                      <span class="ui-handle-chip">↕</span>
-                      <span class="ui-handle-chip">⌕</span>
+                      <span class="ui-handle-chip">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M8 9l-3 3 3 3M16 9l3 3-3 3"></path></svg>
+                      </span>
+                      <span class="ui-handle-chip">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M9 8l3-3 3 3M9 16l3 3 3-3"></path></svg>
+                      </span>
+                      <span class="ui-handle-chip">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6"></circle><line x1="20" y1="20" x2="15.8" y2="15.8"></line></svg>
+                      </span>
                     </div>
-                    <div class="ui-hot-dial" aria-hidden="true" title="Canvas Hot Dial">
+                    <div class="ui-hot-dial" aria-hidden="true">
                       <svg width="44" height="44" viewBox="0 0 100 100">
-                        <circle cx="50" cy="50" r="38.5" fill="none" stroke="#181d26" stroke-width="17"></circle>
-                        <circle cx="50" cy="50" r="47" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.4"></circle>
-                        <circle cx="50" cy="50" r="30" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.2"></circle>
-                        <circle cx="50" cy="50" r="22" fill="#181d26" stroke="rgba(255,255,255,0.28)" stroke-width="1.4"></circle>
+                        <circle cx="50" cy="50" r="38.5" fill="none" stroke="#333238" stroke-width="17"></circle>
+                        <circle cx="50" cy="50" r="47" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.4"></circle>
+                        <circle cx="50" cy="50" r="30" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1.2"></circle>
+                        <circle cx="50" cy="50" r="22" fill="#3d3c43" stroke="rgba(255,255,255,0.22)" stroke-width="1.4"></circle>
                       </svg>
                     </div>
                   </div>
 
-                  <!-- Right Dock: Layers -->
+                  <!-- Right Dock: Layers + Docked Notes & References Split -->
                   <div class="ui-dock right">
-                    <div class="ui-box">
-                      <div class="ui-box-head">
-                        <span>Blend</span>
-                        <span style="color:var(--accent)">Color</span>
-                      </div>
-                      <div class="ui-slider-row">
-                        <span>Opacity</span>
-                        <span>88%</span>
-                      </div>
+                    <div class="ui-box" style="display:flex; flex-direction:column; gap:7px;">
                       <div class="ui-slider-track" style="margin-bottom:0">
-                        <div class="ui-slider-fill" style="width:88%"></div>
-                        <div class="ui-slider-thumb" style="left:88%"></div>
+                        <div class="ui-slider-fill" style="width:82%"></div>
+                        <div class="ui-slider-thumb" style="left:82%"></div>
                       </div>
+                      <div class="ui-layer-list">
+                        <div class="ui-layer-row active">
+                          <div class="ui-layer-thumb"></div>
+                          <div class="ui-layer-meta">
+                            <span class="ui-skel-bar strong" style="width:72%;"></span>
+                            <span class="ui-skel-bar" style="width:44%;"></span>
+                          </div>
+                          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        </div>
+                        <div class="ui-layer-row">
+                          <div class="ui-layer-thumb"></div>
+                          <div class="ui-layer-meta">
+                            <span class="ui-skel-bar strong" style="width:58%;"></span>
+                            <span class="ui-skel-bar" style="width:36%;"></span>
+                          </div>
+                          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2.2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        </div>
+                      </div>
+                      <span class="ui-add-layer-btn" aria-hidden="true">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                      </span>
                     </div>
 
-                    <div class="ui-layer-list">
-                      <div class="ui-layer-row">
-                        <span class="ui-flag-badge on">F</span>
-                        <div class="ui-layer-meta">
-                          <div class="ui-layer-name">Character</div>
-                          <div class="ui-layer-sub">Folder · 2 layers</div>
+                    <!-- Split-Docked Notes & References Panel -->
+                    <div class="ui-box" style="display:flex; flex-direction:column; gap:6px; flex:1;">
+                      <!-- Document Swatches Strip -->
+                      <div class="ui-mini-swatches">
+                        <span class="ui-swatch" style="background:#0d9488"></span>
+                        <span class="ui-swatch" style="background:#f43f5e"></span>
+                        <span class="ui-swatch" style="background:#f59e0b"></span>
+                        <span class="ui-swatch" style="background:#6366f1"></span>
+                        <span class="ui-swatch empty"></span>
+                        <span class="ui-swatch empty"></span>
+                      </div>
+                      <!-- Seamless References / Text Notes File-Tabs -->
+                      <div class="ui-folder-tabs" aria-hidden="true">
+                        <span class="ui-folder-tab active">
+                          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                        </span>
+                        <span class="ui-folder-tab">
+                          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="14" y2="17"></line></svg>
+                        </span>
+                      </div>
+                      <!-- Reference Image with Built-in Black Overlay Icon Bar -->
+                      <div class="ui-notes-ref-img" aria-hidden="true">
+                        <div class="ui-notes-ref-bar">
+                          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline></svg>
+                          <div style="display:flex; gap:6px;">
+                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path></svg>
+                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"></circle><path d="M12 3v18"></path></svg>
+                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path></svg>
+                          </div>
                         </div>
                       </div>
-                      <div class="ui-layer-row active nested">
-                        <div class="ui-layer-thumb"></div>
-                        <div class="ui-layer-meta">
-                          <div class="ui-layer-name">Lineart</div>
-                          <div class="ui-layer-sub">Normal · 100%</div>
-                        </div>
-                        <div class="ui-layer-flags">
-                          <span class="ui-flag-badge on" title="Clip">C</span>
-                          <span class="ui-flag-badge on" title="Alpha Lock">A</span>
-                        </div>
-                      </div>
-                      <div class="ui-layer-row nested">
-                        <div class="ui-layer-thumb"></div>
-                        <div class="ui-layer-meta">
-                          <div class="ui-layer-name">Base Flats</div>
-                          <div class="ui-layer-sub">Multiply · 88%</div>
-                        </div>
-                        <div class="ui-layer-flags">
-                          <span class="ui-flag-badge">C</span>
-                          <span class="ui-flag-badge">A</span>
-                        </div>
-                      </div>
-                      <div class="ui-layer-row">
-                        <div class="ui-layer-thumb"></div>
-                        <div class="ui-layer-meta">
-                          <div class="ui-layer-name">Paper Tone</div>
-                          <div class="ui-layer-sub">Normal · 100%</div>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div class="ui-layer-footer">
-                      <span class="ui-add-layer-btn">+ Add Layer</span>
-                      <span class="ui-icon-btn">+</span>
                     </div>
                   </div>
                 </div>
 
-                <!-- Bottom Animation Timeline -->
-                <div class="ui-timeline">
+                <!-- Bottom Animation Timeline (Pure Icons & Motion Dots) -->
+                <div class="ui-timeline" aria-hidden="true">
                   <div class="ui-tl-controls">
-                    <span class="ui-tl-chip play">▶ Play</span>
-                    <span class="ui-tl-chip">12 fps</span>
+                    <span class="ui-tl-chip play">
+                      <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                    </span>
                     <span class="ui-tl-chip">
-                      Onion
-                      <span class="ui-onion-dots">
-                        <span class="ui-onion-dot" style="background:#ec4899"></span>
-                        <span class="ui-onion-dot" style="background:#06b6d4"></span>
-                      </span>
+                      <span class="ui-onion-dot" style="background:#ec4899"></span>
+                      <span class="ui-onion-dot" style="background:#06b6d4"></span>
                     </span>
                   </div>
                   <div class="ui-tl-frames">
-                    <span class="ui-frame-card">F1</span>
-                    <span class="ui-frame-card onion-prev">F2</span>
-                    <span class="ui-frame-card active">F3</span>
-                    <span class="ui-frame-card onion-next">F4</span>
-                    <span class="ui-frame-card">F5</span>
-                    <span class="ui-frame-card add">+</span>
+                    <span class="ui-frame-card">
+                      <svg width="36" height="18" viewBox="0 0 36 18"><circle cx="8" cy="12" r="3.5" fill="var(--text-muted)" opacity="0.5"></circle></svg>
+                    </span>
+                    <span class="ui-frame-card onion-prev">
+                      <svg width="36" height="18" viewBox="0 0 36 18"><circle cx="13" cy="8" r="3.5" fill="#ec4899" opacity="0.75"></circle></svg>
+                    </span>
+                    <span class="ui-frame-card active">
+                      <svg width="36" height="18" viewBox="0 0 36 18"><circle cx="18" cy="6" r="4" fill="var(--accent)"></circle></svg>
+                    </span>
+                    <span class="ui-frame-card onion-next">
+                      <svg width="36" height="18" viewBox="0 0 36 18"><circle cx="23" cy="9" r="3.5" fill="#06b6d4" opacity="0.75"></circle></svg>
+                    </span>
+                    <span class="ui-frame-card">
+                      <svg width="36" height="18" viewBox="0 0 36 18"><circle cx="28" cy="13" r="3.5" fill="var(--text-muted)" opacity="0.5"></circle></svg>
+                    </span>
+                    <span class="ui-frame-card add">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    </span>
                   </div>
                 </div>
               </div>
 
-              <!-- VIEW 2: Pro Effects & Tone Curve -->
+              <!-- VIEW 2: Pro Effects & Tone Curve (Pure Graphics) -->
               <div class="ui-scene" data-scene="effects">
                 <div class="ui-topbar">
                   <div class="ui-topbar-group">
-                    <span class="ui-dot-brand">Z</span>
-                    <span class="ui-menu-pill">File</span>
-                    <span class="ui-menu-pill">Canvas</span>
-                    <span class="ui-menu-pill active">Effects &amp; Adjustments</span>
+                    <img src="../assets/icon-light.svg" alt="" class="ui-brand-mark logo-for-light" />
+                    <img src="../assets/icon-dark.svg" alt="" class="ui-brand-mark logo-for-dark" />
+                    <span class="ui-skel-bar" style="width:24px; margin-left:4px;"></span>
+                    <span class="ui-skel-bar" style="width:32px; margin-left:6px;"></span>
+                    <span class="ui-skel-bar accent" style="width:34px; margin-left:6px;"></span>
+                  </div>
+                  <div class="ui-topbar-group">
+                    <span class="ui-icon-btn active" aria-hidden="true">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v18M3 12h18"></path><circle cx="12" cy="12" r="5"></circle></svg>
+                    </span>
                   </div>
                 </div>
 
-                <div class="ui-effects-stage">
-                  <!-- Floating Tone Curve Popover -->
+                <div class="ui-effects-stage" aria-hidden="true">
+                  <!-- Floating Tone Curve Card -->
                   <div class="ui-popover">
                     <div class="ui-pop-header">
-                      <div>
-                        <div class="ui-pop-title">Tone Curve (RGB + Master)</div>
-                        <div class="ui-pop-sub">Live histogram with draggable spline points</div>
+                      <div style="display:flex; align-items:center; gap:8px;">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"><path d="M3 20C8 19 10 11 14 7c3-3 5-4 7-4"></path></svg>
+                        <span class="ui-skel-bar strong" style="width:68px;"></span>
                       </div>
-                      <div class="ui-channel-pills">
-                        <span class="ui-ch-pill active">M</span>
-                        <span class="ui-ch-pill">R</span>
-                        <span class="ui-ch-pill">G</span>
-                        <span class="ui-ch-pill">B</span>
+                      <div class="ui-channel-dots">
+                        <span class="ui-ch-dot active" style="background:var(--text);"></span>
+                        <span class="ui-ch-dot" style="background:#ef4444;"></span>
+                        <span class="ui-ch-dot" style="background:#22c55e;"></span>
+                        <span class="ui-ch-dot" style="background:#3b82f6;"></span>
                       </div>
                     </div>
 
                     <div class="ui-curve-box">
-                      <div class="ui-histogram" aria-hidden="true">
+                      <div class="ui-histogram">
                         <span class="ui-hist-bar" style="height:18%"></span>
                         <span class="ui-hist-bar" style="height:32%"></span>
                         <span class="ui-hist-bar" style="height:56%"></span>
@@ -2239,128 +2263,118 @@
                         <span class="ui-hist-bar" style="height:30%"></span>
                         <span class="ui-hist-bar" style="height:20%"></span>
                       </div>
-                      <svg class="ui-curve-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                        <line
-                          x1="0"
-                          y1="100"
-                          x2="100"
-                          y2="0"
-                          stroke="currentColor"
-                          stroke-opacity="0.16"
-                          stroke-width="1"
-                          stroke-dasharray="4 4"
-                          vector-effect="non-scaling-stroke"
-                        />
-                        <path
-                          d="M 0 100 C 25 96, 34 66, 52 44 C 70 22, 80 8, 100 0"
-                          fill="none"
-                          stroke="#14b8a6"
-                          stroke-width="2.8"
-                          stroke-linecap="round"
-                          vector-effect="non-scaling-stroke"
-                        />
+                      <svg class="ui-curve-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+                        <line x1="0" y1="100" x2="100" y2="0" stroke="currentColor" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="4 4" vector-effect="non-scaling-stroke" />
+                        <path d="M 0 100 C 25 96, 34 66, 52 44 C 70 22, 80 8, 100 0" fill="none" stroke="#14b8a6" stroke-width="2.8" stroke-linecap="round" vector-effect="non-scaling-stroke" />
                       </svg>
-                      <span class="ui-curve-point" style="left: 28.625%; top: 78.75%; background: #14b8a6;" aria-hidden="true"></span>
-                      <span class="ui-curve-point mid" style="left: 52%; top: 44%; background: #0d9488;" aria-hidden="true"></span>
-                      <span class="ui-curve-point" style="left: 75.25%; top: 16.75%; background: #06b6d4;" aria-hidden="true"></span>
-                    </div>
-
-                    <div class="ui-check-row">
-                      <span><span class="ui-check-box">✓</span>Apply to all 6 animation frames</span>
-                      <span style="color:var(--accent)">1-step Undo</span>
+                      <span class="ui-curve-point" style="left: 28.625%; top: 78.75%; background: #14b8a6;"></span>
+                      <span class="ui-curve-point mid" style="left: 52%; top: 44%; background: #0d9488;"></span>
+                      <span class="ui-curve-point" style="left: 75.25%; top: 16.75%; background: #06b6d4;"></span>
                     </div>
 
                     <div class="ui-pop-actions">
-                      <span class="ui-btn-mini">Reset</span>
-                      <span class="ui-btn-mini">Cancel</span>
-                      <span class="ui-btn-mini primary">✓ Apply</span>
+                      <span class="ui-icon-btn active">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="2" y1="9" x2="22" y2="9"></line></svg>
+                      </span>
+                      <div style="display:flex; gap:7px;">
+                        <span class="ui-btn-mini">
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                        </span>
+                        <span class="ui-btn-mini primary">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        </span>
+                      </div>
                     </div>
                   </div>
 
-                  <!-- Pro Effects & Live Blend Hover Stack -->
+                  <!-- Right Stack: Iconographic Filter Tiles & Color Sliders -->
                   <div style="display:flex; flex-direction:column; gap:14px;">
                     <div class="ui-popover">
-                      <div class="ui-pop-header">
-                        <div class="ui-pop-title">14+ Built-In Filters &amp; Effects</div>
-                      </div>
-                      <div class="ui-chip-cloud">
-                        <span class="ui-fx-chip active">Bloom / Glow</span>
-                        <span class="ui-fx-chip active">Drop Shadow</span>
-                        <span class="ui-fx-chip">Color Balance</span>
-                        <span class="ui-fx-chip">Motion Blur</span>
-                        <span class="ui-fx-chip">Radial Blur</span>
-                        <span class="ui-fx-chip">Sharpen</span>
-                        <span class="ui-fx-chip">Halftone</span>
-                        <span class="ui-fx-chip">Chromatic</span>
-                        <span class="ui-fx-chip">CC0 Grain</span>
-                        <span class="ui-fx-chip">Gradient Map</span>
+                      <div class="ui-fx-grid">
+                        <span class="ui-fx-tile active">
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"></path></svg>
+                        </span>
+                        <span class="ui-fx-tile">
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="4" y="4" width="12" height="12" rx="2"></rect><path d="M8 20h10a2 2 0 0 0 2-2V8" opacity="0.5"></path></svg>
+                        </span>
+                        <span class="ui-fx-tile">
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
+                        </span>
+                        <span class="ui-fx-tile">
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="7" cy="7" r="2.2"></circle><circle cx="12" cy="7" r="1.6"></circle><circle cx="17" cy="7" r="1.1"></circle><circle cx="7" cy="12" r="2.2"></circle><circle cx="12" cy="12" r="1.6"></circle><circle cx="17" cy="12" r="1.1"></circle><circle cx="7" cy="17" r="1.6"></circle><circle cx="12" cy="17" r="1.1"></circle></svg>
+                        </span>
+                        <span class="ui-fx-tile">
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.1"><circle cx="10" cy="12" r="5" stroke="#ef4444"></circle><circle cx="14" cy="12" r="5" stroke="#06b6d4"></circle></svg>
+                        </span>
+                        <span class="ui-fx-tile">
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="12" rx="3" fill="url(#fxGradMini)"></rect><defs><linearGradient id="fxGradMini" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0f766e"></stop><stop offset="100%" stop-color="#38bdf8"></stop></linearGradient></defs></svg>
+                        </span>
                       </div>
                     </div>
 
-                    <div class="ui-popover">
-                      <div class="ui-pop-header">
-                        <div class="ui-pop-title">15 Blend Modes · Live Hover</div>
+                    <div class="ui-popover" style="gap:14px;">
+                      <div class="ui-slider-track rainbow" style="margin-bottom:0; height:7px;">
+                        <div class="ui-slider-thumb" style="left:58%; background:#ffffff; border:2px solid #0d9488;"></div>
                       </div>
-                      <div class="ui-blend-list">
-                        <div class="ui-blend-item"><span>Multiply</span><span>Darken</span></div>
-                        <div class="ui-blend-item"><span>Screen / Overlay</span><span>Light</span></div>
-                        <div class="ui-blend-item active"><span>Color (Grayscale Check)</span><span>Previewing</span></div>
-                        <div class="ui-blend-item"><span>Hue / Saturation / Luminosity</span><span>HSL</span></div>
+                      <div class="ui-slider-track" style="margin-bottom:0; height:7px;">
+                        <div class="ui-slider-fill" style="width:72%"></div>
+                        <div class="ui-slider-thumb" style="left:72%"></div>
+                      </div>
+                      <div class="ui-slider-track" style="margin-bottom:0; height:7px;">
+                        <div class="ui-slider-fill" style="width:42%"></div>
+                        <div class="ui-slider-thumb" style="left:42%"></div>
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <!-- VIEW 3: Pixel Art Studio & Canvas Menu -->
+              <!-- VIEW 3: Pixel Art & Canvas Operations (Pure Graphics) -->
               <div class="ui-scene" data-scene="pixel">
                 <div class="ui-topbar">
                   <div class="ui-topbar-group">
-                    <span class="ui-dot-brand">Z</span>
-                    <span class="ui-menu-pill">File</span>
-                    <span class="ui-menu-pill active">Canvas</span>
-                    <span class="ui-menu-pill">Effects</span>
+                    <img src="../assets/icon-light.svg" alt="" class="ui-brand-mark logo-for-light" />
+                    <img src="../assets/icon-dark.svg" alt="" class="ui-brand-mark logo-for-dark" />
+                    <span class="ui-skel-bar" style="width:24px; margin-left:4px;"></span>
+                    <span class="ui-skel-bar accent" style="width:32px; margin-left:6px;"></span>
+                    <span class="ui-skel-bar" style="width:30px; margin-left:6px;"></span>
                   </div>
                   <div class="ui-topbar-group ui-topbar-hide-sm">
-                    <span class="ui-stat-pill">Zoom <span>800% · Pixel Snap</span></span>
-                    <span class="ui-stat-pill">Crisp Preview</span>
+                    <span class="ui-stat-pill">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                      <span class="ui-skel-bar accent" style="width:26px;"></span>
+                    </span>
                   </div>
                 </div>
 
-                <div class="ui-body two-col">
+                <div class="ui-body two-col" aria-hidden="true">
                   <!-- Pixel Art Tool Dock -->
                   <div class="ui-dock">
                     <div class="ui-box">
-                      <div class="ui-seg">
-                        <span class="ui-seg-item">Digital</span>
-                        <span class="ui-seg-item active">Pixel</span>
+                      <div class="ui-folder-tabs">
+                        <span class="ui-folder-tab">
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"></path><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"></path></svg>
+                        </span>
+                        <span class="ui-folder-tab active">
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                        </span>
                       </div>
-                      <div class="ui-box-head" style="margin-bottom:5px;">
-                        <span>Pixel Paint Bucket</span>
-                        <span style="color:var(--accent)">Key Z</span>
-                      </div>
-                      <div class="ui-seg" style="margin-bottom:8px;">
-                        <span class="ui-seg-item active">Flood Fill</span>
-                        <span class="ui-seg-item">Fill All</span>
-                      </div>
-                      <div class="ui-slider-row">
-                        <span>Tolerance · No AA</span>
-                        <span style="color:var(--accent)">0</span>
-                      </div>
-                      <div class="ui-slider-track" style="margin-bottom:0">
-                        <div class="ui-slider-fill" style="width:6%"></div>
-                        <div class="ui-slider-thumb" style="left:6%"></div>
+                      <div class="ui-folder-body">
+                        <div class="ui-mini-keys" style="margin-bottom:7px;">
+                          <span class="ui-mkey"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path></svg></span>
+                          <span class="ui-mkey active"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m19 11-8-8-8.6 8.6a2 2 0 0 0 0 2.8l5.2 5.2c.8.8 2 .8 2.8 0L19 11Z"></path></svg></span>
+                          <span class="ui-mkey"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="5" height="5"></rect><rect x="15" y="4" width="5" height="5"></rect><rect x="9.5" y="9.5" width="5" height="5"></rect><rect x="4" y="15" width="5" height="5"></rect><rect x="15" y="15" width="5" height="5"></rect></svg></span>
+                          <span class="ui-mkey"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"></path></svg></span>
+                        </div>
+                        <div class="ui-slider-track" style="margin-bottom:0">
+                          <div class="ui-slider-fill" style="width:18%"></div>
+                          <div class="ui-slider-thumb" style="left:18%"></div>
+                        </div>
                       </div>
                     </div>
 
+                    <!-- Color Condenser Visual -->
                     <div class="ui-box">
-                      <div class="ui-box-head">
-                        <span>Color Condenser</span>
-                        <span style="color:var(--accent)">Perceptual</span>
-                      </div>
-                      <div style="font-size:10px; color:var(--text-soft); margin-bottom:6px;">
-                        Merges close neighbor tones while preserving distinct hues.
-                      </div>
                       <div class="ui-condenser-bar">
                         <div class="ui-dot-group">
                           <span class="ui-cdot" style="background:#0f766e"></span>
@@ -2369,7 +2383,7 @@
                           <span class="ui-cdot" style="background:#7c3aed"></span>
                           <span class="ui-cdot" style="background:#8b5cf6"></span>
                         </div>
-                        <span style="font-size:11px; font-weight:800; color:var(--accent)">→</span>
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
                         <div class="ui-dot-group">
                           <span class="ui-cdot" style="background:#0d9488"></span>
                           <span class="ui-cdot" style="background:#8b5cf6"></span>
@@ -2377,62 +2391,65 @@
                       </div>
                     </div>
 
+                    <!-- Seamless 3x3 Tiling Visual -->
                     <div class="ui-box">
-                      <div class="ui-box-head" style="margin-bottom:4px;">
-                        <span>Export</span>
-                      </div>
-                      <div class="ui-chip-cloud">
-                        <span class="ui-fx-chip active">Spritesheet</span>
-                        <span class="ui-fx-chip">GIF</span>
-                        <span class="ui-fx-chip">.ZIP</span>
+                      <div class="ui-mini-3x3">
+                        <span></span><span></span><span></span>
+                        <span></span><span class="center"></span><span></span>
+                        <span></span><span></span><span></span>
                       </div>
                     </div>
                   </div>
 
-                  <!-- Crisp Pixel Grid + Floating Canvas Operations Card -->
+                  <!-- Crisp Pixel Art Sprite Grid + Iconographic Canvas Operations -->
                   <div class="ui-pixel-stage">
                     <div class="ui-pixel-grid-card">
+                      <!-- Crisp Pixel-Art Crystal Sprite -->
+                      <svg width="160" height="160" viewBox="0 0 8 8" shape-rendering="crispEdges">
+                        <rect x="3" y="1" width="2" height="1" fill="#5eead4"></rect>
+                        <rect x="2" y="2" width="1" height="1" fill="#5eead4"></rect>
+                        <rect x="3" y="2" width="2" height="1" fill="#2dd4bf"></rect>
+                        <rect x="5" y="2" width="1" height="1" fill="#0d9488"></rect>
+                        <rect x="1" y="3" width="1" height="2" fill="#2dd4bf"></rect>
+                        <rect x="2" y="3" width="2" height="2" fill="#14b8a6"></rect>
+                        <rect x="4" y="3" width="2" height="2" fill="#0d9488"></rect>
+                        <rect x="6" y="3" width="1" height="2" fill="#0f766e"></rect>
+                        <rect x="2" y="5" width="2" height="1" fill="#0d9488"></rect>
+                        <rect x="4" y="5" width="2" height="1" fill="#0f766e"></rect>
+                        <rect x="3" y="6" width="2" height="1" fill="#115e59"></rect>
+                      </svg>
                       <div class="ui-pixel-marquee"></div>
-                      <span class="ui-pixel-badge">32 x 32 px · Pixel-Snapped Selection</span>
                     </div>
 
                     <div class="ui-popover" style="padding:14px;">
-                      <div class="ui-pop-header">
-                        <div>
-                          <div class="ui-pop-title">Canvas Operations</div>
-                          <div class="ui-pop-sub">Applies across all frames</div>
-                        </div>
+                      <div style="display:flex; gap:6px;">
+                        <span class="ui-btn-mini" style="flex:1; gap:6px;">
+                          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.4"><path d="M5 12h14M8 9l-3 3 3 3M16 9l3 3-3 3"></path></svg>
+                          <span class="ui-skel-bar strong" style="width:20px;"></span>
+                        </span>
+                        <span class="ui-btn-mini" style="flex:1; gap:6px;">
+                          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.4"><path d="M12 5v14M9 8l3-3 3 3M9 16l3 3 3-3"></path></svg>
+                          <span class="ui-skel-bar strong" style="width:20px;"></span>
+                        </span>
                       </div>
 
-                      <div class="ui-dim-row">
-                        <div class="ui-dim-pill"><span>W</span>64 px</div>
-                        <div class="ui-dim-pill"><span>H</span>64 px</div>
+                      <div class="ui-anchor-grid">
+                        <span class="ui-anchor-cell"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M17 17 7 7M7 15V7h8"></path></svg></span>
+                        <span class="ui-anchor-cell"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></span>
+                        <span class="ui-anchor-cell"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M9 7h8v8"></path></svg></span>
+                        <span class="ui-anchor-cell"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></span>
+                        <span class="ui-anchor-cell active"><svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="7"></circle></svg></span>
+                        <span class="ui-anchor-cell"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+                        <span class="ui-anchor-cell"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M17 7 7 17M15 17H7V9"></path></svg></span>
+                        <span class="ui-anchor-cell"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></span>
+                        <span class="ui-anchor-cell"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 7 17 17M17 9v8H9"></path></svg></span>
                       </div>
 
-                      <div class="ui-anchor-grid" aria-label="9-point resize anchor grid">
-                        <span class="ui-anchor-cell">↖</span>
-                        <span class="ui-anchor-cell">↑</span>
-                        <span class="ui-anchor-cell">↗</span>
-                        <span class="ui-anchor-cell">←</span>
-                        <span class="ui-anchor-cell active">●</span>
-                        <span class="ui-anchor-cell">→</span>
-                        <span class="ui-anchor-cell">↙</span>
-                        <span class="ui-anchor-cell">↓</span>
-                        <span class="ui-anchor-cell">↘</span>
-                      </div>
-
-                      <div class="ui-seg" style="grid-template-columns:repeat(3,1fr); margin-bottom:2px;">
-                        <span class="ui-seg-item active">Nearest</span>
-                        <span class="ui-seg-item">Bilinear</span>
-                        <span class="ui-seg-item">Bicubic</span>
-                      </div>
-
-                      <div class="ui-chip-cloud">
-                        <span class="ui-fx-chip">Crop</span>
-                        <span class="ui-fx-chip">Trim</span>
-                        <span class="ui-fx-chip">Flip H/V</span>
-                        <span class="ui-fx-chip">Rot 90°</span>
-                        <span class="ui-fx-chip">Tiled</span>
+                      <div class="ui-ops-row">
+                        <span class="ui-ops-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2v14a2 2 0 0 0 2 2h14"></path><path d="M18 22V8a2 2 0 0 0-2-2H2"></path></svg></span>
+                        <span class="ui-ops-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h3M16 3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3M12 20v2M12 14v2M12 8v2M12 2v2"></path></svg></span>
+                        <span class="ui-ops-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path></svg></span>
+                        <span class="ui-ops-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg></span>
                       </div>
                     </div>
                   </div>
@@ -2443,13 +2460,13 @@
             <div class="showcase-tabs-wrap">
               <div class="showcase-tabs" role="tablist" aria-label="Workspace interface previews">
                 <button type="button" class="showcase-tab active" data-target="studio" role="tab" aria-selected="true">
-                  Studio &amp; Animation Timeline
+                  Studio, Notes &amp; Timeline
                 </button>
                 <button type="button" class="showcase-tab" data-target="effects" role="tab" aria-selected="false">
-                  Pro Effects &amp; Tone Curve
+                  Effects &amp; Tone Curve
                 </button>
                 <button type="button" class="showcase-tab" data-target="pixel" role="tab" aria-selected="false">
-                  Pixel Art &amp; Canvas Menu
+                  Pixel Art &amp; Canvas
                 </button>
               </div>
             </div>
@@ -2462,12 +2479,12 @@
         <div class="container">
           <div class="metrics-strip">
             <div class="metric-card" data-reveal>
-              <div class="metric-value gradient-text">100K px</div>
-              <div class="metric-label">Max sparse canvas size</div>
+              <div class="metric-value gradient-text">High-Res</div>
+              <div class="metric-label">Large canvases &amp; multi-layer .PSD import</div>
             </div>
             <div class="metric-card" data-reveal data-delay="1">
-              <div class="metric-value gradient-text">48 Pens</div>
-              <div class="metric-label">35 tip shapes &amp; 22 seamless textures</div>
+              <div class="metric-value gradient-text">Custom Brushes</div>
+              <div class="metric-label">Import your own tip shapes, textures &amp; pens</div>
             </div>
             <div class="metric-card" data-reveal data-delay="2">
               <div class="metric-value gradient-text">14+ Effects</div>
@@ -2521,8 +2538,8 @@
                 </div>
               </div>
               <div class="feature-card-copy">
-                <h3>Custom Pens &amp; Dual Textures</h3>
-                <p>48 brushes, 35 tips, 22 crisp textures, curved pressure splines, and portable .sktz-pen export.</p>
+                <h3>Custom Brushes, Tips &amp; Textures</h3>
+                <p>48 built-in brushes plus a Custom Brush Editor. Import your own PNG/BMP tip shapes and textures, combine dual tips and textures, shape pressure curves, and share .sktz-pen files.</p>
               </div>
             </article>
 
@@ -2659,26 +2676,34 @@
             <!-- 7. Per-Document Notes & Reference Board -->
             <article class="feature-card" data-reveal>
               <div class="feature-graphic" aria-hidden="true">
-                <div style="width:100%; max-width:240px; border-radius:10px; background:var(--ui-card); border:1px solid var(--ui-border); padding:9px; display:flex; flex-direction:column; gap:7px;">
+                <div style="width:100%; max-width:236px; border-radius:10px; background:var(--ui-card); border:1px solid var(--ui-border); padding:9px; display:flex; flex-direction:column; gap:6px;">
                   <!-- Document Swatches mini strip -->
                   <div style="display:grid; grid-template-columns:repeat(6,1fr); gap:4px;">
                     <span style="height:10px; border-radius:3px; background:#0d9488;"></span>
                     <span style="height:10px; border-radius:3px; background:#f43f5e;"></span>
                     <span style="height:10px; border-radius:3px; background:#f59e0b;"></span>
                     <span style="height:10px; border-radius:3px; background:#6366f1;"></span>
-                    <span style="height:10px; border-radius:3px; background:#e2e8f0;"></span>
-                    <span style="height:10px; border-radius:3px; background:#e2e8f0;"></span>
+                    <span style="height:10px; border-radius:3px; border:1px dashed var(--ui-border);"></span>
+                    <span style="height:10px; border-radius:3px; border:1px dashed var(--ui-border);"></span>
                   </div>
-                  <!-- File tabs -->
-                  <div style="display:flex; gap:4px; font-size:9px; font-weight:700;">
-                    <span style="padding:2px 8px; border-radius:5px 5px 0 0; background:var(--accent-pill); color:var(--accent);">References</span>
-                    <span style="padding:2px 8px; border-radius:5px 5px 0 0; color:var(--text-muted);">Text Notes</span>
+                  <!-- Seamless Icon File-Tabs -->
+                  <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px;">
+                    <span style="height:20px; border-radius:6px 6px 0 0; background:#115e59; color:#ffffff; display:flex; align-items:center; justify-content:center;">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                    </span>
+                    <span style="height:20px; border-radius:6px 6px 0 0; background:var(--ui-card-soft); color:var(--text-muted); display:flex; align-items:center; justify-content:center;">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="14" y2="17"></line></svg>
+                    </span>
                   </div>
-                  <!-- Reference image card with overlay bar -->
-                  <div style="height:54px; border-radius:7px; background:linear-gradient(135deg, rgba(13,148,136,0.22), rgba(56,189,248,0.18)); position:relative; overflow:hidden; display:flex; align-items:flex-end;">
-                    <div style="width:100%; padding:4px 7px; background:rgba(15,20,26,0.68); display:flex; align-items:center; justify-content:space-between; font-size:8.5px; color:#ffffff; font-weight:600;">
-                      <span>Alt+Zoom</span>
-                      <span>Flip · Gray · Draw-Over</span>
+                  <!-- Reference image card with black overlay white-icon bar -->
+                  <div style="height:54px; border-radius:7px; background:linear-gradient(135deg, rgba(13,148,136,0.24), rgba(56,189,248,0.18)); position:relative; overflow:hidden; display:flex; align-items:flex-end;">
+                    <div style="width:100%; padding:4px 8px; background:rgba(15,20,26,0.72); display:flex; align-items:center; justify-content:space-between; color:#ffffff;">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline></svg>
+                      <div style="display:flex; gap:8px;">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path></svg>
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"></circle><path d="M12 3v18"></path></svg>
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path></svg>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -2758,7 +2783,7 @@
               <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Nested Layer Folders</span></div>
               <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Lasso, Wand &amp; Mask Pen</span></div>
               <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Selection Dilate &amp; Erode</span></div>
-              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Multi-Layer .PSD Support</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Import &amp; Export Layered .PSD</span></div>
               <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Sprite Sheet Slicer</span></div>
               <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Right-Edge Pan &amp; Zoom</span></div>
               <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Scroll-Safe Pen Sliders</span></div>
@@ -2784,9 +2809,9 @@
               <div class="dl-card">
                 <div class="dl-title">
                   <span>Windows</span>
-                  <span class="dl-badge">Setup .exe &amp; Portable .zip</span>
+                  <span class="dl-badge">Portable .zip</span>
                 </div>
-                <p>Windows 11 and Windows 10 installer or zero-install unpacked portable .zip (USB-ready with local data folder), Windows Ink, WinTab profile, and fast updates.</p>
+                <p>Windows 11 and Windows 10 zero-install unpacked portable .zip (USB-ready with local SketchtoolZ-Data folder), Windows Ink, WinTab profile, and fast in-app updates.</p>
                 <div class="dl-links">
                   <a
                     href="https://github.com/greenmachine25/SketchtoolZ-releases/releases/latest"
@@ -2794,7 +2819,7 @@
                     rel="noopener noreferrer"
                     class="btn btn-primary btn-sm"
                   >
-                    Download Windows Setup
+                    Download for Windows
                   </a>
                 </div>
               </div>
@@ -2864,16 +2889,33 @@
               style="margin-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;"
             >
               <div>
-                <strong>Contact TealSYS Labs:</strong> Questions, bug reports, or feedback? Reach us at
+                <strong>Support &amp; Feedback:</strong> Report bugs, request features, support independent development, or email TealSYS Labs at
                 <a href="mailto:tealsyslabs@gmail.com" style="color: var(--accent); font-weight: 600;">tealsyslabs@gmail.com</a>.
               </div>
-              <a
-                href="mailto:tealsyslabs@gmail.com?subject=SketchtoolZ%20Feedback"
-                class="btn btn-primary btn-sm"
-                style="flex-shrink: 0;"
-              >
-                Contact Us
-              </a>
+              <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex-shrink: 0;">
+                <a
+                  href="https://forms.gle/yKiwBDTXkkAYqZQm7"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-dark-teal btn-sm"
+                >
+                  Submit Feedback
+                </a>
+                <a
+                  href="https://donate.stripe.com/5kQ7sM5zCaX2fYm7RN9sk01"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary btn-sm"
+                >
+                  Donate
+                </a>
+                <a
+                  href="mailto:tealsyslabs@gmail.com?subject=SketchtoolZ%20Feedback"
+                  class="btn btn-soft btn-sm"
+                >
+                  Contact Us
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -2891,6 +2933,8 @@
           <a href="../">Home</a>
           <a href="#features">Features</a>
           <a href="../devblog/">Devblog</a>
+          <a href="https://forms.gle/yKiwBDTXkkAYqZQm7" target="_blank" rel="noopener noreferrer">Feedback</a>
+          <a href="https://donate.stripe.com/5kQ7sM5zCaX2fYm7RN9sk01" target="_blank" rel="noopener noreferrer">Donate</a>
           <a href="https://github.com/greenmachine25/SketchtoolZ-releases/releases" target="_blank" rel="noopener noreferrer">Releases</a>
           <a href="mailto:tealsyslabs@gmail.com">Contact</a>
         </div>
