@@ -86,18 +86,6 @@
         text-decoration: none;
       }
 
-      .logo-for-dark {
-        display: none;
-      }
-
-      html.dark .logo-for-light {
-        display: none;
-      }
-
-      html.dark .logo-for-dark {
-        display: block;
-      }
-
       .topbar {
         width: 100%;
         max-width: 920px;
@@ -332,6 +320,20 @@
 
       .footer-links a:hover {
         color: var(--accent);
+      }
+
+      /* Theme-switched logos (placed last with higher specificity so only one ever renders) */
+      html.light .logo-for-dark,
+      .logo-for-dark {
+        display: none;
+      }
+
+      html.dark .logo-for-light {
+        display: none;
+      }
+
+      html.dark .logo-for-dark {
+        display: block;
       }
 
       @media (max-width: 640px) {
