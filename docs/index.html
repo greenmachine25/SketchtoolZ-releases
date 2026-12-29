@@ -90,6 +90,29 @@
       }
 
       main,
+      .devblog-link-row {
+        margin-top: 14px;
+        text-align: right;
+      }
+
+      .devblog-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: 'Electrolize', 'Segoe UI', system-ui, sans-serif;
+        font-size: 13.5px;
+        font-weight: 400;
+        font-synthesis: none;
+        color: var(--text-soft);
+        padding: 4px 6px;
+        border-radius: 8px;
+        transition: color 0.14s ease;
+      }
+
+      .devblog-link:hover {
+        color: var(--accent);
+      }
+
       footer {
         position: relative;
         z-index: 1;
@@ -266,6 +289,29 @@
         background: var(--accent-grad-hover);
       }
 
+      .devblog-link-row {
+        margin-top: 14px;
+        text-align: right;
+      }
+
+      .devblog-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: 'Electrolize', 'Segoe UI', system-ui, sans-serif;
+        font-size: 13.5px;
+        font-weight: 400;
+        font-synthesis: none;
+        color: var(--text-soft);
+        padding: 4px 6px;
+        border-radius: 8px;
+        transition: color 0.14s ease;
+      }
+
+      .devblog-link:hover {
+        color: var(--accent);
+      }
+
       footer {
         width: 100%;
         padding: 24px 0 36px;
@@ -379,6 +425,15 @@
             </svg>
           </span>
         </a>
+        <div class="devblog-link-row">
+          <a href="./devblog/" class="devblog-link">
+            <span>Devblog</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </a>
+        </div>
       </section>
     </main>
 
@@ -390,6 +445,7 @@
         </div>
         <div class="footer-links">
           <a href="./sketchtoolz/">SketchtoolZ</a>
+          <a href="./devblog/">Devblog</a>
           <a href="https://github.com/greenmachine25/SketchtoolZ-releases/releases" target="_blank" rel="noopener noreferrer">Releases</a>
           <a href="mailto:tealsyslabs@gmail.com">Contact</a>
         </div>
