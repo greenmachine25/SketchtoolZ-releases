@@ -17,6 +17,14 @@
     <link rel="icon" type="image/png" href="./assets/app-icon.png" />
     <link rel="apple-touch-icon" href="./assets/app-icon.png" />
     <style>
+      @font-face {
+        font-family: 'Electrolize';
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url('./assets/fonts/electrolize-400.woff2') format('woff2');
+      }
+
       :root {
         --bg: #f1f4f8;
         --surface: rgba(255, 255, 255, 0.84);
@@ -120,10 +128,12 @@
 
       .brand-title {
         margin: 0;
+        font-family: 'Electrolize', 'Segoe UI', system-ui, sans-serif;
         font-size: clamp(40px, 7vw, 60px);
         line-height: 1.08;
-        letter-spacing: -0.03em;
-        font-weight: 800;
+        letter-spacing: -0.01em;
+        font-weight: 400;
+        font-synthesis: none;
       }
 
       .brand-teal {
@@ -139,7 +149,7 @@
 
       .brand-labs {
         color: var(--text-labs);
-        font-weight: 600;
+        font-weight: 400;
       }
 
       .hero-sub {
@@ -157,8 +167,10 @@
       }
 
       .section-kicker {
-        font-size: 13px;
-        font-weight: 600;
+        font-family: 'Electrolize', 'Segoe UI', system-ui, sans-serif;
+        font-size: 14px;
+        font-weight: 400;
+        font-synthesis: none;
         color: var(--text-soft);
         margin: 0 0 12px 4px;
       }
@@ -211,9 +223,11 @@
       }
 
       .product-name {
-        font-size: 19px;
-        font-weight: 750;
-        letter-spacing: -0.02em;
+        font-family: 'Electrolize', 'Segoe UI', system-ui, sans-serif;
+        font-size: 20px;
+        font-weight: 400;
+        font-synthesis: none;
+        letter-spacing: -0.01em;
         color: var(--text);
       }
 
@@ -284,8 +298,10 @@
       }
 
       .footer-brand strong {
+        font-family: 'Electrolize', 'Segoe UI', system-ui, sans-serif;
         color: var(--text);
-        font-weight: 700;
+        font-weight: 400;
+        font-synthesis: none;
       }
 
       .footer-links {

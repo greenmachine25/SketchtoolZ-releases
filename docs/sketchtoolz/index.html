@@ -17,6 +17,14 @@
     <link rel="icon" type="image/png" href="../assets/app-icon.png" />
     <link rel="apple-touch-icon" href="../assets/app-icon.png" />
     <style>
+      @font-face {
+        font-family: 'Electrolize';
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url('../assets/fonts/electrolize-400.woff2') format('woff2');
+      }
+
       :root {
         --bg: #eef1f5;
         --bg-soft: #e4e8ef;
@@ -327,10 +335,12 @@
       }
 
       .hero h1 {
+        font-family: 'Electrolize', 'Segoe UI', system-ui, sans-serif;
         font-size: clamp(36px, 5.4vw, 62px);
-        font-weight: 800;
-        line-height: 1.08;
-        letter-spacing: -0.03em;
+        font-weight: 400;
+        font-synthesis: none;
+        line-height: 1.1;
+        letter-spacing: -0.015em;
         max-width: 780px;
         margin: 0 auto 20px;
       }
@@ -1361,19 +1371,34 @@
       }
 
       .section-eyebrow {
-        font-size: 13px;
-        font-weight: 700;
-        letter-spacing: 0.01em;
+        font-family: 'Electrolize', 'Segoe UI', system-ui, sans-serif;
+        font-size: 13.5px;
+        font-weight: 400;
+        font-synthesis: none;
+        letter-spacing: 0.02em;
         color: var(--accent);
         margin-bottom: 10px;
       }
 
       .section-head h2 {
+        font-family: 'Electrolize', 'Segoe UI', system-ui, sans-serif;
         font-size: clamp(28px, 3.6vw, 40px);
-        font-weight: 800;
-        letter-spacing: -0.025em;
-        line-height: 1.15;
+        font-weight: 400;
+        font-synthesis: none;
+        letter-spacing: -0.01em;
+        line-height: 1.16;
         margin-bottom: 14px;
+      }
+
+      h1,
+      h2,
+      h3,
+      .dl-title,
+      .keypad-header > span:first-child,
+      footer .brand {
+        font-family: 'Electrolize', 'Segoe UI', system-ui, sans-serif;
+        font-weight: 400;
+        font-synthesis: none;
       }
 
       .section-head p {
