@@ -99,7 +99,7 @@ Grab the latest installers and packages from the **[Releases](https://github.com
 
 ## Default Keyboard Shortcuts
 
-All 16 slots in the `1234 / QWER / ASDF / ZXCV` keypad support **spring-loaded shortcuts** (tap to switch permanently, or hold, draw, and release to spring back to your previous tool) and can be rebound by double-tapping any slot.
+Every slot in the customizable Tools keypad (defaulting to `1234 / QWER / ASDF / ZXCV`, with expandable rows) supports **spring-loaded shortcuts** (tap to switch permanently, or hold, draw, and release to spring back to your previous tool) and can be rearranged or rebound by double-tapping any slot.
 
 | Key | Action |
 | :--- | :--- |
