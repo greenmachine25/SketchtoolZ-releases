@@ -190,15 +190,15 @@
       }
 
       .logo-for-dark {
-        display: none;
+        display: none !important;
       }
 
       html.dark .logo-for-light {
-        display: none;
+        display: none !important;
       }
 
       html.dark .logo-for-dark {
-        display: block;
+        display: block !important;
       }
 
       .nav-links {
@@ -432,7 +432,6 @@
         width: 18px;
         height: 18px;
         object-fit: contain;
-        display: block;
         flex-shrink: 0;
       }
 
@@ -1279,10 +1278,10 @@
 
       .section-eyebrow {
         font-family: 'Electrolize', 'Segoe UI', system-ui, sans-serif;
-        font-size: 13.5px;
+        font-size: clamp(18px, 2vw, 22px);
         font-weight: 400;
         font-synthesis: none;
-        letter-spacing: 0.02em;
+        letter-spacing: 0.03em;
         color: var(--accent);
         margin-bottom: 10px;
       }
@@ -1561,21 +1560,42 @@
       .metric-card {
         background: var(--surface);
         border-radius: var(--radius-md);
-        padding: 26px 22px;
+        padding: 24px 20px;
         text-align: center;
         box-shadow: var(--shadow-sm);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .metric-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 13px;
+        background: var(--accent-grad);
+        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 14px;
+        box-shadow: 0 8px 20px rgba(13, 148, 136, 0.24);
       }
 
       .metric-value {
-        font-size: 30px;
-        font-weight: 800;
-        letter-spacing: -0.03em;
-        margin-bottom: 4px;
+        font-family: 'Electrolize', 'Segoe UI', system-ui, sans-serif;
+        font-size: clamp(20px, 2vw, 24px);
+        font-weight: 400;
+        font-synthesis: none;
+        letter-spacing: -0.01em;
+        line-height: 1.2;
+        margin-bottom: 6px;
+        white-space: nowrap;
       }
 
       .metric-label {
         font-size: 13px;
         color: var(--text-soft);
+        line-height: 1.45;
       }
 
       /* Download Section */
@@ -1730,39 +1750,76 @@
       /* Scroll Reveal Animations */
       [data-reveal] {
         opacity: 0;
-        transform: translateY(22px);
-        transition: opacity 0.72s var(--ease-out), transform 0.72s var(--ease-out);
+        transform: translate3d(0, 34px, 0) scale(0.975);
+        transition: opacity 0.75s var(--ease-out), transform 0.75s var(--ease-out);
+        will-change: opacity, transform;
+      }
+
+      [data-reveal="left"] {
+        transform: translate3d(-32px, 14px, 0) scale(0.98);
+      }
+
+      [data-reveal="right"] {
+        transform: translate3d(32px, 14px, 0) scale(0.98);
+      }
+
+      [data-reveal="zoom"] {
+        transform: translate3d(0, 22px, 0) scale(0.93);
       }
 
       [data-reveal].is-visible {
         opacity: 1;
-        transform: translateY(0);
+        transform: translate3d(0, 0, 0) scale(1);
       }
 
       [data-delay="1"] {
-        transition-delay: 0.06s;
+        transition-delay: 0.08s;
       }
       [data-delay="2"] {
-        transition-delay: 0.12s;
+        transition-delay: 0.16s;
       }
       [data-delay="3"] {
-        transition-delay: 0.18s;
-      }
-      [data-delay="4"] {
         transition-delay: 0.24s;
       }
+      [data-delay="4"] {
+        transition-delay: 0.32s;
+      }
       [data-delay="5"] {
-        transition-delay: 0.3s;
+        transition-delay: 0.4s;
+      }
+
+      /* Staggered wave reveal for the Also Included feature pills */
+      .feature-pills-grid .feature-pill-card {
+        opacity: 0;
+        transform: translate3d(0, 20px, 0) scale(0.96);
+        transition:
+          opacity 0.55s var(--ease-out),
+          transform 0.55s var(--ease-out),
+          border-color 0.22s ease,
+          background 0.22s ease,
+          box-shadow 0.22s ease;
+      }
+
+      .feature-pills-grid.is-visible .feature-pill-card {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+
+      .feature-pills-grid.is-visible .feature-pill-card:hover {
+        transform: translateY(-2px);
+        transition-delay: 0s !important;
       }
 
       @media (prefers-reduced-motion: reduce) {
         html {
           scroll-behavior: auto;
         }
-        [data-reveal] {
+        [data-reveal],
+        .feature-pills-grid .feature-pill-card {
           opacity: 1;
           transform: none;
           transition: none;
+          will-change: auto;
         }
       }
 
@@ -1910,7 +1967,7 @@
           </div>
 
           <!-- Stylized Simplified CSS UI Showcase (Pure Iconography & Graphics) -->
-          <div class="showcase-wrap" data-reveal data-delay="4">
+          <div class="showcase-wrap" data-reveal="zoom" data-delay="3">
             <div class="showcase-frame" id="heroFrame" aria-label="Stylized SketchtoolZ user interface preview">
 
               <!-- VIEW 1: Studio Workspace, Notes & Animation Timeline -->
@@ -2086,8 +2143,8 @@
                         <rect x="64" y="86" width="66" height="66" rx="10" fill="rgba(148, 163, 184, 0.16)" stroke="rgba(100, 116, 139, 0.3)" stroke-width="1.2"></rect>
                         <!-- Centered artwork card snapped to center + top edge -->
                         <rect x="142" y="86" width="76" height="98" rx="11" fill="rgba(13, 148, 136, 0.14)" stroke="#0d9488" stroke-width="1.8"></rect>
-                        <!-- Expressive curved ink stroke inside artwork -->
-                        <path d="M 158 156 C 168 122, 190 112, 202 130 C 194 148, 174 162, 158 156 Z" fill="#0d9488" fill-opacity="0.78"></path>
+                        <!-- Clean circle centered inside artwork -->
+                        <circle cx="180" cy="135" r="22" fill="#0d9488" fill-opacity="0.78"></circle>
                         <!-- Center diamond snap indicator -->
                         <rect x="176.5" y="131.5" width="7" height="7" transform="rotate(45 180 135)" fill="#14b8a6" stroke="#ffffff" stroke-width="1.2"></rect>
                         <!-- Shaped brush tip cursor preview -->
@@ -2457,7 +2514,7 @@
               </div>
             </div>
 
-            <div class="showcase-tabs-wrap">
+            <div class="showcase-tabs-wrap" data-reveal="zoom" data-delay="1">
               <div class="showcase-tabs" role="tablist" aria-label="Workspace interface previews">
                 <button type="button" class="showcase-tab active" data-target="studio" role="tab" aria-selected="true">
                   Studio, Notes &amp; Timeline
@@ -2479,18 +2536,43 @@
         <div class="container">
           <div class="metrics-strip">
             <div class="metric-card" data-reveal>
+              <div class="metric-icon" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                  <polyline points="2 12 12 17 22 12"></polyline>
+                  <polyline points="2 17 12 22 22 17"></polyline>
+                </svg>
+              </div>
               <div class="metric-value gradient-text">High-Res</div>
               <div class="metric-label">Large canvases &amp; multi-layer .PSD import</div>
             </div>
             <div class="metric-card" data-reveal data-delay="1">
+              <div class="metric-icon" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"></path>
+                  <path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"></path>
+                </svg>
+              </div>
               <div class="metric-value gradient-text">Custom Brushes</div>
               <div class="metric-label">Import your own tip shapes, textures &amp; pens</div>
             </div>
             <div class="metric-card" data-reveal data-delay="2">
+              <div class="metric-icon" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"></path>
+                  <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"></path>
+                </svg>
+              </div>
               <div class="metric-value gradient-text">14+ Effects</div>
               <div class="metric-label">Tone curves, blurs, glow &amp; halftone</div>
             </div>
             <div class="metric-card" data-reveal data-delay="3">
+              <div class="metric-icon" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <polyline points="9 12 11 14 15 10"></polyline>
+                </svg>
+              </div>
               <div class="metric-value gradient-text">100% Offline</div>
               <div class="metric-label">No accounts, cloud lock-in, or AI scraping</div>
             </div>
@@ -2512,7 +2594,7 @@
           <!-- 9 Visual Graphic Cards -->
           <div class="feature-grid">
             <!-- 1. Custom Pens, Curved Pressure & Dual Textures -->
-            <article class="feature-card" data-reveal>
+            <article class="feature-card" data-reveal="left">
               <div class="feature-graphic" aria-hidden="true">
                 <div style="width:100%; max-width:240px; display:flex; flex-direction:column; gap:9px;">
                   <div style="height:64px; border-radius:10px; background:var(--ui-card); border:1px solid var(--ui-border); position:relative; overflow:hidden; padding:8px;">
@@ -2544,7 +2626,7 @@
             </article>
 
             <!-- 2. On-Canvas Hot Dial -->
-            <article class="feature-card" data-reveal data-delay="1">
+            <article class="feature-card" data-reveal="zoom" data-delay="1">
               <div class="feature-graphic" aria-hidden="true">
                 <div style="display:flex; align-items:center; gap:16px;">
                   <div style="position:relative; width:84px; height:84px; display:flex; align-items:center; justify-content:center;">
@@ -2570,7 +2652,7 @@
             </article>
 
             <!-- 3. Mesh Transform & Liquify Warp -->
-            <article class="feature-card" data-reveal data-delay="2">
+            <article class="feature-card" data-reveal="right" data-delay="2">
               <div class="feature-graphic" aria-hidden="true">
                 <svg width="210" height="118" viewBox="0 0 210 118" fill="none">
                   <path d="M 28 24 C 76 8, 134 10, 182 28 C 194 58, 184 82, 174 96 C 128 110, 72 104, 24 92 C 16 66, 20 44, 28 24 Z" fill="var(--accent-pill)" stroke="var(--accent)" stroke-width="2"></path>
@@ -2592,7 +2674,7 @@
             </article>
 
             <!-- 4. Animation Timeline & Onion Skin -->
-            <article class="feature-card" data-reveal>
+            <article class="feature-card" data-reveal="left">
               <div class="feature-graphic" aria-hidden="true">
                 <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
                   <div class="fg-onion-stage">
@@ -2614,7 +2696,7 @@
             </article>
 
             <!-- 5. Seamless Tile Mode & Pixel Art -->
-            <article class="feature-card" data-reveal data-delay="1">
+            <article class="feature-card" data-reveal="zoom" data-delay="1">
               <div class="feature-graphic" aria-hidden="true">
                 <div style="display:flex; align-items:center; gap:14px;">
                   <div class="fg-tile-3x3">
@@ -2642,7 +2724,7 @@
             </article>
 
             <!-- 6. Pro Effects & RGB Tone Curve -->
-            <article class="feature-card" data-reveal data-delay="2">
+            <article class="feature-card" data-reveal="right" data-delay="2">
               <div class="feature-graphic" aria-hidden="true">
                 <div style="width:100%; max-width:236px; display:flex; flex-direction:column; gap:8px;">
                   <div style="height:76px; border-radius:10px; background:var(--ui-card); border:1px solid var(--ui-border); position:relative; overflow:hidden;">
@@ -2674,7 +2756,7 @@
             </article>
 
             <!-- 7. Per-Document Notes & Reference Board -->
-            <article class="feature-card" data-reveal>
+            <article class="feature-card" data-reveal="left">
               <div class="feature-graphic" aria-hidden="true">
                 <div style="width:100%; max-width:236px; border-radius:10px; background:var(--ui-card); border:1px solid var(--ui-border); padding:9px; display:flex; flex-direction:column; gap:6px;">
                   <!-- Document Swatches mini strip -->
@@ -2715,7 +2797,7 @@
             </article>
 
             <!-- 8. Zoomed 11x11 Color Picker & Swatches -->
-            <article class="feature-card" data-reveal data-delay="1">
+            <article class="feature-card" data-reveal="zoom" data-delay="1">
               <div class="feature-graphic" aria-hidden="true">
                 <div style="display:flex; align-items:center; gap:14px;">
                   <div style="width:82px; height:82px; border-radius:50%; padding:5px; background:conic-gradient(#0d9488 0deg 180deg, #f43f5e 180deg 360deg); box-shadow:0 6px 16px rgba(0,0,0,0.18); flex-shrink:0;">
@@ -2741,7 +2823,7 @@
             </article>
 
             <!-- 9. Smart Object Snapping & Shaped Tip Cursors -->
-            <article class="feature-card" data-reveal data-delay="2">
+            <article class="feature-card" data-reveal="right" data-delay="2">
               <div class="feature-graphic" aria-hidden="true">
                 <svg width="214" height="114" viewBox="0 0 214 114" fill="none">
                   <!-- Canvas center vertical teal snap line -->
@@ -2767,12 +2849,12 @@
           </div>
 
           <!-- Additional Included Tools (non-duplicated) -->
-          <div class="all-features-wrap" data-reveal>
-            <div class="all-features-head">
+          <div class="all-features-wrap">
+            <div class="all-features-head" data-reveal>
               <h3>Also included</h3>
               <p>More studio tools ready out of the box.</p>
             </div>
-            <div class="feature-pills-grid">
+            <div class="feature-pills-grid" data-reveal-stagger>
               <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Customizable Tool Keypad</span></div>
               <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Spring-Loaded Shortcuts</span></div>
               <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Symmetry &amp; Mirror Guides</span></div>
@@ -2797,16 +2879,18 @@
       <!-- Download Section -->
       <section id="download">
         <div class="container">
-          <div class="download-panel" data-reveal>
-            <div class="section-eyebrow">Get SketchtoolZ</div>
-            <h2>Ready to start drawing?</h2>
-            <p>
-              Download the beta build for Windows, Linux, or Android laptops and tablets. Local, offline-first, and built
-              with quiet release checks and one-click desktop updates.
-            </p>
+          <div class="download-panel">
+            <div data-reveal>
+              <div class="section-eyebrow">Get SketchtoolZ</div>
+              <h2>Ready to start drawing?</h2>
+              <p>
+                Download the beta build for Windows, Linux, or Android laptops and tablets. Local, offline-first, and built
+                with quiet release checks and one-click desktop updates.
+              </p>
+            </div>
 
             <div class="download-cards">
-              <div class="dl-card">
+              <div class="dl-card" data-reveal="left">
                 <div class="dl-title">
                   <span>Windows</span>
                   <span class="dl-badge">Portable .zip</span>
@@ -2824,7 +2908,7 @@
                 </div>
               </div>
 
-              <div class="dl-card">
+              <div class="dl-card" data-reveal="zoom" data-delay="1">
                 <div class="dl-title">
                   <span>Linux</span>
                   <span class="dl-badge">AppImage &amp; .deb</span>
@@ -2842,7 +2926,7 @@
                 </div>
               </div>
 
-              <div class="dl-card">
+              <div class="dl-card" data-reveal="right" data-delay="2">
                 <div class="dl-title">
                   <span>Android</span>
                   <span class="dl-badge">Laptops &amp; Tablets</span>
@@ -2861,21 +2945,21 @@
               </div>
             </div>
 
-            <div class="dl-note">
+            <div class="dl-note" data-reveal>
               Looking for previous versions or release notes? Browse all builds on
               <a href="https://github.com/greenmachine25/SketchtoolZ-releases/releases" target="_blank" rel="noopener noreferrer">
                 GitHub Releases
               </a>.
             </div>
 
-            <div class="beta-disclaimer">
+            <div class="beta-disclaimer" data-reveal>
               <strong>Beta Software Disclaimer:</strong> SketchtoolZ is currently in beta and under active development.
               We are just trying to build a fast, quality drawing application, and we are not responsible or liable for
               any bugs, crashes, data loss, file corruption, or other issues that may happen while using it. The software
               is provided "as is" without warranty of any kind, so please keep backups of important artwork.
             </div>
 
-            <div class="beta-disclaimer" id="ai-disclosure" style="margin-top: 14px;">
+            <div class="beta-disclaimer" id="ai-disclosure" data-reveal data-delay="1" style="margin-top: 14px;">
               <strong>AI Disclosure:</strong> SketchtoolZ is not vibe coded. Every feature, interface, and workflow is
               completely directed and designed by humans. Our code has been AI assisted for optimizations, security
               testing, and performance checks, while keeping all functions clear and intentional. Human direction, human
@@ -2886,6 +2970,8 @@
             <div
               class="beta-disclaimer"
               id="contact"
+              data-reveal="zoom"
+              data-delay="2"
               style="margin-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;"
             >
               <div>
@@ -2922,7 +3008,7 @@
       </section>
     </main>
 
-    <footer>
+    <footer data-reveal>
       <div class="container footer-inner">
         <div class="brand">
           <img src="../assets/icon-light.svg" alt="" class="brand-icon logo-for-light" style="width: 20px; height: 20px" />
@@ -2992,8 +3078,16 @@
         window.addEventListener('scroll', onScroll, { passive: true });
         onScroll();
 
-        // Subtle scroll reveal observer
-        var revealNodes = document.querySelectorAll('[data-reveal]');
+        // Scroll reveal observer (supports directional reveals + staggered pill waves)
+        var revealNodes = document.querySelectorAll('[data-reveal], [data-reveal-stagger]');
+        var staggerGrids = document.querySelectorAll('[data-reveal-stagger]');
+        staggerGrids.forEach(function (grid) {
+          var children = grid.children;
+          for (var i = 0; i < children.length; i++) {
+            children[i].style.transitionDelay = (i * 40) + 'ms';
+          }
+        });
+
         if (!reduceMotion && 'IntersectionObserver' in window) {
           var observer = new IntersectionObserver(
             function (entries) {
@@ -3004,7 +3098,7 @@
                 }
               });
             },
-            { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+            { threshold: 0.14, rootMargin: '0px 0px -48px 0px' }
           );
           revealNodes.forEach(function (node) {
             observer.observe(node);

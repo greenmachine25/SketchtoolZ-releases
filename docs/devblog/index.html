@@ -331,6 +331,44 @@
         color: var(--accent);
       }
 
+      @keyframes fadeSlideUp {
+        from {
+          opacity: 0;
+          transform: translate3d(0, 26px, 0) scale(0.985);
+        }
+        to {
+          opacity: 1;
+          transform: translate3d(0, 0, 0) scale(1);
+        }
+      }
+
+      .page-head {
+        animation: fadeSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      .entry-card {
+        animation: fadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      .entry-card:nth-child(2) { animation-delay: 0.08s; }
+      .entry-card:nth-child(3) { animation-delay: 0.16s; }
+      .entry-card:nth-child(4) { animation-delay: 0.24s; }
+
+      @supports (animation-timeline: view()) {
+        .entry-card:nth-child(n + 2) {
+          animation-delay: 0s;
+          animation-timeline: view();
+          animation-range: entry 0% cover 28%;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .page-head,
+        .entry-card {
+          animation: none !important;
+        }
+      }
+
       @media (max-width: 640px) {
         .entry-card {
           padding: 18px 18px;
