@@ -18,7 +18,9 @@
   <p>
     <a href="https://github.com/greenmachine25/SketchtoolZ-releases/releases/latest"><strong>Download Latest Release</strong></a>
     ·
-    <a href="https://greenmachine25.github.io/SketchtoolZ-releases/"><strong>Homepage</strong></a>
+    <a href="https://tealsys.dev/sketchtoolz/"><strong>Homepage</strong></a>
+    ·
+    <a href="https://tealsys.dev/"><strong>TealSYS Labs</strong></a>
     ·
     <a href="#features">Features</a>
     ·
@@ -117,14 +119,18 @@ All 16 slots in the `1234 / QWER / ASDF / ZXCV` keypad support **spring-loaded s
 
 ## Beta Disclaimer
 
-SketchtoolZ is currently in **beta**. We are working to build a reliable, responsive drawing application, and features or file behavior may change between beta updates. By downloading or using SketchtoolZ, you acknowledge that it is provided **"as is"** without warranty of any kind, and that the developer is not responsible or liable for any data loss, unexpected behavior, crashes, or damages resulting from its use. Please back up important artwork regularly.
+SketchtoolZ is currently in **beta**. We are working to build a reliable, responsive drawing application, and features or file behavior may change between beta updates. By downloading or using SketchtoolZ, you acknowledge that it is provided **"as is"** without warranty of any kind, and that TealSYS Labs is not responsible or liable for any data loss, unexpected behavior, crashes, or damages resulting from its use. Please back up important artwork regularly.
 
 ## AI Disclosure
 
 SketchtoolZ is not vibe coded. Every feature, interface, and workflow is completely directed and designed by humans. Our code has been AI assisted for optimizations, security testing, and performance checks, while keeping all functions clear and intentional. Human direction, human creation. Nothing you draw, import, or save in this app is ever fed to AI. SketchtoolZ is simply a specialized, offline tool built for specific kinds of digital artists.
 
+## Contact
+
+Questions, bug reports, or feedback? Contact **TealSYS Labs** at [tealsyslabs@gmail.com](mailto:tealsyslabs@gmail.com).
+
 ## Copyright & License
 
-Copyright (c) 2026 **cgWorks**. All rights reserved.
+Copyright (c) 2026 **TealSYS Labs**. All rights reserved.
 
 This repository hosts official compiled releases, documentation, and the public showcase page for SketchtoolZ only. No source code is included. The SketchtoolZ software, binaries, and brand assets are proprietary and may not be redistributed, resold, reverse-engineered, or repackaged without written permission.

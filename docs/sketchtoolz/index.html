@@ -1,0 +1,3141 @@
+<!doctype html>
+<html lang="en" class="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>SketchtoolZ - Digital Illustration, Animation &amp; Pixel Art Studio</title>
+    <meta
+      name="description"
+      content="SketchtoolZ is a fast, lightweight digital illustration, frame-by-frame animation, and pixel art studio for Windows, Linux, and Android laptops and tablets."
+    />
+    <link rel="icon" type="image/svg+xml" href="../assets/app-icon.svg" />
+    <link rel="icon" type="image/png" href="../assets/app-icon.png" />
+    <link rel="apple-touch-icon" href="../assets/app-icon.png" />
+    <style>
+      :root {
+        --bg: #eef1f5;
+        --bg-soft: #e4e8ef;
+        --surface: #f7f9fc;
+        --surface-hover: #ffffff;
+        --surface-nav: rgba(238, 241, 245, 0.78);
+        --text: #162026;
+        --text-soft: #4e5e68;
+        --text-muted: #72828c;
+        --accent: #0d9488;
+        --accent-deep: #0f766e;
+        --accent-grad: linear-gradient(135deg, #0f766e 0%, #0d9488 52%, #0891b2 100%);
+        --accent-grad-hover: linear-gradient(135deg, #115e59 0%, #0f766e 52%, #0e7490 100%);
+        --accent-pill: rgba(13, 148, 136, 0.12);
+        --shadow-sm: 0 8px 24px rgba(15, 32, 42, 0.05);
+        --shadow-md: 0 20px 50px rgba(15, 32, 42, 0.08);
+        --shadow-lg: 0 32px 84px rgba(15, 32, 42, 0.14);
+        --glow: radial-gradient(circle at 50% 40%, rgba(13, 148, 136, 0.18), rgba(8, 145, 178, 0.06) 45%, transparent 72%);
+        --radius-sm: 12px;
+        --radius-md: 18px;
+        --radius-lg: 26px;
+        --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+        /* Stylized CSS Studio UI tokens (Light) */
+        --ui-shell: #dfe5ed;
+        --ui-bar: #edf1f6;
+        --ui-panel: #e7ecf3;
+        --ui-card: #f6f8fb;
+        --ui-card-soft: #dce3ec;
+        --ui-card-active: rgba(13, 148, 136, 0.15);
+        --ui-stage: #d5dce6;
+        --ui-canvas: #ffffff;
+        --ui-border: rgba(22, 32, 38, 0.08);
+        --ui-popover: #f8fafc;
+        --ui-popover-shadow: 0 18px 40px rgba(15, 32, 42, 0.16);
+        --ui-pill-dark: #1f2933;
+      }
+
+      html.dark {
+        --bg: #181c22;
+        --bg-soft: #1f242c;
+        --surface: #232932;
+        --surface-hover: #2a313c;
+        --surface-nav: rgba(24, 28, 34, 0.78);
+        --text: #edf4f6;
+        --text-soft: #9fb2ba;
+        --text-muted: #6e818a;
+        --accent: #14b8a6;
+        --accent-deep: #2dd4bf;
+        --accent-grad: linear-gradient(135deg, #0d9488 0%, #14b8a6 55%, #06b6d4 100%);
+        --accent-grad-hover: linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #0891b2 100%);
+        --accent-pill: rgba(20, 184, 166, 0.16);
+        --shadow-sm: 0 10px 26px rgba(0, 0, 0, 0.24);
+        --shadow-md: 0 22px 54px rgba(0, 0, 0, 0.36);
+        --shadow-lg: 0 36px 96px rgba(0, 0, 0, 0.5);
+        --glow: radial-gradient(circle at 50% 40%, rgba(20, 184, 166, 0.2), rgba(6, 182, 212, 0.07) 45%, transparent 72%);
+
+        /* Stylized CSS Studio UI tokens (Dark) */
+        --ui-shell: #171b22;
+        --ui-bar: #1f252e;
+        --ui-panel: #1d232c;
+        --ui-card: #262e39;
+        --ui-card-soft: #2c3542;
+        --ui-card-active: rgba(20, 184, 166, 0.2);
+        --ui-stage: #14181e;
+        --ui-canvas: #f3f6f9;
+        --ui-border: rgba(237, 244, 246, 0.08);
+        --ui-popover: #222933;
+        --ui-popover-shadow: 0 22px 48px rgba(0, 0, 0, 0.5);
+        --ui-pill-dark: #11161c;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background: var(--bg);
+        color: var(--text);
+        font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        transition: background 0.35s var(--ease-out), color 0.35s var(--ease-out);
+      }
+
+      body {
+        overflow-x: hidden;
+        line-height: 1.6;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font: inherit;
+        border: none;
+        outline: none;
+        background: none;
+        color: inherit;
+        cursor: pointer;
+      }
+
+      button:focus-visible,
+      a:focus-visible {
+        box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.35);
+      }
+
+      /* Scroll progress hairline */
+      .scroll-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 2.5px;
+        width: 100%;
+        transform-origin: left center;
+        transform: scaleX(0);
+        background: var(--accent-grad);
+        z-index: 100;
+        pointer-events: none;
+      }
+
+      /* Navigation */
+      .nav-wrap {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        background: var(--surface-nav);
+        transition: background 0.35s var(--ease-out);
+      }
+
+      .nav {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 16px 28px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+
+      .brand-icon {
+        width: 26px;
+        height: 26px;
+        display: block;
+      }
+
+      .brand-wordmark {
+        height: 20px;
+        width: auto;
+        display: block;
+      }
+
+      .logo-for-dark {
+        display: none;
+      }
+
+      html.dark .logo-for-light {
+        display: none;
+      }
+
+      html.dark .logo-for-dark {
+        display: block;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--text-soft);
+      }
+
+      .nav-links a {
+        transition: color 0.2s ease;
+      }
+
+      .nav-links a:hover {
+        color: var(--accent);
+      }
+
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 11px 22px;
+        border-radius: 999px;
+        font-size: 14px;
+        font-weight: 600;
+        transition: transform 0.25s var(--ease-out), background 0.25s ease, box-shadow 0.25s ease, opacity 0.2s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .btn:active {
+        transform: translateY(0);
+      }
+
+      .btn-primary {
+        background: var(--accent-grad);
+        color: #ffffff;
+        box-shadow: 0 10px 28px rgba(13, 148, 136, 0.28);
+      }
+
+      .btn-primary:hover {
+        background: var(--accent-grad-hover);
+        box-shadow: 0 14px 34px rgba(13, 148, 136, 0.36);
+      }
+
+      .btn-soft {
+        background: var(--surface);
+        color: var(--text);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .btn-soft:hover {
+        background: var(--surface-hover);
+      }
+
+      .btn-sm {
+        padding: 8px 16px;
+        font-size: 13px;
+      }
+
+      .btn-icon {
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        border-radius: 999px;
+        background: var(--surface);
+        color: var(--text-soft);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .btn-icon:hover {
+        background: var(--surface-hover);
+        color: var(--accent);
+      }
+
+      .container {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 28px;
+      }
+
+      /* Hero */
+      .hero {
+        position: relative;
+        padding: 72px 0 68px;
+        text-align: center;
+      }
+
+      .hero-aura {
+        position: absolute;
+        inset: -120px 0 auto 0;
+        height: 680px;
+        background: var(--glow);
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .hero-inner {
+        position: relative;
+        z-index: 1;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: var(--accent-pill);
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        margin-bottom: 22px;
+      }
+
+      .pill-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+
+      .hero h1 {
+        font-size: clamp(36px, 5.4vw, 62px);
+        font-weight: 800;
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+        max-width: 780px;
+        margin: 0 auto 20px;
+      }
+
+      .gradient-text {
+        background: var(--accent-grad);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .hero p {
+        font-size: clamp(16px, 1.8vw, 19px);
+        color: var(--text-soft);
+        max-width: 640px;
+        margin: 0 auto 34px;
+      }
+
+      .hero-cta {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 48px;
+      }
+
+      /* ========================================================
+         Stylized Simplified CSS Studio UI Showcase
+         ======================================================== */
+      .showcase-wrap {
+        max-width: 1020px;
+        margin: 0 auto;
+        text-align: left;
+      }
+
+      .showcase-frame {
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        background: var(--ui-shell);
+        border: 1px solid var(--ui-border);
+        box-shadow: var(--shadow-lg);
+        transition: transform 0.6s var(--ease-out), box-shadow 0.4s ease, background 0.35s ease;
+        user-select: none;
+      }
+
+      .ui-scene {
+        display: none;
+        animation: uiFadeIn 0.28s var(--ease-out);
+      }
+
+      .ui-scene.active {
+        display: flex;
+        flex-direction: column;
+      }
+
+      @keyframes uiFadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Top Studio Bar */
+      .ui-topbar {
+        height: 44px;
+        padding: 0 14px;
+        background: var(--ui-bar);
+        border-bottom: 1px solid var(--ui-border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--text-soft);
+      }
+
+      .ui-topbar-group {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+      }
+
+      .ui-dot-brand {
+        width: 18px;
+        height: 18px;
+        border-radius: 6px;
+        background: var(--accent-grad);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 10px;
+        font-weight: 800;
+        margin-right: 4px;
+        flex-shrink: 0;
+      }
+
+      .ui-menu-pill {
+        padding: 4px 10px;
+        border-radius: 8px;
+        color: var(--text-soft);
+        white-space: nowrap;
+      }
+
+      .ui-menu-pill.active {
+        background: var(--ui-card-active);
+        color: var(--accent);
+        font-weight: 700;
+      }
+
+      .ui-stat-pill {
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--ui-card);
+        color: var(--text);
+        font-size: 11px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        white-space: nowrap;
+      }
+
+      .ui-stat-pill span {
+        color: var(--accent);
+      }
+
+      .ui-icon-btn {
+        width: 26px;
+        height: 26px;
+        border-radius: 8px;
+        background: var(--ui-card);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-soft);
+        position: relative;
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .ui-icon-btn.active {
+        background: var(--accent-grad);
+        color: #ffffff;
+      }
+
+      .ui-update-dot {
+        position: absolute;
+        top: 3px;
+        right: 3px;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #22c55e;
+        box-shadow: 0 0 0 2px var(--ui-card);
+      }
+
+      /* Studio Main 3-Column Layout */
+      .ui-body {
+        display: grid;
+        grid-template-columns: 188px minmax(0, 1fr) 186px;
+        min-height: 368px;
+      }
+
+      .ui-body.two-col {
+        grid-template-columns: 204px minmax(0, 1fr);
+      }
+
+      .ui-dock {
+        background: var(--ui-panel);
+        padding: 11px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        border-right: 1px solid var(--ui-border);
+      }
+
+      .ui-dock.right {
+        border-right: none;
+        border-left: 1px solid var(--ui-border);
+      }
+
+      .ui-box {
+        background: var(--ui-card);
+        border-radius: 12px;
+        padding: 9px;
+        border: 1px solid var(--ui-border);
+      }
+
+      .ui-box-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        color: var(--text-muted);
+        margin-bottom: 7px;
+      }
+
+      /* Stylized Color Wheel + Palette */
+      .ui-color-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .ui-wheel {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: conic-gradient(
+          #ef4444,
+          #f59e0b,
+          #eab308,
+          #22c55e,
+          #06b6d4,
+          #3b82f6,
+          #8b5cf6,
+          #ec4899,
+          #ef4444
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        position: relative;
+      }
+
+      .ui-wheel-inner {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: var(--ui-card);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .ui-wheel-sv {
+        width: 22px;
+        height: 22px;
+        border-radius: 4px;
+        background: linear-gradient(135deg, #ffffff 0%, #14b8a6 55%, #0f172a 100%);
+      }
+
+      .ui-palette-meta {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        min-width: 0;
+      }
+
+      .ui-hex-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 4px;
+      }
+
+      .ui-hex-chip {
+        padding: 2px 7px;
+        border-radius: 6px;
+        background: var(--ui-card-soft);
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-size: 9.5px;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .ui-mini-swatches {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 3px;
+      }
+
+      .ui-swatch {
+        height: 9px;
+        border-radius: 3px;
+      }
+
+      /* Stylized 4x4 Mini Keypad */
+      .ui-seg {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3px;
+        padding: 3px;
+        border-radius: 9px;
+        background: var(--ui-card-soft);
+        margin-bottom: 7px;
+      }
+
+      .ui-seg-item {
+        text-align: center;
+        font-size: 10px;
+        font-weight: 700;
+        padding: 3px 4px;
+        border-radius: 6px;
+        color: var(--text-soft);
+      }
+
+      .ui-seg-item.active {
+        background: var(--ui-card);
+        color: var(--accent);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      }
+
+      .ui-mini-keys {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 4px;
+      }
+
+      .ui-mkey {
+        height: 24px;
+        border-radius: 6px;
+        background: var(--ui-card-soft);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 9.5px;
+        font-weight: 800;
+        color: var(--text-soft);
+      }
+
+      .ui-mkey.active {
+        background: var(--accent-grad);
+        color: #ffffff;
+        box-shadow: 0 4px 10px rgba(13, 148, 136, 0.3);
+      }
+
+      /* Brush Size Slider + Preset Dots */
+      .ui-slider-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--text-soft);
+        margin-bottom: 6px;
+      }
+
+      .ui-slider-track {
+        height: 5px;
+        border-radius: 999px;
+        background: var(--ui-card-soft);
+        position: relative;
+        margin-bottom: 8px;
+      }
+
+      .ui-slider-fill {
+        height: 100%;
+        border-radius: 999px;
+        background: var(--accent-grad);
+      }
+
+      .ui-slider-thumb {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: var(--accent-grad);
+        position: absolute;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        box-shadow: 0 2px 6px rgba(13, 148, 136, 0.45);
+      }
+
+      .ui-preset-dots {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 4px;
+      }
+
+      .ui-pdot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--text-muted);
+        opacity: 0.5;
+      }
+
+      .ui-pdot.active {
+        background: var(--accent);
+        opacity: 1;
+        transform: scale(1.25);
+      }
+
+      /* Center Viewport & Clean Blank Canvas */
+      .ui-stage {
+        position: relative;
+        background: var(--ui-stage);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 22px 46px 22px 24px;
+        overflow: hidden;
+      }
+
+      .ui-canvas-card {
+        width: 100%;
+        max-width: 440px;
+        aspect-ratio: 4 / 3;
+        background: var(--ui-canvas);
+        border-radius: 8px;
+        box-shadow: 0 18px 42px rgba(15, 23, 42, 0.16);
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .ui-canvas-guides {
+        position: absolute;
+        inset: 14px;
+        border: 1px dashed rgba(13, 148, 136, 0.22);
+        border-radius: 4px;
+        pointer-events: none;
+      }
+
+      .ui-canvas-center-tag {
+        padding: 5px 12px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.05);
+        color: #64748b;
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+      }
+
+      /* Right-edge Floating Pan / Zoom Pill */
+      .ui-edge-pill {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .ui-handle-chip {
+        width: 24px;
+        height: 36px;
+        border-radius: 999px;
+        background: var(--ui-pill-dark);
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 700;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.24);
+      }
+
+      /* Stylized Canvas Hot Dial in Lower-Right of Stage */
+      .ui-hot-dial {
+        position: absolute;
+        right: 12px;
+        bottom: 12px;
+        width: 44px;
+        height: 44px;
+        opacity: 0.65;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+        filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.28));
+      }
+
+      /* Layers Dock */
+      .ui-layer-list {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        flex: 1;
+      }
+
+      .ui-layer-row {
+        padding: 7px 8px;
+        border-radius: 10px;
+        background: var(--ui-card);
+        border: 1px solid var(--ui-border);
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .ui-layer-row.active {
+        background: var(--ui-card-active);
+        border-color: rgba(13, 148, 136, 0.45);
+      }
+
+      .ui-layer-row.nested {
+        margin-left: 10px;
+      }
+
+      .ui-layer-thumb {
+        width: 24px;
+        height: 24px;
+        border-radius: 5px;
+        background-image:
+          linear-gradient(45deg, rgba(148, 163, 184, 0.28) 25%, transparent 25%),
+          linear-gradient(-45deg, rgba(148, 163, 184, 0.28) 25%, transparent 25%),
+          linear-gradient(45deg, transparent 75%, rgba(148, 163, 184, 0.28) 75%),
+          linear-gradient(-45deg, transparent 75%, rgba(148, 163, 184, 0.28) 75%);
+        background-size: 8px 8px;
+        background-position: 0 0, 0 4px, 4px -4px, -4px 0;
+        background-color: var(--ui-canvas);
+        flex-shrink: 0;
+      }
+
+      .ui-layer-meta {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .ui-layer-name {
+        font-size: 10.5px;
+        font-weight: 700;
+        color: var(--text);
+        line-height: 1.2;
+      }
+
+      .ui-layer-sub {
+        font-size: 9px;
+        color: var(--text-muted);
+      }
+
+      .ui-layer-flags {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .ui-flag-badge {
+        width: 15px;
+        height: 15px;
+        border-radius: 4px;
+        background: var(--ui-card-soft);
+        color: var(--text-muted);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 8px;
+        font-weight: 800;
+      }
+
+      .ui-flag-badge.on {
+        background: var(--accent-grad);
+        color: #ffffff;
+      }
+
+      .ui-layer-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 5px;
+      }
+
+      .ui-add-layer-btn {
+        flex: 1;
+        padding: 6px 8px;
+        border-radius: 8px;
+        background: var(--accent-grad);
+        color: #ffffff;
+        font-size: 10px;
+        font-weight: 700;
+        text-align: center;
+      }
+
+      /* Bottom Animation Timeline Bar */
+      .ui-timeline {
+        background: var(--ui-bar);
+        border-top: 1px solid var(--ui-border);
+        padding: 9px 14px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .ui-tl-controls {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+
+      .ui-tl-chip {
+        padding: 4px 8px;
+        border-radius: 7px;
+        background: var(--ui-card);
+        border: 1px solid var(--ui-border);
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--text-soft);
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .ui-tl-chip.play {
+        background: var(--accent-grad);
+        border-color: transparent;
+        color: #ffffff;
+      }
+
+      .ui-onion-dots {
+        display: inline-flex;
+        gap: 3px;
+      }
+
+      .ui-onion-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+      }
+
+      .ui-tl-frames {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        overflow: hidden;
+        flex: 1;
+      }
+
+      .ui-frame-card {
+        width: 58px;
+        height: 36px;
+        border-radius: 8px;
+        background: var(--ui-card);
+        border: 1.5px solid var(--ui-border);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-size: 9.5px;
+        font-weight: 800;
+        color: var(--text-soft);
+        position: relative;
+        flex-shrink: 0;
+      }
+
+      .ui-frame-card.onion-prev {
+        border-color: rgba(236, 72, 153, 0.65);
+        background: rgba(236, 72, 153, 0.08);
+      }
+
+      .ui-frame-card.active {
+        border-color: var(--accent);
+        background: var(--ui-card-active);
+        color: var(--accent);
+      }
+
+      .ui-frame-card.onion-next {
+        border-color: rgba(6, 182, 212, 0.65);
+        background: rgba(6, 182, 212, 0.08);
+      }
+
+      .ui-frame-card.add {
+        width: 36px;
+        border-style: dashed;
+        color: var(--text-muted);
+      }
+
+      /* Scene 2: Pro Effects & Tone Curve */
+      .ui-effects-stage {
+        background: var(--ui-stage);
+        padding: 28px 26px;
+        min-height: 422px;
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: 20px;
+        align-items: center;
+      }
+
+      .ui-popover {
+        background: var(--ui-popover);
+        border: 1px solid var(--ui-border);
+        border-radius: 16px;
+        padding: 16px;
+        box-shadow: var(--ui-popover-shadow);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .ui-pop-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .ui-pop-title {
+        font-size: 13px;
+        font-weight: 800;
+        color: var(--text);
+      }
+
+      .ui-pop-sub {
+        font-size: 10.5px;
+        color: var(--text-muted);
+      }
+
+      .ui-channel-pills {
+        display: flex;
+        gap: 5px;
+      }
+
+      .ui-ch-pill {
+        padding: 3px 9px;
+        border-radius: 7px;
+        font-size: 10px;
+        font-weight: 700;
+        background: var(--ui-card-soft);
+        color: var(--text-soft);
+      }
+
+      .ui-ch-pill.active {
+        background: var(--accent-grad);
+        color: #ffffff;
+      }
+
+      .ui-curve-box {
+        position: relative;
+        height: 158px;
+        border-radius: 12px;
+        background: var(--ui-panel);
+        border: 1px solid var(--ui-border);
+        overflow: hidden;
+        background-image:
+          linear-gradient(to right, var(--ui-border) 1px, transparent 1px),
+          linear-gradient(to bottom, var(--ui-border) 1px, transparent 1px);
+        background-size: 25% 25%;
+      }
+
+      .ui-histogram {
+        position: absolute;
+        inset: auto 0 0 0;
+        height: 100%;
+        display: flex;
+        align-items: flex-end;
+        gap: 3px;
+        padding: 0 6px;
+        opacity: 0.25;
+      }
+
+      .ui-hist-bar {
+        flex: 1;
+        border-radius: 3px 3px 0 0;
+        background: var(--accent);
+      }
+
+      .ui-curve-svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      .ui-curve-point {
+        position: absolute;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        border: 2px solid #ffffff;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+      }
+
+      .ui-curve-point.mid {
+        width: 14px;
+        height: 14px;
+      }
+
+      .ui-check-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 8px 10px;
+        border-radius: 10px;
+        background: var(--ui-card-active);
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .ui-check-box {
+        width: 15px;
+        height: 15px;
+        border-radius: 4px;
+        background: var(--accent-grad);
+        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 10px;
+        margin-right: 6px;
+      }
+
+      .ui-pop-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+      }
+
+      .ui-btn-mini {
+        padding: 6px 14px;
+        border-radius: 9px;
+        font-size: 11px;
+        font-weight: 700;
+        background: var(--ui-card-soft);
+        color: var(--text-soft);
+      }
+
+      .ui-btn-mini.primary {
+        background: var(--accent-grad);
+        color: #ffffff;
+      }
+
+      .ui-chip-cloud {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .ui-fx-chip {
+        padding: 5px 10px;
+        border-radius: 8px;
+        background: var(--ui-card-soft);
+        font-size: 10.5px;
+        font-weight: 700;
+        color: var(--text-soft);
+      }
+
+      .ui-fx-chip.active {
+        background: var(--ui-card-active);
+        color: var(--accent);
+      }
+
+      .ui-blend-list {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .ui-blend-item {
+        padding: 6px 10px;
+        border-radius: 8px;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--text-soft);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .ui-blend-item.active {
+        background: var(--accent-grad);
+        color: #ffffff;
+        font-weight: 700;
+      }
+
+      /* Scene 3: Pixel Art & Canvas Menu */
+      .ui-pixel-stage {
+        background: var(--ui-stage);
+        padding: 22px 24px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 232px;
+        gap: 18px;
+        align-items: center;
+      }
+
+      .ui-pixel-grid-card {
+        width: 100%;
+        max-width: 340px;
+        aspect-ratio: 1 / 1;
+        margin: 0 auto;
+        border-radius: 10px;
+        background-color: var(--ui-canvas);
+        background-image:
+          linear-gradient(to right, rgba(100, 116, 139, 0.16) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(100, 116, 139, 0.16) 1px, transparent 1px);
+        background-size: 20px 20px;
+        box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .ui-pixel-marquee {
+        position: absolute;
+        left: 60px;
+        top: 60px;
+        width: 140px;
+        height: 120px;
+        border: 2px dashed var(--accent);
+        background: rgba(13, 148, 136, 0.12);
+      }
+
+      .ui-pixel-badge {
+        position: absolute;
+        left: 12px;
+        bottom: 12px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--ui-pill-dark);
+        color: #ffffff;
+        font-size: 10px;
+        font-weight: 700;
+      }
+
+      .ui-anchor-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 28px);
+        gap: 4px;
+        justify-content: center;
+        padding: 6px 0;
+      }
+
+      .ui-anchor-cell {
+        width: 28px;
+        height: 28px;
+        border-radius: 7px;
+        background: var(--ui-card-soft);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 10px;
+        color: var(--text-muted);
+      }
+
+      .ui-anchor-cell.active {
+        background: var(--accent-grad);
+        color: #ffffff;
+        font-weight: 800;
+      }
+
+      .ui-dim-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+      }
+
+      .ui-dim-pill {
+        padding: 5px 8px;
+        border-radius: 8px;
+        background: var(--ui-card-soft);
+        font-size: 10.5px;
+        font-weight: 700;
+        color: var(--text);
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .ui-dim-pill span {
+        color: var(--text-muted);
+      }
+
+      .ui-condenser-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        padding-top: 4px;
+      }
+
+      .ui-dot-group {
+        display: flex;
+        gap: 3px;
+      }
+
+      .ui-cdot {
+        width: 11px;
+        height: 11px;
+        border-radius: 3px;
+      }
+
+      .showcase-tabs-wrap {
+        text-align: center;
+      }
+
+      .showcase-tabs {
+        display: inline-flex;
+        gap: 6px;
+        padding: 5px;
+        border-radius: 999px;
+        background: var(--bg-soft);
+        margin-top: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .showcase-tab {
+        padding: 7px 16px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-soft);
+        transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+      }
+
+      .showcase-tab.active {
+        background: var(--surface-hover);
+        color: var(--text);
+        box-shadow: var(--shadow-sm);
+      }
+
+      /* Sections */
+      section {
+        padding: 88px 0;
+      }
+
+      .section-head {
+        text-align: center;
+        max-width: 640px;
+        margin: 0 auto 56px;
+      }
+
+      .section-eyebrow {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        color: var(--accent);
+        margin-bottom: 10px;
+      }
+
+      .section-head h2 {
+        font-size: clamp(28px, 3.6vw, 40px);
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        line-height: 1.15;
+        margin-bottom: 14px;
+      }
+
+      .section-head p {
+        font-size: 16px;
+        color: var(--text-soft);
+      }
+
+      /* Visual-First Feature Showcase Cards */
+      .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .feature-card {
+        background: var(--surface);
+        border-radius: var(--radius-md);
+        padding: 16px 16px 20px;
+        box-shadow: var(--shadow-sm);
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        transition: transform 0.35s var(--ease-out), background 0.25s ease, box-shadow 0.35s ease;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-5px);
+        background: var(--surface-hover);
+        box-shadow: var(--shadow-md);
+      }
+
+      .feature-graphic {
+        height: 150px;
+        border-radius: 13px;
+        background: var(--ui-stage);
+        border: 1px solid var(--ui-border);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 14px;
+      }
+
+      .feature-card-copy {
+        padding: 0 4px;
+      }
+
+      .feature-card h3 {
+        font-size: 16.5px;
+        font-weight: 750;
+        margin-bottom: 5px;
+        letter-spacing: -0.015em;
+      }
+
+      .feature-card p {
+        font-size: 13.5px;
+        color: var(--text-soft);
+        line-height: 1.5;
+      }
+
+      /* Mini graphic helpers inside visual feature cards */
+      .fg-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 3px 9px;
+        border-radius: 999px;
+        background: var(--ui-card);
+        border: 1px solid var(--ui-border);
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--text);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+      }
+
+      .fg-pill.accent {
+        background: var(--accent-grad);
+        border-color: transparent;
+        color: #ffffff;
+      }
+
+      .fg-tile-3x3 {
+        display: grid;
+        grid-template-columns: repeat(3, 30px);
+        grid-template-rows: repeat(3, 30px);
+        gap: 4px;
+        padding: 6px;
+        border-radius: 10px;
+        background: var(--ui-card);
+        border: 1px solid var(--ui-border);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+      }
+
+      .fg-tile-cell {
+        border-radius: 5px;
+        background: var(--ui-card-soft);
+        border: 1px solid var(--ui-border);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .fg-tile-cell.center {
+        background: var(--accent-pill);
+        border-color: var(--accent);
+        box-shadow: 0 0 0 1.5px var(--accent);
+      }
+
+      .fg-tile-cell::after {
+        content: '';
+        position: absolute;
+        inset: 7px;
+        border-radius: 3px;
+        background: var(--accent);
+        opacity: 0.28;
+      }
+
+      .fg-tile-cell.center::after {
+        opacity: 0.92;
+      }
+
+      .fg-taper-track {
+        width: 100%;
+        height: 8px;
+        border-radius: 999px;
+        background: var(--ui-card-soft);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .fg-taper-left {
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 34%;
+        background: var(--accent-grad);
+        border-radius: 999px 0 0 999px;
+      }
+
+      .fg-taper-right {
+        position: absolute;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        width: 28%;
+        background: linear-gradient(135deg, #06b6d4, #0d9488);
+        border-radius: 0 999px 999px 0;
+      }
+
+      .fg-onion-stage {
+        position: relative;
+        width: 150px;
+        height: 84px;
+      }
+
+      .fg-onion-frame {
+        position: absolute;
+        width: 58px;
+        height: 58px;
+        border-radius: 14px;
+        top: 12px;
+        border: 2px solid transparent;
+      }
+
+      .fg-onion-frame.prev {
+        left: 8px;
+        background: rgba(236, 72, 153, 0.16);
+        border-color: rgba(236, 72, 153, 0.55);
+        transform: rotate(-8deg);
+      }
+
+      .fg-onion-frame.curr {
+        left: 46px;
+        top: 8px;
+        background: var(--accent-pill);
+        border-color: var(--accent);
+        box-shadow: 0 8px 20px rgba(13, 148, 136, 0.25);
+        z-index: 2;
+      }
+
+      .fg-onion-frame.next {
+        left: 84px;
+        background: rgba(6, 182, 212, 0.16);
+        border-color: rgba(6, 182, 212, 0.55);
+        transform: rotate(8deg);
+      }
+
+      /* Full Feature Rounded-Rectangle Wall */
+      .all-features-wrap {
+        margin-top: 56px;
+      }
+
+      .all-features-head {
+        text-align: center;
+        margin-bottom: 24px;
+      }
+
+      .all-features-head h3 {
+        font-size: clamp(20px, 2.4vw, 26px);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        margin-bottom: 4px;
+      }
+
+      .all-features-head p {
+        font-size: 14px;
+        color: var(--text-soft);
+      }
+
+      .feature-pills-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .feature-pill-card {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 14px;
+        border-radius: 14px;
+        background: var(--surface);
+        border: 1px solid var(--ui-border);
+        box-shadow: var(--shadow-sm);
+        font-size: 13px;
+        font-weight: 650;
+        color: var(--text);
+        transition: transform 0.22s var(--ease-out), border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+      }
+
+      .feature-pill-card:hover {
+        transform: translateY(-2px);
+        background: var(--surface-hover);
+        border-color: rgba(13, 148, 136, 0.45);
+        box-shadow: var(--shadow-md);
+      }
+
+      .feature-pill-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 3px;
+        background: var(--accent-grad);
+        flex-shrink: 0;
+      }
+
+      /* Workflow & Interactive 4x4 Keypad Section */
+      .workflow-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+        gap: 44px;
+        align-items: center;
+      }
+
+      .workflow-copy h2 {
+        font-size: clamp(26px, 3.2vw, 36px);
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        line-height: 1.16;
+        margin-bottom: 16px;
+      }
+
+      .workflow-copy p {
+        font-size: 15.5px;
+        color: var(--text-soft);
+        margin-bottom: 24px;
+      }
+
+      .workflow-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .workflow-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        font-size: 14.5px;
+        color: var(--text-soft);
+      }
+
+      .workflow-bullet {
+        width: 24px;
+        height: 24px;
+        border-radius: 8px;
+        background: var(--accent-pill);
+        color: var(--accent);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+
+      .keypad-panel {
+        background: var(--surface);
+        border-radius: var(--radius-lg);
+        padding: 26px;
+        box-shadow: var(--shadow-md);
+      }
+
+      .keypad-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 16px;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--text-soft);
+      }
+
+      .keypad-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .keycap {
+        background: var(--bg-soft);
+        border-radius: 14px;
+        padding: 14px 10px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        transition: transform 0.22s var(--ease-out), background 0.22s ease, box-shadow 0.22s ease, color 0.22s ease;
+      }
+
+      .keycap:hover,
+      .keycap.active {
+        transform: translateY(-3px);
+        background: var(--accent-grad);
+        color: #ffffff;
+        box-shadow: 0 12px 24px rgba(13, 148, 136, 0.28);
+      }
+
+      .keycap .k-key {
+        font-size: 11px;
+        font-weight: 800;
+        opacity: 0.65;
+        letter-spacing: 0.04em;
+      }
+
+      .keycap .k-label {
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .keycap.muted {
+        opacity: 0.55;
+      }
+
+      .keycap.muted:hover {
+        opacity: 1;
+      }
+
+      .keypad-detail {
+        margin-top: 16px;
+        padding: 13px 16px;
+        border-radius: 14px;
+        background: var(--bg-soft);
+        font-size: 13.5px;
+        color: var(--text-soft);
+        min-height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .keypad-detail strong {
+        color: var(--text);
+      }
+
+      /* Metrics Strip */
+      .metrics-strip {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .metric-card {
+        background: var(--surface);
+        border-radius: var(--radius-md);
+        padding: 26px 22px;
+        text-align: center;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .metric-value {
+        font-size: 30px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        margin-bottom: 4px;
+      }
+
+      .metric-label {
+        font-size: 13px;
+        color: var(--text-soft);
+      }
+
+      /* Download Section */
+      .download-panel {
+        background: var(--surface);
+        border-radius: var(--radius-lg);
+        padding: 52px 40px;
+        box-shadow: var(--shadow-md);
+        text-align: center;
+      }
+
+      .download-panel h2 {
+        font-size: clamp(26px, 3.4vw, 38px);
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        margin-bottom: 12px;
+      }
+
+      .download-panel > p {
+        font-size: 15.5px;
+        color: var(--text-soft);
+        max-width: 560px;
+        margin: 0 auto 34px;
+      }
+
+      .download-cards {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+        max-width: 960px;
+        margin: 0 auto 24px;
+      }
+
+      .beta-disclaimer {
+        max-width: 780px;
+        margin: 26px auto 0;
+        padding: 16px 20px;
+        border-radius: var(--radius-sm);
+        background: var(--bg-soft);
+        font-size: 12.5px;
+        line-height: 1.6;
+        color: var(--text-soft);
+        text-align: left;
+      }
+
+      .beta-disclaimer strong {
+        color: var(--text);
+      }
+
+      .dl-card {
+        background: var(--bg-soft);
+        border-radius: var(--radius-md);
+        padding: 26px 24px;
+        text-align: left;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        transition: transform 0.3s var(--ease-out), background 0.25s ease;
+      }
+
+      .dl-card:hover {
+        transform: translateY(-4px);
+        background: var(--surface-hover);
+      }
+
+      .dl-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 17px;
+        font-weight: 700;
+      }
+
+      .dl-badge {
+        font-size: 11px;
+        font-weight: 700;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: var(--accent-pill);
+        color: var(--accent);
+      }
+
+      .dl-card p {
+        font-size: 13.5px;
+        color: var(--text-soft);
+      }
+
+      .dl-links {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 4px;
+      }
+
+      .dl-note {
+        font-size: 13px;
+        color: var(--text-muted);
+      }
+
+      .dl-note a {
+        color: var(--accent);
+        font-weight: 600;
+      }
+
+      /* Footer */
+      footer {
+        padding: 40px 0 56px;
+        color: var(--text-muted);
+        font-size: 13px;
+      }
+
+      .footer-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .footer-links {
+        display: flex;
+        gap: 22px;
+      }
+
+      .footer-links a:hover {
+        color: var(--accent);
+      }
+
+      /* Scroll Reveal Animations */
+      [data-reveal] {
+        opacity: 0;
+        transform: translateY(22px);
+        transition: opacity 0.72s var(--ease-out), transform 0.72s var(--ease-out);
+      }
+
+      [data-reveal].is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      [data-delay="1"] {
+        transition-delay: 0.06s;
+      }
+      [data-delay="2"] {
+        transition-delay: 0.12s;
+      }
+      [data-delay="3"] {
+        transition-delay: 0.18s;
+      }
+      [data-delay="4"] {
+        transition-delay: 0.24s;
+      }
+      [data-delay="5"] {
+        transition-delay: 0.3s;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        [data-reveal] {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+      }
+
+      @media (max-width: 900px) {
+        .feature-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .feature-pills-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .workflow-grid,
+        .download-cards {
+          grid-template-columns: 1fr;
+        }
+        .metrics-strip {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .nav-links {
+          display: none;
+        }
+        .ui-body {
+          grid-template-columns: 170px minmax(0, 1fr);
+        }
+        .ui-dock.right {
+          display: none;
+        }
+        .ui-effects-stage,
+        .ui-pixel-stage {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .nav {
+          padding: 12px 16px;
+          gap: 10px;
+        }
+        .brand-wordmark {
+          height: 16px;
+        }
+        .feature-grid {
+          grid-template-columns: 1fr;
+        }
+        .feature-pills-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .hero {
+          padding: 48px 0 44px;
+        }
+        section {
+          padding: 58px 0;
+        }
+        .download-panel {
+          padding: 34px 22px;
+        }
+        .ui-body,
+        .ui-body.two-col {
+          grid-template-columns: 1fr;
+        }
+        .ui-dock {
+          border-right: none;
+          border-bottom: 1px solid var(--ui-border);
+        }
+        .ui-topbar-hide-sm {
+          display: none;
+        }
+        .ui-timeline {
+          flex-direction: column;
+          align-items: stretch;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <header class="nav-wrap">
+      <nav class="nav" aria-label="Primary">
+        <a href="#top" class="brand" aria-label="SketchtoolZ Home">
+          <img src="../assets/icon-light.svg" alt="" class="brand-icon logo-for-light" />
+          <img src="../assets/icon-dark.svg" alt="" class="brand-icon logo-for-dark" />
+          <img src="../assets/logo-light.svg" alt="SketchtoolZ" class="brand-wordmark logo-for-light" />
+          <img src="../assets/logo-dark.svg" alt="SketchtoolZ" class="brand-wordmark logo-for-dark" />
+        </a>
+
+        <div class="nav-links">
+          <a href="#features">Features</a>
+          <a href="#workflow">Workflow</a>
+          <a href="#download">Download</a>
+          <a href="https://github.com/greenmachine25/SketchtoolZ-releases/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        </div>
+
+        <div class="nav-actions">
+          <button
+            type="button"
+            class="btn btn-icon"
+            id="themeToggle"
+            aria-label="Toggle light or dark theme"
+            title="Switch Theme"
+          >
+            <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+          <a href="#download" class="btn btn-primary btn-sm">Download</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="hero-aura" aria-hidden="true"></div>
+        <div class="container hero-inner">
+          <h1 data-reveal>
+            Fast illustration, animation &amp; pixel art <span class="gradient-text">built for flow.</span>
+          </h1>
+
+          <p data-reveal data-delay="1">
+            Built to feel instant under your pen. Sketch with 48 brushes, 22 seamless surface textures, curved pressure
+            splines, and an on-canvas Hot Dial. Animate on a shared-layer timeline with onion skin, grade with RGB tone
+            curves and pro effects, and keep everything 100% offline.
+          </p>
+
+          <div class="hero-cta" data-reveal data-delay="2">
+            <a href="#download" class="btn btn-primary">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              Download Latest Beta
+            </a>
+            <a
+              href="https://github.com/greenmachine25/SketchtoolZ-releases/releases"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-soft"
+            >
+              Browse Releases
+            </a>
+          </div>
+
+          <!-- Stylized Simplified CSS UI Showcase -->
+          <div class="showcase-wrap" data-reveal data-delay="4">
+            <div class="showcase-frame" id="heroFrame" aria-label="Stylized SketchtoolZ user interface preview">
+
+              <!-- VIEW 1: Studio Workspace & Animation Timeline -->
+              <div class="ui-scene active" data-scene="studio">
+                <div class="ui-topbar">
+                  <div class="ui-topbar-group">
+                    <span class="ui-dot-brand">Z</span>
+                    <span class="ui-menu-pill">File</span>
+                    <span class="ui-menu-pill">Canvas</span>
+                    <span class="ui-menu-pill">Effects</span>
+                  </div>
+                  <div class="ui-topbar-group ui-topbar-hide-sm">
+                    <span class="ui-stat-pill">Stab <span>S-4</span></span>
+                    <span class="ui-stat-pill">100%</span>
+                  </div>
+                  <div class="ui-topbar-group">
+                    <span class="ui-icon-btn active" title="Timeline">TL</span>
+                    <span class="ui-icon-btn" title="Updates">↓<span class="ui-update-dot"></span></span>
+                    <span class="ui-icon-btn" title="Focus Mode">[ ]</span>
+                  </div>
+                </div>
+
+                <div class="ui-body">
+                  <!-- Left Dock: Color + Keypad + Size Presets -->
+                  <div class="ui-dock">
+                    <div class="ui-box">
+                      <div class="ui-box-head">
+                        <span>Color</span>
+                        <span>Eyedrop</span>
+                      </div>
+                      <div class="ui-color-row">
+                        <div class="ui-wheel">
+                          <div class="ui-wheel-inner">
+                            <div class="ui-wheel-sv"></div>
+                          </div>
+                        </div>
+                        <div class="ui-palette-meta">
+                          <div class="ui-hex-row">
+                            <span class="ui-hex-chip">#0D9488</span>
+                          </div>
+                          <div class="ui-mini-swatches">
+                            <span class="ui-swatch" style="background:#18181b"></span>
+                            <span class="ui-swatch" style="background:#7c4a32"></span>
+                            <span class="ui-swatch" style="background:#5b21b6"></span>
+                            <span class="ui-swatch" style="background:#1d4ed8"></span>
+                            <span class="ui-swatch" style="background:#0f766e"></span>
+                            <span class="ui-swatch" style="background:#be123c"></span>
+                            <span class="ui-swatch" style="background:#71717a"></span>
+                            <span class="ui-swatch" style="background:#d69e72"></span>
+                            <span class="ui-swatch" style="background:#9333ea"></span>
+                            <span class="ui-swatch" style="background:#38bdf8"></span>
+                            <span class="ui-swatch" style="background:#2dd4bf"></span>
+                            <span class="ui-swatch" style="background:#fb7185"></span>
+                            <span class="ui-swatch" style="background:#f4f4f5"></span>
+                            <span class="ui-swatch" style="background:#fde0c8"></span>
+                            <span class="ui-swatch" style="background:#ddd6fe"></span>
+                            <span class="ui-swatch" style="background:#bae6fd"></span>
+                            <span class="ui-swatch" style="background:#99f6e4"></span>
+                            <span class="ui-swatch" style="background:#fecdd3"></span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="ui-box">
+                      <div class="ui-seg">
+                        <span class="ui-seg-item active">Digital</span>
+                        <span class="ui-seg-item">Pixel</span>
+                      </div>
+                      <div class="ui-mini-keys">
+                        <span class="ui-mkey">1</span>
+                        <span class="ui-mkey">2</span>
+                        <span class="ui-mkey">3</span>
+                        <span class="ui-mkey">4</span>
+                        <span class="ui-mkey">Q</span>
+                        <span class="ui-mkey">W</span>
+                        <span class="ui-mkey">E</span>
+                        <span class="ui-mkey">R</span>
+                        <span class="ui-mkey">A</span>
+                        <span class="ui-mkey active">S</span>
+                        <span class="ui-mkey">D</span>
+                        <span class="ui-mkey">F</span>
+                        <span class="ui-mkey">Z</span>
+                        <span class="ui-mkey">X</span>
+                        <span class="ui-mkey">C</span>
+                        <span class="ui-mkey">V</span>
+                      </div>
+                    </div>
+
+                    <div class="ui-box">
+                      <div class="ui-slider-row">
+                        <span>S. Pencil</span>
+                        <span style="color:var(--accent)">14 px</span>
+                      </div>
+                      <div class="ui-slider-track">
+                        <div class="ui-slider-fill" style="width:38%"></div>
+                        <div class="ui-slider-thumb" style="left:38%"></div>
+                      </div>
+                      <div class="ui-preset-dots" title="Brush size presets">
+                        <span class="ui-pdot"></span>
+                        <span class="ui-pdot"></span>
+                        <span class="ui-pdot active"></span>
+                        <span class="ui-pdot"></span>
+                        <span class="ui-pdot"></span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Center Canvas Stage -->
+                  <div class="ui-stage">
+                    <div class="ui-canvas-card">
+                      <div class="ui-canvas-guides"></div>
+                      <span class="ui-canvas-center-tag">2048 x 2048 px · Sparse Tiled Canvas</span>
+                    </div>
+                    <div class="ui-edge-pill" aria-hidden="true">
+                      <span class="ui-handle-chip">↔</span>
+                      <span class="ui-handle-chip">↕</span>
+                      <span class="ui-handle-chip">⌕</span>
+                    </div>
+                    <div class="ui-hot-dial" aria-hidden="true" title="Canvas Hot Dial">
+                      <svg width="44" height="44" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="38.5" fill="none" stroke="#181d26" stroke-width="17"></circle>
+                        <circle cx="50" cy="50" r="47" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.4"></circle>
+                        <circle cx="50" cy="50" r="30" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.2"></circle>
+                        <circle cx="50" cy="50" r="22" fill="#181d26" stroke="rgba(255,255,255,0.28)" stroke-width="1.4"></circle>
+                      </svg>
+                    </div>
+                  </div>
+
+                  <!-- Right Dock: Layers -->
+                  <div class="ui-dock right">
+                    <div class="ui-box">
+                      <div class="ui-box-head">
+                        <span>Blend</span>
+                        <span style="color:var(--accent)">Color</span>
+                      </div>
+                      <div class="ui-slider-row">
+                        <span>Opacity</span>
+                        <span>88%</span>
+                      </div>
+                      <div class="ui-slider-track" style="margin-bottom:0">
+                        <div class="ui-slider-fill" style="width:88%"></div>
+                        <div class="ui-slider-thumb" style="left:88%"></div>
+                      </div>
+                    </div>
+
+                    <div class="ui-layer-list">
+                      <div class="ui-layer-row">
+                        <span class="ui-flag-badge on">F</span>
+                        <div class="ui-layer-meta">
+                          <div class="ui-layer-name">Character</div>
+                          <div class="ui-layer-sub">Folder · 2 layers</div>
+                        </div>
+                      </div>
+                      <div class="ui-layer-row active nested">
+                        <div class="ui-layer-thumb"></div>
+                        <div class="ui-layer-meta">
+                          <div class="ui-layer-name">Lineart</div>
+                          <div class="ui-layer-sub">Normal · 100%</div>
+                        </div>
+                        <div class="ui-layer-flags">
+                          <span class="ui-flag-badge on" title="Clip">C</span>
+                          <span class="ui-flag-badge on" title="Alpha Lock">A</span>
+                        </div>
+                      </div>
+                      <div class="ui-layer-row nested">
+                        <div class="ui-layer-thumb"></div>
+                        <div class="ui-layer-meta">
+                          <div class="ui-layer-name">Base Flats</div>
+                          <div class="ui-layer-sub">Multiply · 88%</div>
+                        </div>
+                        <div class="ui-layer-flags">
+                          <span class="ui-flag-badge">C</span>
+                          <span class="ui-flag-badge">A</span>
+                        </div>
+                      </div>
+                      <div class="ui-layer-row">
+                        <div class="ui-layer-thumb"></div>
+                        <div class="ui-layer-meta">
+                          <div class="ui-layer-name">Paper Tone</div>
+                          <div class="ui-layer-sub">Normal · 100%</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="ui-layer-footer">
+                      <span class="ui-add-layer-btn">+ Add Layer</span>
+                      <span class="ui-icon-btn">+</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Bottom Animation Timeline -->
+                <div class="ui-timeline">
+                  <div class="ui-tl-controls">
+                    <span class="ui-tl-chip play">▶ Play</span>
+                    <span class="ui-tl-chip">12 fps</span>
+                    <span class="ui-tl-chip">
+                      Onion
+                      <span class="ui-onion-dots">
+                        <span class="ui-onion-dot" style="background:#ec4899"></span>
+                        <span class="ui-onion-dot" style="background:#06b6d4"></span>
+                      </span>
+                    </span>
+                  </div>
+                  <div class="ui-tl-frames">
+                    <span class="ui-frame-card">F1</span>
+                    <span class="ui-frame-card onion-prev">F2</span>
+                    <span class="ui-frame-card active">F3</span>
+                    <span class="ui-frame-card onion-next">F4</span>
+                    <span class="ui-frame-card">F5</span>
+                    <span class="ui-frame-card add">+</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- VIEW 2: Pro Effects & Tone Curve -->
+              <div class="ui-scene" data-scene="effects">
+                <div class="ui-topbar">
+                  <div class="ui-topbar-group">
+                    <span class="ui-dot-brand">Z</span>
+                    <span class="ui-menu-pill">File</span>
+                    <span class="ui-menu-pill">Canvas</span>
+                    <span class="ui-menu-pill active">Effects &amp; Adjustments</span>
+                  </div>
+                </div>
+
+                <div class="ui-effects-stage">
+                  <!-- Floating Tone Curve Popover -->
+                  <div class="ui-popover">
+                    <div class="ui-pop-header">
+                      <div>
+                        <div class="ui-pop-title">Tone Curve (RGB + Master)</div>
+                        <div class="ui-pop-sub">Live histogram with draggable spline points</div>
+                      </div>
+                      <div class="ui-channel-pills">
+                        <span class="ui-ch-pill active">M</span>
+                        <span class="ui-ch-pill">R</span>
+                        <span class="ui-ch-pill">G</span>
+                        <span class="ui-ch-pill">B</span>
+                      </div>
+                    </div>
+
+                    <div class="ui-curve-box">
+                      <div class="ui-histogram" aria-hidden="true">
+                        <span class="ui-hist-bar" style="height:18%"></span>
+                        <span class="ui-hist-bar" style="height:32%"></span>
+                        <span class="ui-hist-bar" style="height:56%"></span>
+                        <span class="ui-hist-bar" style="height:74%"></span>
+                        <span class="ui-hist-bar" style="height:64%"></span>
+                        <span class="ui-hist-bar" style="height:48%"></span>
+                        <span class="ui-hist-bar" style="height:82%"></span>
+                        <span class="ui-hist-bar" style="height:90%"></span>
+                        <span class="ui-hist-bar" style="height:68%"></span>
+                        <span class="ui-hist-bar" style="height:44%"></span>
+                        <span class="ui-hist-bar" style="height:30%"></span>
+                        <span class="ui-hist-bar" style="height:20%"></span>
+                      </div>
+                      <svg class="ui-curve-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                        <line
+                          x1="0"
+                          y1="100"
+                          x2="100"
+                          y2="0"
+                          stroke="currentColor"
+                          stroke-opacity="0.16"
+                          stroke-width="1"
+                          stroke-dasharray="4 4"
+                          vector-effect="non-scaling-stroke"
+                        />
+                        <path
+                          d="M 0 100 C 25 96, 34 66, 52 44 C 70 22, 80 8, 100 0"
+                          fill="none"
+                          stroke="#14b8a6"
+                          stroke-width="2.8"
+                          stroke-linecap="round"
+                          vector-effect="non-scaling-stroke"
+                        />
+                      </svg>
+                      <span class="ui-curve-point" style="left: 28.625%; top: 78.75%; background: #14b8a6;" aria-hidden="true"></span>
+                      <span class="ui-curve-point mid" style="left: 52%; top: 44%; background: #0d9488;" aria-hidden="true"></span>
+                      <span class="ui-curve-point" style="left: 75.25%; top: 16.75%; background: #06b6d4;" aria-hidden="true"></span>
+                    </div>
+
+                    <div class="ui-check-row">
+                      <span><span class="ui-check-box">✓</span>Apply to all 6 animation frames</span>
+                      <span style="color:var(--accent)">1-step Undo</span>
+                    </div>
+
+                    <div class="ui-pop-actions">
+                      <span class="ui-btn-mini">Reset</span>
+                      <span class="ui-btn-mini">Cancel</span>
+                      <span class="ui-btn-mini primary">✓ Apply</span>
+                    </div>
+                  </div>
+
+                  <!-- Pro Effects & Live Blend Hover Stack -->
+                  <div style="display:flex; flex-direction:column; gap:14px;">
+                    <div class="ui-popover">
+                      <div class="ui-pop-header">
+                        <div class="ui-pop-title">14+ Built-In Filters &amp; Effects</div>
+                      </div>
+                      <div class="ui-chip-cloud">
+                        <span class="ui-fx-chip active">Bloom / Glow</span>
+                        <span class="ui-fx-chip active">Drop Shadow</span>
+                        <span class="ui-fx-chip">Color Balance</span>
+                        <span class="ui-fx-chip">Motion Blur</span>
+                        <span class="ui-fx-chip">Radial Blur</span>
+                        <span class="ui-fx-chip">Sharpen</span>
+                        <span class="ui-fx-chip">Halftone</span>
+                        <span class="ui-fx-chip">Chromatic</span>
+                        <span class="ui-fx-chip">CC0 Grain</span>
+                        <span class="ui-fx-chip">Gradient Map</span>
+                      </div>
+                    </div>
+
+                    <div class="ui-popover">
+                      <div class="ui-pop-header">
+                        <div class="ui-pop-title">15 Blend Modes · Live Hover</div>
+                      </div>
+                      <div class="ui-blend-list">
+                        <div class="ui-blend-item"><span>Multiply</span><span>Darken</span></div>
+                        <div class="ui-blend-item"><span>Screen / Overlay</span><span>Light</span></div>
+                        <div class="ui-blend-item active"><span>Color (Grayscale Check)</span><span>Previewing</span></div>
+                        <div class="ui-blend-item"><span>Hue / Saturation / Luminosity</span><span>HSL</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- VIEW 3: Pixel Art Studio & Canvas Menu -->
+              <div class="ui-scene" data-scene="pixel">
+                <div class="ui-topbar">
+                  <div class="ui-topbar-group">
+                    <span class="ui-dot-brand">Z</span>
+                    <span class="ui-menu-pill">File</span>
+                    <span class="ui-menu-pill active">Canvas</span>
+                    <span class="ui-menu-pill">Effects</span>
+                  </div>
+                  <div class="ui-topbar-group ui-topbar-hide-sm">
+                    <span class="ui-stat-pill">Zoom <span>800% · Pixel Snap</span></span>
+                    <span class="ui-stat-pill">Crisp Preview</span>
+                  </div>
+                </div>
+
+                <div class="ui-body two-col">
+                  <!-- Pixel Art Tool Dock -->
+                  <div class="ui-dock">
+                    <div class="ui-box">
+                      <div class="ui-seg">
+                        <span class="ui-seg-item">Digital</span>
+                        <span class="ui-seg-item active">Pixel</span>
+                      </div>
+                      <div class="ui-box-head" style="margin-bottom:5px;">
+                        <span>Pixel Paint Bucket</span>
+                        <span style="color:var(--accent)">Key Z</span>
+                      </div>
+                      <div class="ui-seg" style="margin-bottom:8px;">
+                        <span class="ui-seg-item active">Flood Fill</span>
+                        <span class="ui-seg-item">Fill All</span>
+                      </div>
+                      <div class="ui-slider-row">
+                        <span>Tolerance · No AA</span>
+                        <span style="color:var(--accent)">0</span>
+                      </div>
+                      <div class="ui-slider-track" style="margin-bottom:0">
+                        <div class="ui-slider-fill" style="width:6%"></div>
+                        <div class="ui-slider-thumb" style="left:6%"></div>
+                      </div>
+                    </div>
+
+                    <div class="ui-box">
+                      <div class="ui-box-head">
+                        <span>Color Condenser</span>
+                        <span style="color:var(--accent)">Perceptual</span>
+                      </div>
+                      <div style="font-size:10px; color:var(--text-soft); margin-bottom:6px;">
+                        Merges close neighbor tones while preserving distinct hues.
+                      </div>
+                      <div class="ui-condenser-bar">
+                        <div class="ui-dot-group">
+                          <span class="ui-cdot" style="background:#0f766e"></span>
+                          <span class="ui-cdot" style="background:#0d9488"></span>
+                          <span class="ui-cdot" style="background:#14b8a6"></span>
+                          <span class="ui-cdot" style="background:#7c3aed"></span>
+                          <span class="ui-cdot" style="background:#8b5cf6"></span>
+                        </div>
+                        <span style="font-size:11px; font-weight:800; color:var(--accent)">→</span>
+                        <div class="ui-dot-group">
+                          <span class="ui-cdot" style="background:#0d9488"></span>
+                          <span class="ui-cdot" style="background:#8b5cf6"></span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="ui-box">
+                      <div class="ui-box-head" style="margin-bottom:4px;">
+                        <span>Export</span>
+                      </div>
+                      <div class="ui-chip-cloud">
+                        <span class="ui-fx-chip active">Spritesheet</span>
+                        <span class="ui-fx-chip">GIF</span>
+                        <span class="ui-fx-chip">.ZIP</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Crisp Pixel Grid + Floating Canvas Operations Card -->
+                  <div class="ui-pixel-stage">
+                    <div class="ui-pixel-grid-card">
+                      <div class="ui-pixel-marquee"></div>
+                      <span class="ui-pixel-badge">32 x 32 px · Pixel-Snapped Selection</span>
+                    </div>
+
+                    <div class="ui-popover" style="padding:14px;">
+                      <div class="ui-pop-header">
+                        <div>
+                          <div class="ui-pop-title">Canvas Operations</div>
+                          <div class="ui-pop-sub">Applies across all frames</div>
+                        </div>
+                      </div>
+
+                      <div class="ui-dim-row">
+                        <div class="ui-dim-pill"><span>W</span>64 px</div>
+                        <div class="ui-dim-pill"><span>H</span>64 px</div>
+                      </div>
+
+                      <div class="ui-anchor-grid" aria-label="9-point resize anchor grid">
+                        <span class="ui-anchor-cell">↖</span>
+                        <span class="ui-anchor-cell">↑</span>
+                        <span class="ui-anchor-cell">↗</span>
+                        <span class="ui-anchor-cell">←</span>
+                        <span class="ui-anchor-cell active">●</span>
+                        <span class="ui-anchor-cell">→</span>
+                        <span class="ui-anchor-cell">↙</span>
+                        <span class="ui-anchor-cell">↓</span>
+                        <span class="ui-anchor-cell">↘</span>
+                      </div>
+
+                      <div class="ui-seg" style="grid-template-columns:repeat(3,1fr); margin-bottom:2px;">
+                        <span class="ui-seg-item active">Nearest</span>
+                        <span class="ui-seg-item">Bilinear</span>
+                        <span class="ui-seg-item">Bicubic</span>
+                      </div>
+
+                      <div class="ui-chip-cloud">
+                        <span class="ui-fx-chip">Crop</span>
+                        <span class="ui-fx-chip">Trim</span>
+                        <span class="ui-fx-chip">Flip H/V</span>
+                        <span class="ui-fx-chip">Rot 90°</span>
+                        <span class="ui-fx-chip">Tiled</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase-tabs-wrap">
+              <div class="showcase-tabs" role="tablist" aria-label="Workspace interface previews">
+                <button type="button" class="showcase-tab active" data-target="studio" role="tab" aria-selected="true">
+                  Studio &amp; Animation Timeline
+                </button>
+                <button type="button" class="showcase-tab" data-target="effects" role="tab" aria-selected="false">
+                  Pro Effects &amp; Tone Curve
+                </button>
+                <button type="button" class="showcase-tab" data-target="pixel" role="tab" aria-selected="false">
+                  Pixel Art &amp; Canvas Menu
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Metrics Strip -->
+      <section style="padding: 24px 0 40px">
+        <div class="container">
+          <div class="metrics-strip">
+            <div class="metric-card" data-reveal>
+              <div class="metric-value gradient-text">100K px</div>
+              <div class="metric-label">Max sparse canvas size</div>
+            </div>
+            <div class="metric-card" data-reveal data-delay="1">
+              <div class="metric-value gradient-text">48 Pens</div>
+              <div class="metric-label">35 tip shapes &amp; 22 seamless textures</div>
+            </div>
+            <div class="metric-card" data-reveal data-delay="2">
+              <div class="metric-value gradient-text">14+ Effects</div>
+              <div class="metric-label">Tone curves, blurs, glow &amp; halftone</div>
+            </div>
+            <div class="metric-card" data-reveal data-delay="3">
+              <div class="metric-value gradient-text">100% Offline</div>
+              <div class="metric-label">No accounts, cloud lock-in, or AI scraping</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Core Features -->
+      <section id="features">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <div class="section-eyebrow">Capabilities</div>
+            <h2>Built to show, not slow you down.</h2>
+            <p>
+              Clean studio tools designed to stay quiet and responsive under your pen.
+            </p>
+          </div>
+
+          <!-- 6 Visual Graphic Cards -->
+          <div class="feature-grid">
+            <!-- 1. Custom Pens, Curved Pressure & Dual Textures -->
+            <article class="feature-card" data-reveal>
+              <div class="feature-graphic" aria-hidden="true">
+                <div style="width:100%; max-width:240px; display:flex; flex-direction:column; gap:9px;">
+                  <div style="height:64px; border-radius:10px; background:var(--ui-card); border:1px solid var(--ui-border); position:relative; overflow:hidden; padding:8px;">
+                    <svg width="100%" height="100%" viewBox="0 0 180 48" preserveAspectRatio="none">
+                      <line x1="8" y1="42" x2="172" y2="6" stroke="currentColor" stroke-opacity="0.16" stroke-dasharray="3 3" stroke-width="1"></line>
+                      <path d="M 8 42 C 56 40, 88 28, 118 18 C 142 10, 158 7, 172 6" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"></path>
+                      <circle cx="8" cy="42" r="3.5" fill="var(--accent)" stroke="#ffffff" stroke-width="1.5"></circle>
+                      <circle cx="106" cy="22" r="4" fill="var(--accent)" stroke="#ffffff" stroke-width="1.5"></circle>
+                      <circle cx="172" cy="6" r="3.5" fill="var(--accent)" stroke="#ffffff" stroke-width="1.5"></circle>
+                    </svg>
+                  </div>
+                  <div style="display:flex; flex-direction:column; gap:5px; padding:7px 9px; border-radius:10px; background:var(--ui-card); border:1px solid var(--ui-border);">
+                    <div style="display:flex; justify-content:space-between; font-size:9.5px; font-weight:700; color:var(--text-muted);">
+                      <span>Start Taper</span>
+                      <span style="color:var(--accent)">.sktz-pen</span>
+                      <span>End Taper</span>
+                    </div>
+                    <div class="fg-taper-track">
+                      <div class="fg-taper-left"></div>
+                      <div class="fg-taper-right"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="feature-card-copy">
+                <h3>Custom Pens &amp; Dual Textures</h3>
+                <p>48 brushes, 35 tips, 22 crisp textures, curved pressure splines, and portable .sktz-pen export.</p>
+              </div>
+            </article>
+
+            <!-- 2. On-Canvas Hot Dial -->
+            <article class="feature-card" data-reveal data-delay="1">
+              <div class="feature-graphic" aria-hidden="true">
+                <div style="display:flex; align-items:center; gap:16px;">
+                  <div style="position:relative; width:84px; height:84px; display:flex; align-items:center; justify-content:center;">
+                    <svg width="84" height="84" viewBox="0 0 100 100" style="filter:drop-shadow(0 6px 14px rgba(0,0,0,0.22));">
+                      <circle cx="50" cy="50" r="38.5" fill="none" stroke="#181d26" stroke-width="17" opacity="0.68"></circle>
+                      <circle cx="50" cy="50" r="47" fill="none" stroke="var(--accent)" stroke-width="1.8" opacity="0.85"></circle>
+                      <circle cx="50" cy="50" r="30" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1.2"></circle>
+                      <circle cx="80" cy="27" r="4.5" fill="var(--accent)" stroke="#ffffff" stroke-width="1.4"></circle>
+                      <circle cx="50" cy="50" r="22" fill="#181d26" opacity="0.72" stroke="rgba(255,255,255,0.28)" stroke-width="1.4"></circle>
+                    </svg>
+                  </div>
+                  <div style="display:flex; flex-direction:column; gap:6px; align-items:flex-start;">
+                    <span class="fg-pill accent">Size 28 px</span>
+                    <span class="fg-pill">Dilate +3 px</span>
+                    <span class="fg-pill">Center: Enter</span>
+                  </div>
+                </div>
+              </div>
+              <div class="feature-card-copy">
+                <h3>On-Canvas Hot Dial</h3>
+                <p>Drag CW or CCW to scale brushes or dilate selections. Tap the center to press Enter.</p>
+              </div>
+            </article>
+
+            <!-- 3. Mesh Transform & Liquify Warp -->
+            <article class="feature-card" data-reveal data-delay="2">
+              <div class="feature-graphic" aria-hidden="true">
+                <svg width="210" height="118" viewBox="0 0 210 118" fill="none">
+                  <path d="M 28 24 C 76 8, 134 10, 182 28 C 194 58, 184 82, 174 96 C 128 110, 72 104, 24 92 C 16 66, 20 44, 28 24 Z" fill="var(--accent-pill)" stroke="var(--accent)" stroke-width="2"></path>
+                  <path d="M 78 15 C 74 48, 72 74, 72 100" stroke="var(--accent)" stroke-opacity="0.55" stroke-width="1.4" stroke-dasharray="3 3"></path>
+                  <path d="M 134 16 C 140 48, 136 74, 128 103" stroke="var(--accent)" stroke-opacity="0.55" stroke-width="1.4" stroke-dasharray="3 3"></path>
+                  <path d="M 22 58 C 76 46, 134 52, 186 62" stroke="var(--accent)" stroke-opacity="0.55" stroke-width="1.4" stroke-dasharray="3 3"></path>
+                  <circle cx="28" cy="24" r="4" fill="var(--accent)" stroke="#ffffff" stroke-width="1.5"></circle>
+                  <circle cx="105" cy="14" r="4.5" fill="var(--accent)" stroke="#ffffff" stroke-width="1.5"></circle>
+                  <circle cx="182" cy="28" r="4" fill="var(--accent)" stroke="#ffffff" stroke-width="1.5"></circle>
+                  <circle cx="104" cy="52" r="5" fill="#06b6d4" stroke="#ffffff" stroke-width="1.6"></circle>
+                  <circle cx="24" cy="92" r="4" fill="var(--accent)" stroke="#ffffff" stroke-width="1.5"></circle>
+                  <circle cx="174" cy="96" r="4" fill="var(--accent)" stroke="#ffffff" stroke-width="1.5"></circle>
+                </svg>
+              </div>
+              <div class="feature-card-copy">
+                <h3>Mesh Transform &amp; Liquify</h3>
+                <p>Sculpt with Bicubic Mesh grids, Perspective warp, Free Corner, and smooth Liquify Push.</p>
+              </div>
+            </article>
+
+            <!-- 4. Animation Timeline & Onion Skin -->
+            <article class="feature-card" data-reveal>
+              <div class="feature-graphic" aria-hidden="true">
+                <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
+                  <div class="fg-onion-stage">
+                    <div class="fg-onion-frame prev"></div>
+                    <div class="fg-onion-frame curr"></div>
+                    <div class="fg-onion-frame next"></div>
+                  </div>
+                  <div style="display:flex; gap:6px;">
+                    <span class="fg-pill accent">▶ 12 fps</span>
+                    <span class="fg-pill">GIF</span>
+                    <span class="fg-pill">Sheet</span>
+                  </div>
+                </div>
+              </div>
+              <div class="feature-card-copy">
+                <h3>Animation &amp; Onion Skin</h3>
+                <p>Shared-layer timeline with pink/cyan Onion Skin, GIF import, and Spritesheet or .zip export.</p>
+              </div>
+            </article>
+
+            <!-- 5. Seamless Tile Mode & Pixel Art -->
+            <article class="feature-card" data-reveal data-delay="1">
+              <div class="feature-graphic" aria-hidden="true">
+                <div style="display:flex; align-items:center; gap:14px;">
+                  <div class="fg-tile-3x3">
+                    <div class="fg-tile-cell"></div>
+                    <div class="fg-tile-cell"></div>
+                    <div class="fg-tile-cell"></div>
+                    <div class="fg-tile-cell"></div>
+                    <div class="fg-tile-cell center"></div>
+                    <div class="fg-tile-cell"></div>
+                    <div class="fg-tile-cell"></div>
+                    <div class="fg-tile-cell"></div>
+                    <div class="fg-tile-cell"></div>
+                  </div>
+                  <div style="display:flex; flex-direction:column; gap:6px; align-items:flex-start;">
+                    <span class="fg-pill accent">3x3 Live Wrap</span>
+                    <span class="fg-pill">1px Perfect</span>
+                    <span class="fg-pill">No-AA Fill</span>
+                  </div>
+                </div>
+              </div>
+              <div class="feature-card-copy">
+                <h3>Seamless Tile &amp; Pixel Art</h3>
+                <p>Live 3x3 wrap-around game tiles, crisp nearest-neighbor zoom, dithering, and Color Condenser.</p>
+              </div>
+            </article>
+
+            <!-- 6. Pro Effects & RGB Tone Curve -->
+            <article class="feature-card" data-reveal data-delay="2">
+              <div class="feature-graphic" aria-hidden="true">
+                <div style="width:100%; max-width:236px; display:flex; flex-direction:column; gap:8px;">
+                  <div style="height:76px; border-radius:10px; background:var(--ui-card); border:1px solid var(--ui-border); position:relative; overflow:hidden;">
+                    <div class="ui-histogram">
+                      <span class="ui-hist-bar" style="height:24%"></span>
+                      <span class="ui-hist-bar" style="height:48%"></span>
+                      <span class="ui-hist-bar" style="height:76%"></span>
+                      <span class="ui-hist-bar" style="height:60%"></span>
+                      <span class="ui-hist-bar" style="height:88%"></span>
+                      <span class="ui-hist-bar" style="height:70%"></span>
+                      <span class="ui-hist-bar" style="height:42%"></span>
+                      <span class="ui-hist-bar" style="height:28%"></span>
+                    </div>
+                    <svg class="ui-curve-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+                      <path d="M 0 100 C 26 94, 38 58, 56 38 C 72 20, 82 8, 100 0" fill="none" stroke="var(--accent)" stroke-width="2.6" vector-effect="non-scaling-stroke"></path>
+                    </svg>
+                  </div>
+                  <div style="display:flex; gap:6px; justify-content:center;">
+                    <span class="fg-pill accent">Bloom</span>
+                    <span class="fg-pill">Halftone</span>
+                    <span class="fg-pill">15 Blends</span>
+                  </div>
+                </div>
+              </div>
+              <div class="feature-card-copy">
+                <h3>Pro Effects &amp; Tone Curve</h3>
+                <p>RGB Tone Curves, Color Balance, blurs, glow, halftone, and 1-click Apply to All Frames.</p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Dedicated All-Features Rounded Rectangle Wall -->
+          <div class="all-features-wrap" data-reveal>
+            <div class="all-features-head">
+              <h3>Everything inside SketchtoolZ</h3>
+              <p>Every core studio tool ready out of the box.</p>
+            </div>
+            <div class="feature-pills-grid">
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Animation Timeline</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Pink &amp; Cyan Onion Skin</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Canvas Hot Dial</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Mesh Transform</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Liquify Warp</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Perspective &amp; Free Corner</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Custom Pen Editor</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Portable .sktz-pen Files</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>2-Texture Combine</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Dual Brush Tips</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Curved Pressure Splines</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Dual Start / End Taper</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>48 Built-In Brushes</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>35 Tip Shapes (PNG &amp; BMP)</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>22 Seamless 512px Textures</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Seamless Tile Mode (3x3)</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Pixel Art Studio</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Pixel-Perfect 1px</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Non-AA Pixel Bucket</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Color Condenser</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Sprite Sheet Slicer</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>GIF &amp; .ZIP Export</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Symmetry &amp; Mirror Guides</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Perspective &amp; Circle Rulers</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>QuickShape Recognition</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Text Tool &amp; Outlines</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Layer Masks &amp; Clipping</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Nested Layer Folders</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>15 W3C Blend Modes</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>RGB Tone Curve</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Color Balance &amp; Gradient Map</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Bloom, Shadow &amp; Halftone</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Lasso, Wand &amp; Mask Pen</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Selection Dilate &amp; Erode</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Multi-Layer .PSD Support</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>100K Sparse Canvases</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Spring-Loaded 4x4 Keypad</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Scroll-Safe Pen Sliders</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Settings Backup &amp; Sync</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>100% Offline &amp; Local</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Workflow & Interactive Keypad -->
+      <section id="workflow">
+        <div class="container">
+          <div class="workflow-grid">
+            <div class="workflow-copy" data-reveal>
+              <div class="section-eyebrow">One-Handed Speed</div>
+              <h2>Spring-loaded shortcuts and a rebindable 4x4 tool grid.</h2>
+              <p>
+                Tap any shortcut key to switch tools permanently, or hold it down, draw or erase, and release to spring
+                right back to your previous brush. Double-tap any slot in the app to rebind it to your favorite key.
+              </p>
+              <ul class="workflow-list">
+                <li>
+                  <span class="workflow-bullet">✓</span>
+                  <span><strong>On-canvas Hot Dial:</strong> Turn the clean translucent lower-right donut clockwise or counter-clockwise to scale brushes or adjust selection dilation, tap the center to press Enter, and customize size, opacity, placement, and actions in Settings.</span>
+                </li>
+                <li>
+                  <span class="workflow-bullet">✓</span>
+                  <span><strong>Right-edge pan &amp; zoom handles:</strong> Drag the white ↔, ↕, and magnifying-glass pills on the screen edge, hold Alt and drag your pen, or pinch inward to fit.</span>
+                </li>
+                <li>
+                  <span class="workflow-bullet">✓</span>
+                  <span><strong>Scroll-safe tactile controls:</strong> Pen scrolling over menus will not accidentally bump sliders, right-click brush size dots to save presets, and double-tap slider numbers to type or reset.</span>
+                </li>
+                <li>
+                  <span class="workflow-bullet">✓</span>
+                  <span><strong>Smart startup &amp; portable pens:</strong> Start Screen and New Canvas highlight your last used or saved canvas, and you can export or import any custom pen with its textures via .sktz-pen files.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="keypad-panel" data-reveal data-delay="2">
+              <div class="keypad-header">
+                <span>Default Digital Art Keypad</span>
+                <span style="color: var(--accent)">Hover or tap a key</span>
+              </div>
+              <div class="keypad-grid" id="keypadGrid">
+                <button type="button" class="keycap" data-info="Oil Bristle (1): Rich painterly bristle brush with wet color mixing."><span class="k-key">1</span><span class="k-label">Oil</span></button>
+                <button type="button" class="keycap" data-info="Z-Pen (2): Crisp manga inking pen with responsive pressure taper."><span class="k-key">2</span><span class="k-label">Z-Pen</span></button>
+                <button type="button" class="keycap" data-info="Rough Sketch (3): Textured organic sketching tool for loose thumbnails."><span class="k-key">3</span><span class="k-label">Rough</span></button>
+                <button type="button" class="keycap" data-info="Watercolor (4): Soft wet-edge pigment wash with smooth blending."><span class="k-key">4</span><span class="k-label">Water</span></button>
+
+                <button type="button" class="keycap" data-info="Magic Wand (Q): Click to select matching color areas, with All Layers, Shift Add, and Alt Subtract."><span class="k-key">Q</span><span class="k-label">Wand</span></button>
+                <button type="button" class="keycap" data-info="Wet Blender (W): Smooth directional pigment mixing and edge softening."><span class="k-key">W</span><span class="k-label">Blender</span></button>
+                <button type="button" class="keycap" data-info="Hard Eraser (E): Hold to erase and spring back, with optional 'Use negative of current pen' mimic mode."><span class="k-key">E</span><span class="k-label">Eraser</span></button>
+                <button type="button" class="keycap" data-info="Soft Eraser (R): Gentle feathered erasing for subtle lighting transitions."><span class="k-key">R</span><span class="k-label">Soft Era</span></button>
+
+                <button type="button" class="keycap" data-info="Lasso Selection (A): Freehand selection with zoomed pixel snapping, Erode, Dilate, and Invert (I)."><span class="k-key">A</span><span class="k-label">Lasso</span></button>
+                <button type="button" class="keycap active" data-info="S. Pencil (S): Grainy vertical-rectangle sketching pencil built for loose, tactile linework."><span class="k-key">S</span><span class="k-label">S. Pencil</span></button>
+                <button type="button" class="keycap" data-info="Airbrush (D): Smooth soft-feathered airbrush for gradients, blush, and atmospheric shading."><span class="k-key">D</span><span class="k-label">Airbrush</span></button>
+                <button type="button" class="keycap" data-info="Ink Pen (F): Smooth, clean linework pen tuned for responsive stabilization."><span class="k-key">F</span><span class="k-label">Ink Pen</span></button>
+
+                <button type="button" class="keycap" data-info="Paint Bucket (Z): Flood Fill or Fill All with tolerance; switches to crisp non-AA Pixel Bucket in Pixel Art mode."><span class="k-key">Z</span><span class="k-label">Bucket</span></button>
+                <button type="button" class="keycap muted" data-info="Custom Slot (X): Open slot ready for your custom brushes (Shift+X swaps colors)."><span class="k-key">X</span><span class="k-label">+ Add</span></button>
+                <button type="button" class="keycap" data-info="Move Tool (C): Move a single layer, multi-selected layers, a folder, or a selection."><span class="k-key">C</span><span class="k-label">Move</span></button>
+                <button type="button" class="keycap muted" data-info="Custom Slot (V): Open slot ready for your favorite brush or scatter tool."><span class="k-key">V</span><span class="k-label">+ Add</span></button>
+              </div>
+              <div class="keypad-detail" id="keypadDetail">
+                <span><strong>S. Pencil (S):</strong> Grainy vertical-rectangle sketching pencil built for loose, tactile linework.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Download Section -->
+      <section id="download">
+        <div class="container">
+          <div class="download-panel" data-reveal>
+            <div class="section-eyebrow">Get SketchtoolZ</div>
+            <h2>Ready to start drawing?</h2>
+            <p>
+              Download the beta build for Windows, Linux, or Android laptops and tablets. Local, offline-first, and built
+              with quiet release checks and one-click desktop updates.
+            </p>
+
+            <div class="download-cards">
+              <div class="dl-card">
+                <div class="dl-title">
+                  <span>Windows</span>
+                  <span class="dl-badge">Setup .exe &amp; Portable .zip</span>
+                </div>
+                <p>Windows 11 and Windows 10 installer or zero-install unpacked portable .zip (USB-ready with local data folder), Windows Ink, WinTab profile, and fast updates.</p>
+                <div class="dl-links">
+                  <a
+                    href="https://github.com/greenmachine25/SketchtoolZ-releases/releases/latest"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-primary btn-sm"
+                  >
+                    Download Windows Setup
+                  </a>
+                </div>
+              </div>
+
+              <div class="dl-card">
+                <div class="dl-title">
+                  <span>Linux</span>
+                  <span class="dl-badge">AppImage &amp; .deb</span>
+                </div>
+                <p>Portable AppImage and Debian/Ubuntu .deb packages with Wayland and X11 stylus backend switching.</p>
+                <div class="dl-links">
+                  <a
+                    href="https://github.com/greenmachine25/SketchtoolZ-releases/releases/latest"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-primary btn-sm"
+                  >
+                    Download Linux Builds
+                  </a>
+                </div>
+              </div>
+
+              <div class="dl-card">
+                <div class="dl-title">
+                  <span>Android</span>
+                  <span class="dl-badge">Laptops &amp; Tablets</span>
+                </div>
+                <p>Desktop-optimized sideload APK for Android laptops, ChromeOS, DeX, and tablets with visible mouse pointer, keyboard shortcuts, and S-Pen/USI stylus.</p>
+                <div class="dl-links">
+                  <a
+                    href="https://github.com/greenmachine25/SketchtoolZ-releases/releases/latest"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-primary btn-sm"
+                  >
+                    Download Android APK
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="dl-note">
+              Looking for previous versions or release notes? Browse all builds on
+              <a href="https://github.com/greenmachine25/SketchtoolZ-releases/releases" target="_blank" rel="noopener noreferrer">
+                GitHub Releases
+              </a>.
+            </div>
+
+            <div class="beta-disclaimer">
+              <strong>Beta Software Disclaimer:</strong> SketchtoolZ is currently in beta and under active development.
+              We are just trying to build a fast, quality drawing application, and we are not responsible or liable for
+              any bugs, crashes, data loss, file corruption, or other issues that may happen while using it. The software
+              is provided "as is" without warranty of any kind, so please keep backups of important artwork.
+            </div>
+
+            <div class="beta-disclaimer" id="ai-disclosure" style="margin-top: 14px;">
+              <strong>AI Disclosure:</strong> SketchtoolZ is not vibe coded. Every feature, interface, and workflow is
+              completely directed and designed by humans. Our code has been AI assisted for optimizations, security
+              testing, and performance checks, while keeping all functions clear and intentional. Human direction, human
+              creation. Nothing you draw, import, or save in this app is ever fed to AI. SketchtoolZ is simply a
+              specialized, offline tool built for specific kinds of digital artists.
+            </div>
+
+            <div
+              class="beta-disclaimer"
+              id="contact"
+              style="margin-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;"
+            >
+              <div>
+                <strong>Contact TealSYS Labs:</strong> Questions, bug reports, or feedback? Reach us at
+                <a href="mailto:tealsyslabs@gmail.com" style="color: var(--accent); font-weight: 600;">tealsyslabs@gmail.com</a>.
+              </div>
+              <a
+                href="mailto:tealsyslabs@gmail.com?subject=SketchtoolZ%20Feedback"
+                class="btn btn-primary btn-sm"
+                style="flex-shrink: 0;"
+              >
+                Contact Us
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <div class="brand">
+          <img src="../assets/icon-light.svg" alt="" class="brand-icon logo-for-light" style="width: 20px; height: 20px" />
+          <img src="../assets/icon-dark.svg" alt="" class="brand-icon logo-for-dark" style="width: 20px; height: 20px" />
+          <span>SketchtoolZ by <a href="../" style="color: inherit; font-weight: 700;">TealSYS Labs</a> · All Rights Reserved</span>
+        </div>
+        <div class="footer-links">
+          <a href="#features">Features</a>
+          <a href="#workflow">Workflow</a>
+          <a href="https://github.com/greenmachine25/SketchtoolZ-releases/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+          <a href="https://github.com/greenmachine25/SketchtoolZ-releases" target="_blank" rel="noopener noreferrer">Release Hub</a>
+          <a href="mailto:tealsyslabs@gmail.com">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var html = document.documentElement;
+        var toggleBtn = document.getElementById('themeToggle');
+        var sunIcon = document.getElementById('themeIconSun');
+        var moonIcon = document.getElementById('themeIconMoon');
+
+        function applyTheme(mode) {
+          var isDark = mode === 'dark';
+          html.classList.toggle('dark', isDark);
+          html.classList.toggle('light', !isDark);
+          if (sunIcon) sunIcon.style.display = isDark ? 'block' : 'none';
+          if (moonIcon) moonIcon.style.display = isDark ? 'none' : 'block';
+          try {
+            localStorage.setItem('stz_site_theme', mode);
+          } catch (e) {}
+        }
+
+        try {
+          var saved = localStorage.getItem('stz_site_theme');
+          if (saved === 'dark' || saved === 'light') {
+            applyTheme(saved);
+          } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            applyTheme('dark');
+          }
+        } catch (e) {}
+
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', function () {
+            applyTheme(html.classList.contains('dark') ? 'light' : 'dark');
+          });
+        }
+
+        // Scroll progress hairline + subtle hero preview parallax
+        var progressBar = document.getElementById('scrollProgress');
+        var heroFrame = document.getElementById('heroFrame');
+        var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function onScroll() {
+          var maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          var pct = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+          if (progressBar) {
+            progressBar.style.transform = 'scaleX(' + pct.toFixed(4) + ')';
+          }
+          if (heroFrame && !reduceMotion && window.scrollY < 700) {
+            heroFrame.style.transform = 'translateY(' + (window.scrollY * -0.025).toFixed(1) + 'px)';
+          }
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        // Subtle scroll reveal observer
+        var revealNodes = document.querySelectorAll('[data-reveal]');
+        if (!reduceMotion && 'IntersectionObserver' in window) {
+          var observer = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+          );
+          revealNodes.forEach(function (node) {
+            observer.observe(node);
+          });
+        } else {
+          revealNodes.forEach(function (node) {
+            node.classList.add('is-visible');
+          });
+        }
+
+        // Stylized CSS UI scene switcher
+        var scenes = document.querySelectorAll('.ui-scene');
+        var tabs = document.querySelectorAll('.showcase-tab');
+        tabs.forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            var target = tab.getAttribute('data-target');
+            if (!target) return;
+            tabs.forEach(function (t) {
+              t.classList.remove('active');
+              t.setAttribute('aria-selected', 'false');
+            });
+            tab.classList.add('active');
+            tab.setAttribute('aria-selected', 'true');
+            scenes.forEach(function (scene) {
+              scene.classList.toggle('active', scene.getAttribute('data-scene') === target);
+            });
+          });
+        });
+
+        // Interactive 4x4 keypad preview
+        var keycaps = document.querySelectorAll('.keycap');
+        var keypadDetail = document.getElementById('keypadDetail');
+        function activateKey(btn) {
+          keycaps.forEach(function (k) {
+            k.classList.remove('active');
+          });
+          btn.classList.add('active');
+          var info = btn.getAttribute('data-info') || '';
+          var colonIdx = info.indexOf(':');
+          if (keypadDetail) {
+            keypadDetail.textContent = '';
+            var span = document.createElement('span');
+            if (colonIdx > 0) {
+              var strong = document.createElement('strong');
+              strong.textContent = info.slice(0, colonIdx + 1);
+              span.appendChild(strong);
+              span.appendChild(document.createTextNode(info.slice(colonIdx + 1)));
+            } else {
+              span.textContent = info;
+            }
+            keypadDetail.appendChild(span);
+          }
+        }
+        keycaps.forEach(function (btn) {
+          btn.addEventListener('mouseenter', function () {
+            activateKey(btn);
+          });
+          btn.addEventListener('click', function () {
+            activateKey(btn);
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
