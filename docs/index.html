@@ -129,13 +129,22 @@
         text-align: center;
       }
 
+      .hero-brand {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
       .hero-logo {
-        width: 112px;
-        height: 112px;
+        width: clamp(52px, 7vw, 68px);
+        height: clamp(52px, 7vw, 68px);
         object-fit: contain;
         display: block;
-        margin: 0 auto 20px;
-        filter: drop-shadow(0 12px 26px rgba(13, 148, 136, 0.16));
+        margin: 0;
+        flex-shrink: 0;
+        filter: drop-shadow(0 8px 20px rgba(13, 148, 136, 0.16));
       }
 
       .brand-title {
@@ -375,19 +384,21 @@
     </header>
 
     <main>
-      <img
-        src="./assets/icon-light.svg"
-        alt="TealSYS Labs Logo"
-        class="hero-logo logo-for-light"
-      />
-      <img
-        src="./assets/icon-dark.svg"
-        alt="TealSYS Labs Logo"
-        class="hero-logo logo-for-dark"
-      />
-      <h1 class="brand-title">
-        <span class="brand-teal">Teal</span><span class="brand-sys">SYS</span> <span class="brand-labs">Labs</span>
-      </h1>
+      <div class="hero-brand">
+        <img
+          src="./assets/icon-light.svg"
+          alt="TealSYS Labs Logo"
+          class="hero-logo logo-for-light"
+        />
+        <img
+          src="./assets/icon-dark.svg"
+          alt="TealSYS Labs Logo"
+          class="hero-logo logo-for-dark"
+        />
+        <h1 class="brand-title">
+          <span class="brand-teal">Teal</span><span class="brand-sys">SYS</span> <span class="brand-labs">Labs</span>
+        </h1>
+      </div>
       <p class="hero-sub">
         Focused, lightweight, offline-first creative software built for digital artists.
       </p>
