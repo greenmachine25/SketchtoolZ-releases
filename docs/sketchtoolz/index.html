@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; frame-src https://docs.google.com; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'"
     />
     <meta name="referrer" content="no-referrer" />
     <title>SketchtoolZ - Digital Illustration, Animation &amp; Pixel Art Studio</title>
@@ -1614,11 +1614,12 @@
         margin-bottom: 12px;
       }
 
+      .download-head > p,
       .download-panel > p {
         font-size: 15.5px;
         color: var(--text-soft);
         max-width: 560px;
-        margin: 0 auto 34px;
+        margin: 0 auto 36px;
       }
 
       .download-cards {
@@ -1766,6 +1767,129 @@
 
       .footer-links a:hover {
         color: var(--accent);
+      }
+
+      /* Embedded Feedback Modal */
+      .feedback-modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        background: rgba(15, 18, 22, 0.62);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 18px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.22s ease;
+      }
+
+      .feedback-modal-backdrop.is-open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .feedback-modal-card {
+        width: min(680px, 100%);
+        height: min(86vh, 840px);
+        background: var(--surface);
+        border: 1px solid var(--ui-border);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-lg);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        transform: translateY(14px) scale(0.97);
+        transition: transform 0.26s var(--ease-out);
+      }
+
+      .feedback-modal-backdrop.is-open .feedback-modal-card {
+        transform: translateY(0) scale(1);
+      }
+
+      .feedback-modal-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 18px;
+        background: var(--bg-soft);
+        border-bottom: 1px solid var(--ui-border);
+        flex-shrink: 0;
+      }
+
+      .feedback-modal-title {
+        font-family: 'Electrolize', 'Segoe UI', system-ui, sans-serif;
+        font-size: 17px;
+        font-weight: 400;
+        font-synthesis: none;
+        color: var(--text);
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+      }
+
+      .feedback-modal-actions {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .feedback-modal-ext {
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--accent);
+      }
+
+      .feedback-modal-ext:hover {
+        text-decoration: underline;
+      }
+
+      .feedback-modal-close {
+        width: 32px;
+        height: 32px;
+        border-radius: 999px;
+        background: var(--surface);
+        color: var(--text-soft);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.16s ease, color 0.16s ease;
+      }
+
+      .feedback-modal-close:hover {
+        background: var(--surface-hover);
+        color: var(--text);
+      }
+
+      .feedback-modal-body {
+        position: relative;
+        flex: 1;
+        min-height: 0;
+        background: #ffffff;
+      }
+
+      .feedback-modal-loading {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: #4e5e68;
+        pointer-events: none;
+      }
+
+      .feedback-iframe {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        display: block;
       }
 
       /* Scroll Reveal Animations */
@@ -2910,7 +3034,7 @@
       <section id="download">
         <div class="container">
           <div class="download-panel">
-            <div data-reveal>
+            <div class="download-head" data-reveal>
               <div class="section-eyebrow">Get SketchtoolZ</div>
               <h2>Ready to start drawing?</h2>
               <p>
@@ -3038,6 +3162,7 @@
                   target="_blank"
                   rel="noopener noreferrer"
                   class="btn btn-dark-teal btn-sm"
+                  data-open-feedback
                 >
                   Submit Feedback
                 </a>
@@ -3073,13 +3198,62 @@
           <a href="../">Home</a>
           <a href="#features">Features</a>
           <a href="../devblog/">Devblog</a>
-          <a href="https://forms.gle/yKiwBDTXkkAYqZQm7" target="_blank" rel="noopener noreferrer">Feedback</a>
+          <a href="https://forms.gle/yKiwBDTXkkAYqZQm7" target="_blank" rel="noopener noreferrer" data-open-feedback>Feedback</a>
           <a href="https://donate.stripe.com/5kQ7sM5zCaX2fYm7RN9sk01" target="_blank" rel="noopener noreferrer">Donate</a>
           <a href="https://github.com/greenmachine25/SketchtoolZ-releases/releases" target="_blank" rel="noopener noreferrer">Releases</a>
           <a href="mailto:tealsyslabs@gmail.com">Contact</a>
         </div>
       </div>
     </footer>
+
+    <!-- Seamless Embedded Feedback Modal (lazy-loaded only on click) -->
+    <div
+      class="feedback-modal-backdrop"
+      id="feedbackModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="feedbackModalTitle"
+      aria-hidden="true"
+    >
+      <div class="feedback-modal-card" id="feedbackModalCard">
+        <div class="feedback-modal-head">
+          <div class="feedback-modal-title" id="feedbackModalTitle">
+            <span>Submit Feedback</span>
+          </div>
+          <div class="feedback-modal-actions">
+            <a
+              href="https://forms.gle/yKiwBDTXkkAYqZQm7"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="feedback-modal-ext"
+            >
+              Open in new tab
+            </a>
+            <button
+              type="button"
+              class="feedback-modal-close"
+              id="feedbackModalClose"
+              aria-label="Close feedback form"
+              title="Close (Esc)"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="feedback-modal-body">
+          <div class="feedback-modal-loading" id="feedbackModalLoading">Loading feedback form...</div>
+          <iframe
+            id="feedbackIframe"
+            class="feedback-iframe"
+            title="SketchtoolZ Feedback Form"
+            loading="lazy"
+          ></iframe>
+        </div>
+      </div>
+    </div>
 
     <script>
       (function () {
@@ -3180,6 +3354,69 @@
               scene.classList.toggle('active', scene.getAttribute('data-scene') === target);
             });
           });
+        });
+
+        // Seamless embedded Feedback modal (lazy-loads Google Form only when opened)
+        var feedbackModal = document.getElementById('feedbackModal');
+        var feedbackModalCard = document.getElementById('feedbackModalCard');
+        var feedbackModalClose = document.getElementById('feedbackModalClose');
+        var feedbackIframe = document.getElementById('feedbackIframe');
+        var feedbackLoading = document.getElementById('feedbackModalLoading');
+        var FEEDBACK_EMBED_URL =
+          'https://docs.google.com/forms/d/e/1FAIpQLSdxXc5awB53TH_LVcafrCw7QBrSuaCQ4L9gUi3WX1Qfd6TRGg/viewform?embedded=true';
+
+        function openFeedbackModal() {
+          if (!feedbackModal) return;
+          if (feedbackIframe && !feedbackIframe.getAttribute('src')) {
+            feedbackIframe.setAttribute('src', FEEDBACK_EMBED_URL);
+          }
+          feedbackModal.classList.add('is-open');
+          feedbackModal.setAttribute('aria-hidden', 'false');
+          document.body.style.overflow = 'hidden';
+          if (feedbackModalClose) feedbackModalClose.focus();
+        }
+
+        function closeFeedbackModal() {
+          if (!feedbackModal) return;
+          feedbackModal.classList.remove('is-open');
+          feedbackModal.setAttribute('aria-hidden', 'true');
+          document.body.style.overflow = '';
+        }
+
+        if (feedbackIframe && feedbackLoading) {
+          feedbackIframe.addEventListener('load', function () {
+            if (feedbackIframe.getAttribute('src')) {
+              feedbackLoading.style.display = 'none';
+            }
+          });
+        }
+
+        var feedbackTriggers = document.querySelectorAll('[data-open-feedback]');
+        feedbackTriggers.forEach(function (el) {
+          el.addEventListener('click', function (e) {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+            e.preventDefault();
+            openFeedbackModal();
+          });
+        });
+
+        if (feedbackModalClose) {
+          feedbackModalClose.addEventListener('click', closeFeedbackModal);
+        }
+        if (feedbackModal) {
+          feedbackModal.addEventListener('click', function (e) {
+            if (e.target === feedbackModal) closeFeedbackModal();
+          });
+        }
+        if (feedbackModalCard) {
+          feedbackModalCard.addEventListener('click', function (e) {
+            e.stopPropagation();
+          });
+        }
+        window.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && feedbackModal && feedbackModal.classList.contains('is-open')) {
+            closeFeedbackModal();
+          }
         });
       })();
     </script>
