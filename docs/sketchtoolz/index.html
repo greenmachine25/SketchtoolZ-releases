@@ -2640,11 +2640,11 @@
                 <div style="display:flex; align-items:center; gap:16px;">
                   <div style="position:relative; width:84px; height:84px; display:flex; align-items:center; justify-content:center;">
                     <svg width="84" height="84" viewBox="0 0 100 100" style="filter:drop-shadow(0 6px 14px rgba(0,0,0,0.22));">
-                      <circle cx="50" cy="50" r="38.5" fill="none" stroke="#181d26" stroke-width="17" opacity="0.68"></circle>
+                      <circle cx="50" cy="50" r="38.5" fill="none" stroke="#2a292e" stroke-width="17" opacity="0.88"></circle>
                       <circle cx="50" cy="50" r="47" fill="none" stroke="var(--accent)" stroke-width="1.8" opacity="0.85"></circle>
-                      <circle cx="50" cy="50" r="30" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1.2"></circle>
+                      <circle cx="50" cy="50" r="30" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.2"></circle>
                       <circle cx="80" cy="27" r="4.5" fill="var(--accent)" stroke="#ffffff" stroke-width="1.4"></circle>
-                      <circle cx="50" cy="50" r="22" fill="#181d26" opacity="0.72" stroke="rgba(255,255,255,0.28)" stroke-width="1.4"></circle>
+                      <circle cx="50" cy="50" r="22" fill="#333238" opacity="0.92" stroke="rgba(255,255,255,0.2)" stroke-width="1.4"></circle>
                     </svg>
                   </div>
                   <div style="display:flex; flex-direction:column; gap:6px; align-items:flex-start;">
@@ -2763,6 +2763,90 @@
                 <p>RGB Tone Curves, Color Balance, blurs, glow, halftone, and 1-click Apply to All Frames.</p>
               </div>
             </article>
+
+            <!-- 7. Per-Document Notes & Reference Board -->
+            <article class="feature-card" data-reveal>
+              <div class="feature-graphic" aria-hidden="true">
+                <div style="width:100%; max-width:240px; border-radius:10px; background:var(--ui-card); border:1px solid var(--ui-border); padding:9px; display:flex; flex-direction:column; gap:7px;">
+                  <!-- Document Swatches mini strip -->
+                  <div style="display:grid; grid-template-columns:repeat(6,1fr); gap:4px;">
+                    <span style="height:10px; border-radius:3px; background:#0d9488;"></span>
+                    <span style="height:10px; border-radius:3px; background:#f43f5e;"></span>
+                    <span style="height:10px; border-radius:3px; background:#f59e0b;"></span>
+                    <span style="height:10px; border-radius:3px; background:#6366f1;"></span>
+                    <span style="height:10px; border-radius:3px; background:#e2e8f0;"></span>
+                    <span style="height:10px; border-radius:3px; background:#e2e8f0;"></span>
+                  </div>
+                  <!-- File tabs -->
+                  <div style="display:flex; gap:4px; font-size:9px; font-weight:700;">
+                    <span style="padding:2px 8px; border-radius:5px 5px 0 0; background:var(--accent-pill); color:var(--accent);">References</span>
+                    <span style="padding:2px 8px; border-radius:5px 5px 0 0; color:var(--text-muted);">Text Notes</span>
+                  </div>
+                  <!-- Reference image card with overlay bar -->
+                  <div style="height:54px; border-radius:7px; background:linear-gradient(135deg, rgba(13,148,136,0.22), rgba(56,189,248,0.18)); position:relative; overflow:hidden; display:flex; align-items:flex-end;">
+                    <div style="width:100%; padding:4px 7px; background:rgba(15,20,26,0.68); display:flex; align-items:center; justify-content:space-between; font-size:8.5px; color:#ffffff; font-weight:600;">
+                      <span>Alt+Zoom</span>
+                      <span>Flip · Gray · Draw-Over</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="feature-card-copy">
+                <h3>Notes &amp; Reference Board</h3>
+                <p>Dockable or floating reference viewer with Alt+zoom, Draw-Over tracing, drag-to-canvas, rich text notes, and saved per-file swatches.</p>
+              </div>
+            </article>
+
+            <!-- 8. Zoomed 11x11 Color Picker & Swatches -->
+            <article class="feature-card" data-reveal data-delay="1">
+              <div class="feature-graphic" aria-hidden="true">
+                <div style="display:flex; align-items:center; gap:14px;">
+                  <div style="width:82px; height:82px; border-radius:50%; padding:5px; background:conic-gradient(#0d9488 0deg 180deg, #f43f5e 180deg 360deg); box-shadow:0 6px 16px rgba(0,0,0,0.18); flex-shrink:0;">
+                    <div style="width:100%; height:100%; border-radius:50%; overflow:hidden; display:grid; grid-template-columns:repeat(5,1fr); grid-template-rows:repeat(5,1fr); background:#1e293b;">
+                      <span style="background:#0f766e;"></span><span style="background:#14b8a6;"></span><span style="background:#2dd4bf;"></span><span style="background:#5eead4;"></span><span style="background:#99f6e4;"></span>
+                      <span style="background:#115e59;"></span><span style="background:#0d9488;"></span><span style="background:#14b8a6;"></span><span style="background:#2dd4bf;"></span><span style="background:#5eead4;"></span>
+                      <span style="background:#134e4a;"></span><span style="background:#0f766e;"></span><span style="background:#0d9488; box-shadow:inset 0 0 0 1.5px #ffffff;"></span><span style="background:#14b8a6;"></span><span style="background:#2dd4bf;"></span>
+                      <span style="background:#1e3a5f;"></span><span style="background:#0e7490;"></span><span style="background:#0891b2;"></span><span style="background:#06b6d4;"></span><span style="background:#22d3ee;"></span>
+                      <span style="background:#172554;"></span><span style="background:#155e75;"></span><span style="background:#0e7490;"></span><span style="background:#0891b2;"></span><span style="background:#06b6d4;"></span>
+                    </div>
+                  </div>
+                  <div style="display:flex; flex-direction:column; gap:6px; align-items:flex-start;">
+                    <span class="fg-pill accent">#0D9488</span>
+                    <span class="fg-pill">11x11 Loupe</span>
+                    <span class="fg-pill">Auto-Swatch</span>
+                  </div>
+                </div>
+              </div>
+              <div class="feature-card-copy">
+                <h3>Zoomed Color Picker &amp; Palettes</h3>
+                <p>Magnified 11x11 pixel Eyedropper Loupe on both canvas and references, auto-adding picked colors to your Document Swatches.</p>
+              </div>
+            </article>
+
+            <!-- 9. Smart Object Snapping & Shaped Tip Cursors -->
+            <article class="feature-card" data-reveal data-delay="2">
+              <div class="feature-graphic" aria-hidden="true">
+                <svg width="214" height="114" viewBox="0 0 214 114" fill="none">
+                  <!-- Canvas center vertical teal snap line -->
+                  <line x1="107" y1="6" x2="107" y2="108" stroke="#14b8a6" stroke-width="1.5"></line>
+                  <!-- Rose object-to-object top alignment guide -->
+                  <line x1="24" y1="30" x2="190" y2="30" stroke="#f43f5e" stroke-width="1.35" stroke-dasharray="4 3"></line>
+                  <!-- Nearby reference object box -->
+                  <rect x="30" y="30" width="44" height="44" rx="6" fill="var(--ui-card)" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.2"></rect>
+                  <!-- Moving object snapped to canvas center + top edge of sibling -->
+                  <rect x="85" y="30" width="44" height="54" rx="6" fill="var(--accent-pill)" stroke="#0d9488" stroke-width="1.8"></rect>
+                  <!-- Center diamond snap marker -->
+                  <rect x="104" y="54" width="6" height="6" transform="rotate(45 107 57)" fill="#14b8a6" stroke="#ffffff" stroke-width="1"></rect>
+                  <!-- Shaped tip cursor outline preview on the right -->
+                  <path d="M 164 62 C 170 48, 184 50, 186 64 C 188 78, 174 86, 164 76 C 158 70, 160 66, 164 62 Z" fill="none" stroke="#0d9488" stroke-width="1.75"></path>
+                  <circle cx="174" cy="66" r="2" fill="#0d9488"></circle>
+                </svg>
+              </div>
+              <div class="feature-card-copy">
+                <h3>Object Smart Snap &amp; Tip Cursors</h3>
+                <p>Center and edge snapping guides in Move and Transform, shaped pen tip cursors, and smooth in-path custom tapers.</p>
+              </div>
+            </article>
           </div>
 
           <!-- Dedicated All-Features Rounded Rectangle Wall -->
@@ -2772,6 +2856,14 @@
               <p>Every core studio tool ready out of the box.</p>
             </div>
             <div class="feature-pills-grid">
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Per-Document Notes &amp; Refs</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Floating Draw-Over Tracing</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Document Color Swatches</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>11x11 Eyedropper Loupe</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Object Smart Snapping</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Shaped Brush Tip Cursors</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>In-Path Start / End Taper</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Deleted Tool Row Memory</span></div>
               <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Animation Timeline</span></div>
               <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Pink &amp; Cyan Onion Skin</span></div>
               <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Canvas Hot Dial</span></div>
@@ -2831,6 +2923,14 @@
               <ul class="workflow-list">
                 <li>
                   <span class="workflow-bullet">✓</span>
+                  <span><strong>Dockable &amp; floating Notes + References (Shift+N):</strong> Keep reference images, rich text notes, and custom 12-color Document Swatches saved inside each .sktz file. Dock on the side, resize under Layers, or hover in semi-transparent Draw-Over mode, Alt+zoom references, drag images straight onto canvas, and sample colors with the zoomed 11x11 loupe right into blank swatches.</span>
+                </li>
+                <li>
+                  <span class="workflow-bullet">✓</span>
+                  <span><strong>Object Smart Snapping &amp; shaped tip cursors:</strong> Snap layers to canvas center/edges and nearby images with live alignment guides in Move and Transform (hold Alt to bypass), see exact brush tip silhouettes under your pen, and draw smooth in-path Start/End tapers.</span>
+                </li>
+                <li>
+                  <span class="workflow-bullet">✓</span>
                   <span><strong>On-canvas Hot Dial:</strong> Turn the clean translucent lower-right donut clockwise or counter-clockwise to scale brushes or adjust selection dilation, tap the center to press Enter, and customize size, opacity, placement, and actions in Settings.</span>
                 </li>
                 <li>
@@ -2864,14 +2964,14 @@
                 <button type="button" class="keycap" data-info="Hard Eraser (E): Hold to erase and spring back, with optional 'Use negative of current pen' mimic mode."><span class="k-key">E</span><span class="k-label">Eraser</span></button>
                 <button type="button" class="keycap" data-info="Soft Eraser (R): Gentle feathered erasing for subtle lighting transitions."><span class="k-key">R</span><span class="k-label">Soft Era</span></button>
 
-                <button type="button" class="keycap" data-info="Lasso Selection (A): Freehand selection with zoomed pixel snapping, Erode, Dilate, and Invert (I)."><span class="k-key">A</span><span class="k-label">Lasso</span></button>
+                <button type="button" class="keycap" data-info="Lasso Selection (A): Freehand selection with zoomed pixel snapping, Erode, Dilate, and Invert (B)."><span class="k-key">A</span><span class="k-label">Lasso</span></button>
                 <button type="button" class="keycap active" data-info="S. Pencil (S): Grainy vertical-rectangle sketching pencil built for loose, tactile linework."><span class="k-key">S</span><span class="k-label">S. Pencil</span></button>
                 <button type="button" class="keycap" data-info="Airbrush (D): Smooth soft-feathered airbrush for gradients, blush, and atmospheric shading."><span class="k-key">D</span><span class="k-label">Airbrush</span></button>
                 <button type="button" class="keycap" data-info="Ink Pen (F): Smooth, clean linework pen tuned for responsive stabilization."><span class="k-key">F</span><span class="k-label">Ink Pen</span></button>
 
                 <button type="button" class="keycap" data-info="Paint Bucket (Z): Flood Fill or Fill All with tolerance; switches to crisp non-AA Pixel Bucket in Pixel Art mode."><span class="k-key">Z</span><span class="k-label">Bucket</span></button>
                 <button type="button" class="keycap muted" data-info="Custom Slot (X): Open slot ready for your custom brushes (Shift+X swaps colors)."><span class="k-key">X</span><span class="k-label">+ Add</span></button>
-                <button type="button" class="keycap" data-info="Move Tool (C): Move a single layer, multi-selected layers, a folder, or a selection."><span class="k-key">C</span><span class="k-label">Move</span></button>
+                <button type="button" class="keycap" data-info="Move Tool (C): Move a single layer, multi-selected layers, a folder, or a selection with Object Smart Snapping guides."><span class="k-key">C</span><span class="k-label">Move</span></button>
                 <button type="button" class="keycap muted" data-info="Custom Slot (V): Open slot ready for your favorite brush or scatter tool."><span class="k-key">V</span><span class="k-label">+ Add</span></button>
               </div>
               <div class="keypad-detail" id="keypadDetail">

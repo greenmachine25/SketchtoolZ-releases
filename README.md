@@ -54,6 +54,13 @@ Grab the latest installers and packages from the **[Releases](https://github.com
 ## Features
 
 - **Fast on Huge Canvases**: Draw on canvases up to `100,000 x 100,000 px` while only using memory where you actually paint, keeping large 4K and 8K pieces quick and smooth at every zoom and rotation angle.
+- **Per-Document Notes, Reference Viewer & Custom Document Swatches (`Shift+N`)**:
+  - Store reference images, bold-formatted text notes, and custom 12-color **Document Swatches** right inside each `.sktz` file.
+  - Dock as a full vertical side panel, resize directly under Layers, or pop out into a **Floating / Hovering** window with saved screen position and semi-transparent **Draw-Over** click-through tracing mode.
+  - **Alt+Drag / Alt+Wheel** targeted zoom and drag-pan on reference images (saved per file), flip/grayscale toggles, drag-and-drop reference images straight onto the canvas (into a new layer ready to Transform), and sample colors with the magnified **11x11 Eyedropper Loupe** that automatically fills blank Document Swatches.
+- **Object-Based Smart Snapping & Shaped Brush Tip Cursors**:
+  - Move (`C`) and Transform (`Ctrl+T`) snap cleanly to canvas centers/edges and nearby visible layer centers and sides with crisp live alignment guide lines (hold `Alt` while moving to bypass).
+  - Real-time brush cursor outlines match the exact silhouette of built-in and custom brush tips, and custom Start/End tapers smoothly taper strictly along your drawn curve with zero overshoot.
 - **Customizable Brushes, Dual Textures & `.sktz-pen` Sharing**:
   - 48 built-in brushes (including **S. Pencil** on `S`, **Airbrush** on `D`, **Fluffy Cloud**, and smooth/textured inking pens like **Rough G-Pen**, **Fude Brush Pen**, **Dry Ink Brush**, **Chalk Inker**, and **Wedge Ink Pen**), 35 tip shapes (including `D. Pencil`, `Chalk`, `Rounded Triangle`, and `Cloud Billow`), and 22 crisp 512x512 seamless surface textures (16 procedural + 6 CC0 scanned surfaces) with **2-Texture Combine** (6 blend modes), Dual Brush tips, and Color Dynamics.
   - **Curved Pressure Splines**, a **Dual-Handle Start/End Taper** slider, scroll-safe pen sliders, custom `.png`/`.bmp` tip and texture uploads (with auto-invert detection), **Edit Brush** in the full Pen Editor, and portable **`.sktz-pen`** export/import (embedding custom tips and textures automatically).
@@ -79,8 +86,8 @@ Grab the latest installers and packages from the **[Releases](https://github.com
   - Nested layer folders (`Ctrl+G` group, `Ctrl+Shift+G` ungroup, flatten, drag-and-drop) and `Ctrl`/`Shift` multi-select layers.
   - 15 W3C blend modes (including `Hue`, `Saturation`, `Color` grayscale, and `Luminosity`) with live hover preview, plus inline per-layer Clipping and Alpha Lock icons.
 - **Selections, Gradients & Transforms**:
-  - **Lasso (`A`)**, **Rectangle Select**, **Magic Wand (`Q`)**, and **Mask Pen (`M`)** with Tolerance, All Layers, `Shift` Add / `Alt` Subtract, Erode/Dilate, Select All (`Ctrl+A`), and Invert (`I`).
-  - **Paint Bucket (`Z`)**, **Linear & Radial Gradients (`G`)**, **Move (`C`)**, **Free Transform (`Ctrl+T`)**, **Perspective**, **Mesh**, and **Liquify Warp**.
+  - **Lasso (`A`)**, **Rectangle Select**, **Magic Wand (`Q`)**, and **Mask Pen (`M`)** with Tolerance, All Layers, `Shift` Add / `Alt` Subtract, Erode/Dilate, Select All (`Ctrl+A`), and Invert (`B`).
+  - **Paint Bucket (`Z`)**, **Linear & Radial Gradients (`G`)**, **Move (`C`)** with Object Smart Snapping, **Free Transform (`Ctrl+T`)**, **Perspective**, **Mesh**, and **Liquify Warp**.
 - **Drawing Tablets, Touch & Desktop Android**:
   - Works smoothly with Wacom, Huion, XP-Pen, Windows Ink, Linux tablets, and Android laptop/tablet S-Pen and USI styluses with pressure, tilt, twist, palm rejection, right-edge Pan (`↔`/`↕`) & Zoom drag handles, and Auto/GPU/CPU performance modes.
 - **Unified File Formats, Smart Startup & Offline Privacy**:
@@ -100,7 +107,8 @@ All 16 slots in the `1234 / QWER / ASDF / ZXCV` keypad support **spring-loaded s
 | `Q` `W` `E` `R` | Magic Wand, Wet Blender, Hard Eraser, Soft Eraser |
 | `A` `S` `D` `F` | Lasso Selection, S. Pencil, Airbrush, Ink Pen |
 | `Z` `C` `G` | Paint Bucket (Px Fill in Pixel Art), Move Layer/Selection, Gradient |
-| `M` / `I` | Mask Pen / Invert Active Selection |
+| `M` / `B` | Mask Pen / Invert Active Selection |
+| `Shift+N` | Toggle Notes & Reference Panel |
 | `Space` (hold) | Hand Pan |
 | `Alt` + Drag | Targeted Scrubby Zoom (Up = In, Down = Out) |
 | `Shift` / `Alt` (in Lasso or Wand) | Add (`+`) / Subtract (`-`) Selection |
