@@ -3389,7 +3389,22 @@
           feedbackModal.classList.remove('is-open');
           feedbackModal.setAttribute('aria-hidden', 'true');
           document.body.style.overflow = '';
+          if (window.location.hash && window.location.hash.toLowerCase() === '#feedback' && window.history && window.history.replaceState) {
+            window.history.replaceState(null, '', window.location.pathname + window.location.search);
+          }
         }
+
+        function checkFeedbackDeepLink() {
+          var hash = (window.location.hash || '').toLowerCase();
+          var params = new URLSearchParams(window.location.search || '');
+          var q = (params.get('feedback') || '').toLowerCase();
+          if (hash === '#feedback' || q === '1' || q === 'true') {
+            openFeedbackModal();
+          }
+        }
+
+        checkFeedbackDeepLink();
+        window.addEventListener('hashchange', checkFeedbackDeepLink);
 
         if (feedbackIframe && feedbackLoading) {
           feedbackIframe.addEventListener('load', function () {
