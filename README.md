@@ -59,7 +59,7 @@ Grab the latest installers and packages from the **[Releases](https://github.com
   - Dock as a full vertical side panel, resize directly under Layers, or pop out into a **Floating / Hovering** window with saved screen position and semi-transparent **Draw-Over** click-through tracing mode.
   - **Alt+Drag / Alt+Wheel** targeted zoom and drag-pan on reference images (saved per file), flip/grayscale toggles, drag-and-drop reference images straight onto the canvas (into a new layer ready to Transform), and sample colors with the magnified **11x11 Eyedropper Loupe** that automatically fills blank Document Swatches.
 - **Object-Based Smart Snapping & Shaped Brush Tip Cursors**:
-  - Move (`C`) and Transform (`Ctrl+T`) snap cleanly to canvas centers/edges and nearby visible layer centers and sides with crisp live alignment guide lines (hold `Alt` while moving to bypass).
+  - Move (`C`) and Transform (`T`) snap cleanly to canvas centers/edges and nearby visible layer centers and sides with crisp live alignment guide lines (hold `Alt` while moving to bypass).
   - Real-time brush cursor outlines match the exact silhouette of built-in and custom brush tips, and custom Start/End tapers smoothly taper strictly along your drawn curve with zero overshoot.
 - **Customizable Brushes, Dual Textures & `.sktz-pen` Sharing**:
   - 48 built-in brushes (including **S. Pencil** on `S`, **Airbrush** on `D`, **Fluffy Cloud**, and smooth/textured inking pens like **Rough G-Pen**, **Fude Brush Pen**, **Dry Ink Brush**, **Chalk Inker**, and **Wedge Ink Pen**), 35 tip shapes (including `D. Pencil`, `Chalk`, `Rounded Triangle`, and `Cloud Billow`), and 22 crisp 512x512 seamless surface textures (16 procedural + 6 CC0 scanned surfaces) with **2-Texture Combine** (6 blend modes), Dual Brush tips, and Color Dynamics.
@@ -87,7 +87,7 @@ Grab the latest installers and packages from the **[Releases](https://github.com
   - 15 W3C blend modes (including `Hue`, `Saturation`, `Color` grayscale, and `Luminosity`) with live hover preview, plus inline per-layer Clipping and Alpha Lock icons.
 - **Selections, Gradients & Transforms**:
   - **Lasso (`A`)**, **Rectangle Select**, **Magic Wand (`Q`)**, and **Mask Pen (`M`)** with Tolerance, All Layers, `Shift` Add / `Alt` Subtract, Erode/Dilate, Select All (`Ctrl+A`), and Invert (`B`).
-  - **Paint Bucket (`Z`)**, **Linear & Radial Gradients (`G`)**, **Move (`C`)** with Object Smart Snapping, **Free Transform (`Ctrl+T`)**, **Perspective**, **Mesh**, and **Liquify Warp**.
+  - **Paint Bucket (`Z`)**, **Linear & Radial Gradients (`G`)**, **Move (`C`)** with Object Smart Snapping, **Free Transform (`T`)**, **Perspective**, **Mesh**, and **Liquify Warp**.
 - **Drawing Tablets, Touch & Desktop Android**:
   - Works smoothly with Wacom, Huion, XP-Pen, Windows Ink, Linux tablets, and Android laptop/tablet S-Pen and USI styluses with pressure, tilt, twist, palm rejection, right-edge Pan (`↔`/`↕`) & Zoom drag handles, and Auto/GPU/CPU performance modes.
 - **Unified File Formats, Smart Startup & Offline Privacy**:
@@ -116,7 +116,7 @@ Every slot in the customizable Tools keypad (defaulting to `1234 / QWER / ASDF /
 | `Ctrl+U` | Hue & Levels Adjustment |
 | `Ctrl+A` / `Ctrl+D` | Select All / Deselect |
 | `Ctrl+G` / `Ctrl+Shift+G` | Group Selected Layers into Folder / Ungroup Folder |
-| `Ctrl+T` | Free Transform / Perspective / Mesh / Liquify Warp |
+| `T` / `Y` | Free Transform (Perspective / Mesh / Liquify) / Text Tool |
 | `Ctrl+Z` / `Ctrl+Y` | Undo / Redo |
 | `Ctrl+S` | Save `.sktz` Project |
 | `H` / `Shift+X` | Flip Canvas Horizontally / Swap Foreground & Background |
