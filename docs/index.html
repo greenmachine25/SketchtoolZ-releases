@@ -19,7 +19,7 @@
     <title>TealSYS Labs</title>
     <meta
       name="description"
-      content="TealSYS Labs - Independent creative software studio. Makers of SketchtoolZ."
+      content="TealSYS Labs - Independent creative and productivity software studio. Makers of SketchtoolZ and exTools."
     />
     <link rel="icon" type="image/svg+xml" href="./assets/app-icon.svg" />
     <link rel="icon" type="image/png" href="./assets/app-icon.png" />
@@ -183,6 +183,12 @@
         margin: 0 0 14px 4px;
       }
 
+      .product-list {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
       .product-card {
         display: flex;
         align-items: center;
@@ -216,6 +222,14 @@
         height: 100%;
         object-fit: cover;
         display: block;
+      }
+
+      .product-icon-utility {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--accent-grad);
+        color: #ffffff;
       }
 
       .product-body {
@@ -389,7 +403,13 @@
       }
 
       @media (max-width: 640px) {
-        .product-card {
+        .product-list {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .product-card {
           flex-direction: column;
           align-items: flex-start;
           gap: 14px;
@@ -420,32 +440,64 @@
         </h1>
       </div>
       <p class="hero-sub">
-        Focused, lightweight, offline-first creative software built for digital artists.
+        Focused, lightweight, offline-first creative and productivity software.
       </p>
 
       <section class="software-section" aria-label="Software">
         <h2 class="section-kicker">Our Software</h2>
-        <a href="./sketchtoolz/" class="product-card">
-          <div class="product-icon-wrap">
-            <img src="./assets/app-icon.png" alt="SketchtoolZ" class="product-icon" />
-          </div>
-          <div class="product-body">
-            <div class="product-head">
-              <span class="product-name">SketchtoolZ</span>
-              <span class="product-badge">Beta</span>
+        <div class="product-list">
+          <a href="./sketchtoolz/" class="product-card">
+            <div class="product-icon-wrap">
+              <img src="./assets/app-icon.png" alt="SketchtoolZ" class="product-icon" />
             </div>
-            <p class="product-desc">
-              Lightweight digital illustration, frame-by-frame animation, and pixel art studio for Windows, Linux, and Android.
-            </p>
-          </div>
-          <span class="product-cta">
-            Explore
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h14"></path>
-              <path d="m12 5 7 7-7 7"></path>
-            </svg>
-          </span>
-        </a>
+            <div class="product-body">
+              <div class="product-head">
+                <span class="product-name">SketchtoolZ</span>
+                <span class="product-badge">Beta</span>
+              </div>
+              <p class="product-desc">
+                Lightweight digital illustration, frame-by-frame animation, and pixel art studio for Windows, Linux, and Android.
+              </p>
+            </div>
+            <span class="product-cta">
+              Explore
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </span>
+          </a>
+
+          <a
+            href="https://chromewebstore.google.com/detail/extools/bfbeolmimnllnakbnfeebjgfepemgdnn"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="product-card"
+          >
+            <div class="product-icon-wrap product-icon-utility" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2.5"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </div>
+            <div class="product-body">
+              <div class="product-head">
+                <span class="product-name">exTools</span>
+                <span class="product-badge">Chrome Extension</span>
+              </div>
+              <p class="product-desc">
+                Fast, local productivity utility for effortless copy-paste, PNG conversion, draggable image stacks, and video-to-GIF workflows built for presentations and more.
+              </p>
+            </div>
+            <span class="product-cta">
+              Chrome Store
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7"></path>
+                <path d="M8 7h9v9"></path>
+              </svg>
+            </span>
+          </a>
+        </div>
         <div class="devblog-link-row">
           <a href="./devblog/" class="devblog-link">
             <span>Devblog</span>
@@ -466,6 +518,7 @@
         </div>
         <div class="footer-links">
           <a href="./sketchtoolz/">SketchtoolZ</a>
+          <a href="https://chromewebstore.google.com/detail/extools/bfbeolmimnllnakbnfeebjgfepemgdnn" target="_blank" rel="noopener noreferrer">exTools</a>
           <a href="./devblog/">Devblog</a>
           <a href="https://github.com/greenmachine25/SketchtoolZ-releases/releases" target="_blank" rel="noopener noreferrer">Releases</a>
           <a href="mailto:tealsyslabs@gmail.com">Contact</a>
