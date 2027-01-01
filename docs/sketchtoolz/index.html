@@ -1614,6 +1614,131 @@
         line-height: 1.45;
       }
 
+      /* Dedicated Pixel Art & Sprite Animation Module */
+      .pixel-module-panel {
+        background: var(--surface);
+        border-radius: var(--radius-lg);
+        padding: 52px 34px 44px;
+        box-shadow: var(--shadow-md);
+        border: 1px solid var(--ui-border);
+      }
+
+      .pixel-module-panel .section-head {
+        margin-bottom: 40px;
+      }
+
+      .pixel-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .pixel-card {
+        background: var(--bg-soft);
+        border-radius: var(--radius-md);
+        padding: 15px 15px 19px;
+        border: 1px solid var(--ui-border);
+        display: flex;
+        flex-direction: column;
+        gap: 13px;
+        transition: transform 0.35s var(--ease-out), background 0.25s ease, box-shadow 0.35s ease;
+      }
+
+      .pixel-card:hover {
+        transform: translateY(-4px);
+        background: var(--surface-hover);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .pixel-card h3 {
+        font-size: 16px;
+        font-weight: 750;
+        margin-bottom: 5px;
+        letter-spacing: -0.015em;
+      }
+
+      .pixel-card p {
+        font-size: 13.5px;
+        color: var(--text-soft);
+        line-height: 1.5;
+      }
+
+      .px-shift-track {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        padding: 6px;
+        border-radius: 10px;
+        background: var(--ui-card);
+        border: 1px solid var(--ui-border);
+      }
+
+      .px-shift-cell {
+        width: 30px;
+        height: 28px;
+        border-radius: 6px;
+        background: var(--ui-card-soft);
+        border: 1.5px solid var(--ui-border);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 10.5px;
+        font-weight: 700;
+        color: var(--text-soft);
+        flex-shrink: 0;
+      }
+
+      .px-shift-cell.active {
+        background: var(--accent-grad);
+        border-color: transparent;
+        color: #ffffff;
+        box-shadow: 0 4px 10px rgba(13, 148, 136, 0.3);
+      }
+
+      .px-shift-cell.wrap {
+        border-style: dashed;
+        border-color: var(--accent);
+        color: var(--accent);
+        background: var(--accent-pill);
+      }
+
+      .px-sheet-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 26px);
+        grid-template-rows: repeat(2, 26px);
+        gap: 4px;
+        padding: 5px;
+        border-radius: 9px;
+        background: var(--ui-card);
+        border: 1px solid var(--ui-border);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+      }
+
+      .px-sheet-cell {
+        border-radius: 5px;
+        background: var(--ui-card-soft);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .px-sheet-cell span {
+        width: 8px;
+        height: 8px;
+        border-radius: 2px;
+        background: var(--accent);
+        opacity: 0.45;
+      }
+
+      .px-sheet-cell.active {
+        background: var(--accent-pill);
+        border: 1px solid var(--accent);
+      }
+
+      .px-sheet-cell.active span {
+        opacity: 1;
+      }
+
       /* Download Section */
       .download-panel {
         background: var(--surface);
@@ -1985,7 +2110,8 @@
       }
 
       @media (max-width: 900px) {
-        .feature-grid {
+        .feature-grid,
+        .pixel-grid {
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
         .feature-pills-grid {
@@ -2013,7 +2139,8 @@
         .brand-wordmark {
           height: 16px;
         }
-        .feature-grid {
+        .feature-grid,
+        .pixel-grid {
           grid-template-columns: 1fr;
         }
         .feature-pills-grid {
@@ -2025,8 +2152,9 @@
         section {
           padding: 58px 0;
         }
-        .download-panel {
-          padding: 34px 22px;
+        .download-panel,
+        .pixel-module-panel {
+          padding: 34px 18px;
         }
         .showcase-frame {
           border-radius: 14px;
@@ -2053,6 +2181,7 @@
         <div class="nav-links">
           <a href="../">Home</a>
           <a href="#features">Features</a>
+          <a href="#pixel-art">Pixel Art</a>
           <a href="#download">Download</a>
           <a href="../devblog/">Devblog</a>
           <a href="https://github.com/greenmachine25/SketchtoolZ-releases/releases" target="_blank" rel="noopener noreferrer">Releases</a>
@@ -2778,7 +2907,7 @@
               </div>
               <div class="feature-card-copy">
                 <h3>Custom Brushes, Tips &amp; Textures</h3>
-                <p>48 built-in brushes plus a Custom Brush Editor. Import your own PNG/BMP tip shapes and textures, combine dual tips and textures, shape pressure curves, and share .sktz-pen files.</p>
+                <p>50+ built-in brushes on a multi-core engine plus a Custom Brush Editor. Import PNG/BMP tips and textures, combine dual tips, tune pressure curves, and share .sktz-pen files.</p>
               </div>
             </article>
 
@@ -2830,53 +2959,57 @@
               </div>
             </article>
 
-            <!-- 4. Animation Timeline & Onion Skin -->
+            <!-- 4. Layer Folders, Swipe Gestures & Quick Value Check -->
             <article class="feature-card" data-reveal="left">
               <div class="feature-graphic" aria-hidden="true">
-                <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
-                  <div class="fg-onion-stage">
-                    <div class="fg-onion-frame prev"></div>
-                    <div class="fg-onion-frame curr"></div>
-                    <div class="fg-onion-frame next"></div>
+                <div style="width:100%; max-width:236px; display:flex; flex-direction:column; gap:6px;">
+                  <!-- Swiping row with teal fade + white clip arrow -->
+                  <div style="height:30px; border-radius:8px; background:linear-gradient(90deg, #0d9488 0%, rgba(13,148,136,0.72) 55%, var(--ui-card) 100%); border:1px solid rgba(13,148,136,0.45); padding:0 10px; display:flex; align-items:center; justify-content:space-between;">
+                    <span style="display:inline-flex; align-items:center; gap:5px; color:#ffffff; font-size:10.5px; font-weight:700;">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M19 15l-6 6-1.42-1.42L15.17 16H4V4h2v10h9.17l-3.59-3.58L13 9l6 6z"></path></svg>
+                      Clip
+                    </span>
+                    <span class="ui-skel-bar" style="width:52px; opacity:0.4;"></span>
                   </div>
-                  <div style="display:flex; gap:6px;">
-                    <span class="fg-pill accent">▶ 12 fps</span>
-                    <span class="fg-pill">GIF</span>
-                    <span class="fg-pill">Sheet</span>
+                  <!-- Nested folder row -->
+                  <div style="height:28px; border-radius:8px; background:var(--ui-card); border:1px solid var(--ui-border); padding:0 9px; display:flex; align-items:center; gap:7px;">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                    <span class="ui-skel-bar strong" style="width:62px;"></span>
+                    <span class="fg-pill accent" style="margin-left:auto; padding:1px 7px; font-size:9px;">Folder FX</span>
+                  </div>
+                  <div style="display:flex; gap:6px; justify-content:center; margin-top:2px;">
+                    <span class="fg-pill">Swipe Clip / Group</span>
+                    <span class="fg-pill">Value Check</span>
                   </div>
                 </div>
               </div>
               <div class="feature-card-copy">
-                <h3>Animation &amp; Onion Skin</h3>
-                <p>Shared-layer timeline with pink/cyan Onion Skin, Spacebar scrubbing, multi-frame duplicate, GIF import, and Spritesheet or .zip export.</p>
+                <h3>Folders, Swipes &amp; Value Check</h3>
+                <p>Swipe layers right to clip or left to group, run Effects on entire Layer Folders via merged copy, and toggle instant grayscale Quick Value Check (Alt+G).</p>
               </div>
             </article>
 
-            <!-- 5. Seamless Tile Mode & Pixel Art -->
+            <!-- 5. Stylize, Retro & Lens Effects -->
             <article class="feature-card" data-reveal="zoom" data-delay="1">
               <div class="feature-graphic" aria-hidden="true">
-                <div style="display:flex; align-items:center; gap:14px;">
-                  <div class="fg-tile-3x3">
-                    <div class="fg-tile-cell"></div>
-                    <div class="fg-tile-cell"></div>
-                    <div class="fg-tile-cell"></div>
-                    <div class="fg-tile-cell"></div>
-                    <div class="fg-tile-cell center"></div>
-                    <div class="fg-tile-cell"></div>
-                    <div class="fg-tile-cell"></div>
-                    <div class="fg-tile-cell"></div>
-                    <div class="fg-tile-cell"></div>
+                <div style="width:100%; max-width:236px; display:flex; flex-direction:column; gap:8px;">
+                  <div style="height:74px; border-radius:10px; background:var(--ui-card); border:1px solid var(--ui-border); position:relative; overflow:hidden; display:flex; flex-direction:column; justify-content:center; gap:6px; padding:10px 14px;">
+                    <!-- Minimal CSS glitch slice & scanline bars -->
+                    <span style="height:7px; width:78%; border-radius:4px; background:linear-gradient(90deg, rgba(244,63,94,0.6), #0d9488 42%, rgba(6,182,212,0.75)); transform:translateX(10px);"></span>
+                    <span style="height:10px; width:86%; border-radius:4px; background:var(--accent-grad); opacity:0.9; transform:translateX(-6px);"></span>
+                    <span style="height:6px; width:68%; border-radius:4px; background:linear-gradient(90deg, #06b6d4, rgba(13,148,136,0.5), rgba(244,63,94,0.55)); transform:translateX(16px);"></span>
+                    <div style="position:absolute; inset:0; background:repeating-linear-gradient(0deg, transparent, transparent 4px, rgba(0,0,0,0.06) 4px, rgba(0,0,0,0.06) 5px); pointer-events:none;"></div>
                   </div>
-                  <div style="display:flex; flex-direction:column; gap:6px; align-items:flex-start;">
-                    <span class="fg-pill accent">3x3 Live Wrap</span>
-                    <span class="fg-pill">1px Perfect</span>
-                    <span class="fg-pill">No-AA Fill</span>
+                  <div style="display:flex; gap:6px; justify-content:center;">
+                    <span class="fg-pill accent">Glitch</span>
+                    <span class="fg-pill">CRT / VHS</span>
+                    <span class="fg-pill">Fisheye</span>
                   </div>
                 </div>
               </div>
               <div class="feature-card-copy">
-                <h3>Seamless Tile &amp; Pixel Art</h3>
-                <p>Live 3x3 wrap-around tiles, right-click secondary color painting, crisp pixel clipping, dithering, and Color Condenser.</p>
+                <h3>Glitch, CRT, VHS &amp; Fisheye</h3>
+                <p>Worker-accelerated stylize filters including Glitch slices, CRT scanlines, VHS tape warp, Radial Deform (Fisheye), and 20 Gradient Map presets.</p>
               </div>
             </article>
 
@@ -2900,15 +3033,15 @@
                     </svg>
                   </div>
                   <div style="display:flex; gap:6px; justify-content:center;">
-                    <span class="fg-pill accent">Bloom</span>
-                    <span class="fg-pill">Halftone</span>
+                    <span class="fg-pill accent">Off-Thread</span>
+                    <span class="fg-pill">Bloom</span>
                     <span class="fg-pill">15 Blends</span>
                   </div>
                 </div>
               </div>
               <div class="feature-card-copy">
-                <h3>Pro Effects &amp; Tone Curve</h3>
-                <p>RGB Tone Curves, Color Balance, blurs, glow, halftone, and 1-click Apply to All Frames.</p>
+                <h3>Tone Curve, Blurs &amp; Glow</h3>
+                <p>Progressive off-thread live previews for RGB Tone Curves, Color Balance, Gaussian/Motion/Radial Blur, Bloom, Halftone, and Apply to All Frames.</p>
               </div>
             </article>
 
@@ -3013,29 +3146,227 @@
             </div>
             <div class="feature-pills-grid" data-reveal-stagger>
               <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Customizable Tool Keypad</span></div>
-              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Pinnable Topbar Shortcuts</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>15 Pinnable Topbar Icons</span></div>
               <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Spring-Loaded Shortcuts</span></div>
               <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Symmetry &amp; Mirror Guides</span></div>
               <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Perspective &amp; Circle Rulers</span></div>
               <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>QuickShape Recognition</span></div>
               <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Text Tool &amp; Outlines</span></div>
               <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Layer Masks &amp; Clipping</span></div>
-              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Nested Layer Folders</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Folder Merged-Copy FX</span></div>
               <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Lasso, Wand &amp; Mask Pen</span></div>
               <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Live Selection Auto-Adjust</span></div>
               <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Selection Dilate &amp; Erode</span></div>
               <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Import &amp; Export Layered .PSD</span></div>
-              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Sprite Sheet Slicer</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>20 Gradient Map Presets</span></div>
               <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Right-Edge Pan &amp; Zoom</span></div>
               <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Scroll-Safe Pen Sliders</span></div>
               <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Merged Windows Titlebar</span></div>
               <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Signature Image Layers</span></div>
-              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Quick Value Check</span></div>
-              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Layer Swipe Gestures</span></div>
-              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Glitch, CRT &amp; VHS</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Double-Click Presets</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Layer Outline &amp; Shadow</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Chromatic Aberration</span></div>
               <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Custom Canvas Presets</span></div>
               <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Settings Backup &amp; Sync</span></div>
               <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Local Crash Recovery</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dedicated Pixel Art & Sprite Animation Module -->
+      <section id="pixel-art" style="padding-top: 24px;">
+        <div class="container">
+          <div class="pixel-module-panel">
+            <div class="section-head" data-reveal>
+              <div class="section-eyebrow">Pixel Art &amp; Animation</div>
+              <h2>Dedicated pixel &amp; sprite studio.</h2>
+              <p>
+                Built-in Pixel mode with crisp no-AA drawing, consistent animation layers, seamless tiling, palette
+                condensing, and full sprite sheet workflows.
+              </p>
+            </div>
+
+            <div class="pixel-grid">
+              <!-- 1. Seamless Tile Mode -->
+              <article class="pixel-card" data-reveal="left">
+                <div class="feature-graphic" aria-hidden="true">
+                  <div style="display:flex; align-items:center; gap:14px;">
+                    <div class="fg-tile-3x3">
+                      <div class="fg-tile-cell"></div>
+                      <div class="fg-tile-cell"></div>
+                      <div class="fg-tile-cell"></div>
+                      <div class="fg-tile-cell"></div>
+                      <div class="fg-tile-cell center"></div>
+                      <div class="fg-tile-cell"></div>
+                      <div class="fg-tile-cell"></div>
+                      <div class="fg-tile-cell"></div>
+                      <div class="fg-tile-cell"></div>
+                    </div>
+                    <div style="display:flex; flex-direction:column; gap:6px; align-items:flex-start;">
+                      <span class="fg-pill accent">Both 3x3</span>
+                      <span class="fg-pill">X Axis 3x1</span>
+                      <span class="fg-pill">Y Axis 1x3</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="feature-card-copy">
+                  <h3>Seamless Tile Mode</h3>
+                  <p>Live wrap-around painting across Both, X, or Y axes for game tilesets, repeating backgrounds, and crisp textures with zero edge seams.</p>
+                </div>
+              </article>
+
+              <!-- 2. Color Condenser & Posterize -->
+              <article class="pixel-card" data-reveal="zoom" data-delay="1">
+                <div class="feature-graphic" aria-hidden="true">
+                  <div style="width:100%; max-width:228px; display:flex; flex-direction:column; gap:10px;">
+                    <div style="padding:10px 12px; border-radius:10px; background:var(--ui-card); border:1px solid var(--ui-border); display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                      <div style="display:grid; grid-template-columns:repeat(3,14px); gap:4px;">
+                        <span style="height:14px; border-radius:4px; background:#0f766e;"></span>
+                        <span style="height:14px; border-radius:4px; background:#0d9488;"></span>
+                        <span style="height:14px; border-radius:4px; background:#14b8a6;"></span>
+                        <span style="height:14px; border-radius:4px; background:#6d28d9;"></span>
+                        <span style="height:14px; border-radius:4px; background:#7c3aed;"></span>
+                        <span style="height:14px; border-radius:4px; background:#8b5cf6;"></span>
+                      </div>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                      <div style="display:flex; flex-direction:column; gap:4px;">
+                        <span style="width:28px; height:14px; border-radius:4px; background:#0d9488;"></span>
+                        <span style="width:28px; height:14px; border-radius:4px; background:#7c3aed;"></span>
+                      </div>
+                    </div>
+                    <div style="padding:8px 10px; border-radius:10px; background:var(--ui-card); border:1px solid var(--ui-border);">
+                      <div class="ui-slider-track" style="margin-bottom:0;">
+                        <div class="ui-slider-fill" style="width:62%;"></div>
+                        <div class="ui-slider-thumb" style="left:62%;"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="feature-card-copy">
+                  <h3>Color Condenser &amp; Posterize</h3>
+                  <p>Merge similar colors into their clean average to tighten sprite palettes, or use Pixelate &amp; Posterize with Bayer dithering and Color Averager.</p>
+                </div>
+              </article>
+
+              <!-- 3. Consistent Layers & Crisp Pixel Masking -->
+              <article class="pixel-card" data-reveal="right" data-delay="2">
+                <div class="feature-graphic" aria-hidden="true">
+                  <div style="width:100%; max-width:228px; display:flex; flex-direction:column; gap:6px;">
+                    <div class="ui-layer-row active" style="margin-left:14px; padding:5px 8px;">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="var(--accent)"><path d="M19 15l-6 6-1.42-1.42L15.17 16H4V4h2v10h9.17l-3.59-3.58L13 9l6 6z"></path></svg>
+                      <div class="ui-layer-thumb" style="width:18px; height:18px;"></div>
+                      <span style="width:14px; height:14px; border-radius:3px; background:linear-gradient(135deg, #ffffff 50%, #161a1e 50%); border:1px solid var(--ui-border); flex-shrink:0;"></span>
+                      <span class="ui-skel-bar strong" style="width:46px;"></span>
+                    </div>
+                    <div class="ui-layer-row" style="padding:5px 8px;">
+                      <div class="ui-layer-thumb" style="width:18px; height:18px;"></div>
+                      <span class="ui-skel-bar strong" style="width:56px;"></span>
+                      <span class="fg-pill" style="margin-left:auto; padding:1px 6px; font-size:9px;">Shared</span>
+                    </div>
+                    <div style="display:flex; gap:6px; justify-content:center; margin-top:2px;">
+                      <span class="fg-pill accent">Hard Masks</span>
+                      <span class="fg-pill">Copy to All Frames</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="feature-card-copy">
+                  <h3>Consistent Layers &amp; Pixel Masks</h3>
+                  <p>Keep the same layer stack consistent across every frame with hard-edge clipping masks, pixel-crisp layer masks, and one-click Copy Layer to All Frames.</p>
+                </div>
+              </article>
+
+              <!-- 4. Shift Layer Frame -->
+              <article class="pixel-card" data-reveal="left">
+                <div class="feature-graphic" aria-hidden="true">
+                  <div style="display:flex; flex-direction:column; align-items:center; gap:9px;">
+                    <div style="display:flex; align-items:center; gap:6px; color:var(--accent); font-size:10px; font-weight:700;">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>
+                      <span>Wrap &amp; Shift Layer</span>
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                    </div>
+                    <div class="px-shift-track">
+                      <span class="px-shift-cell wrap">5</span>
+                      <span class="px-shift-cell active">1</span>
+                      <span class="px-shift-cell">2</span>
+                      <span class="px-shift-cell">3</span>
+                      <span class="px-shift-cell">4</span>
+                    </div>
+                    <div style="display:flex; gap:6px;">
+                      <span class="fg-pill accent">Per-Layer Offset</span>
+                      <span class="fg-pill">Loop Timing</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="feature-card-copy">
+                  <h3>Shift Layer Frame</h3>
+                  <p>Cycle any single layer's artwork left or right across frames with wrap-around to offset secondary motion and experiment with finding the best start frame.</p>
+                </div>
+              </article>
+
+              <!-- 5. Pixel Brushes, Color Replace & Shading Ink -->
+              <article class="pixel-card" data-reveal="zoom" data-delay="1">
+                <div class="feature-graphic" aria-hidden="true">
+                  <div style="width:100%; max-width:228px; display:flex; flex-direction:column; gap:8px;">
+                    <div style="padding:8px 10px; border-radius:10px; background:var(--ui-card); border:1px solid var(--ui-border); display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                      <!-- Hue-shifted shading ramp -->
+                      <div style="display:flex; gap:3px;">
+                        <span style="width:16px; height:16px; border-radius:4px; background:#1e3a5f;"></span>
+                        <span style="width:16px; height:16px; border-radius:4px; background:#0f766e;"></span>
+                        <span style="width:16px; height:16px; border-radius:4px; background:#14b8a6;"></span>
+                        <span style="width:16px; height:16px; border-radius:4px; background:#a7f3d0;"></span>
+                      </div>
+                      <!-- Color replace swap -->
+                      <div style="display:flex; align-items:center; gap:4px;">
+                        <span style="width:13px; height:13px; border-radius:4px; background:#f43f5e;"></span>
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2.5"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+                        <span style="width:13px; height:13px; border-radius:4px; background:#0d9488;"></span>
+                      </div>
+                    </div>
+                    <div style="display:flex; flex-wrap:wrap; gap:5px; justify-content:center;">
+                      <span class="fg-pill accent">1px Perfect</span>
+                      <span class="fg-pill">Shading Ink</span>
+                      <span class="fg-pill">Contour</span>
+                      <span class="fg-pill">Color Replace</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="feature-card-copy">
+                  <h3>Pixel Pens, Shading &amp; Replace</h3>
+                  <p>Pixel-Perfect 1px pen, Color Replace with tolerance, hue-shifting Shading Ink with custom ramps, Pixel Contour lasso fill, Bayer dithering, and RotSprite rotate.</p>
+                </div>
+              </article>
+
+              <!-- 6. Sprite Sheet Import, Export & Onion Skin -->
+              <article class="pixel-card" data-reveal="right" data-delay="2">
+                <div class="feature-graphic" aria-hidden="true">
+                  <div style="display:flex; flex-direction:column; align-items:center; gap:10px;">
+                    <div style="display:flex; align-items:center; gap:12px;">
+                      <div class="px-sheet-grid">
+                        <div class="px-sheet-cell"><span></span></div>
+                        <div class="px-sheet-cell active"><span></span></div>
+                        <div class="px-sheet-cell"><span></span></div>
+                        <div class="px-sheet-cell"><span></span></div>
+                      </div>
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7h12m0 0-4-4m4 4-4 4"></path><path d="M16 17H4m0 0 4 4m-4-4 4-4"></path></svg>
+                      <div style="position:relative; width:58px; height:42px;">
+                        <span style="position:absolute; left:0; top:6px; width:28px; height:28px; border-radius:7px; background:rgba(236,72,153,0.18); border:1.5px solid rgba(236,72,153,0.6);"></span>
+                        <span style="position:absolute; left:15px; top:3px; width:28px; height:28px; border-radius:7px; background:var(--accent-pill); border:1.5px solid var(--accent); z-index:2;"></span>
+                        <span style="position:absolute; left:30px; top:6px; width:28px; height:28px; border-radius:7px; background:rgba(6,182,212,0.18); border:1.5px solid rgba(6,182,212,0.6);"></span>
+                      </div>
+                    </div>
+                    <div style="display:flex; gap:6px;">
+                      <span class="fg-pill accent">Sprite Sheet</span>
+                      <span class="fg-pill">GIF</span>
+                      <span class="fg-pill">.ZIP Frames</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="feature-card-copy">
+                  <h3>Sprite Sheets &amp; Onion Skin</h3>
+                  <p>Slice sprite sheets or GIFs straight into frames on import, animate with pink/cyan Onion Skin and Spacebar playback, and export Sprite Sheets, GIFs, or PNG zips.</p>
+                </div>
+              </article>
             </div>
           </div>
         </div>
@@ -3208,6 +3539,7 @@
         <div class="footer-links">
           <a href="../">Home</a>
           <a href="#features">Features</a>
+          <a href="#pixel-art">Pixel Art</a>
           <a href="../devblog/">Devblog</a>
           <a href="https://forms.gle/yKiwBDTXkkAYqZQm7" target="_blank" rel="noopener noreferrer" data-open-feedback>Feedback</a>
           <a href="https://donate.stripe.com/5kQ7sM5zCaX2fYm7RN9sk01" target="_blank" rel="noopener noreferrer">Donate</a>
