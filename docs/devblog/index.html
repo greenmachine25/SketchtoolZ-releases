@@ -416,6 +416,32 @@
       <div class="entries">
         <article class="entry-card">
           <div class="entry-meta">
+            <time class="entry-date" datetime="2027-01-01">January 1, 2027</time>
+            <span class="entry-version">SketchtoolZ v0.1.125</span>
+          </div>
+          <h2 class="entry-title">Signature Image Layers, Off-Thread Effect Previews, and Multi-Core Brush Performance</h2>
+          <ul class="entry-list">
+            <li>
+              <span class="tag tag-new">New</span>
+              <span>Signature Image support: pick a transparent PNG in Settings (General &amp; UI) to store an independent local copy inside SketchtoolZ, then click Insert Signature in Effects &amp; Adjustments (or pin it to the topbar) to insert it onto a new undoable "Signature" layer and immediately open Free Transform to position, scale, or rotate it. Disabled automatically until a Signature PNG is configured.</span>
+            </li>
+            <li>
+              <span class="tag tag-improved">Improved</span>
+              <span>Progressive off-thread live effect previews: Gaussian Blur, Layer Outline, Drop Shadow, Bloom, Motion/Radial Blur, Sharpen, Halftone, Chromatic Aberration, Hue/Levels, and Gradient Map now render instant screen-sized drafts while dragging sliders and swap in crisp full-quality results from a background worker, eliminating 100-220ms UI stalls on 4K/8K layers. Applying now reuses the settled 1:1 preview directly instead of recalculating.</span>
+            </li>
+            <li>
+              <span class="tag tag-improved">Improved</span>
+              <span>Multi-core large textured brushes: upgraded the brush worker to a 2-4 worker tile-parallel pool for large brushes (80px+) with per-stroke pre-baked texture caching and exact zero-diff skipping on saturated smudge pixels, cutting zoomed-out brush catch-up latency by 2x to 4.5x on Cloud Brush, Charcoal Stick, Watercolor, and Oil Bristle with zero tile seams.</span>
+            </li>
+            <li>
+              <span class="tag tag-improved">Improved</span>
+              <span>Faster transforms and selections: large Transform Apply operations now run off-thread (band-parallel across multiple workers for Free Transform), Distort/Perspective/Mesh/Liquify previews use smooth screen-resolution drafts with automatic sharp settle, Free Transform draws pre-downsampled GPU mip levels when zoomed out, and Lasso/Rectangle selection commits, contour tracing, and mask combining are 2x to 2.8x faster with stepped marching-ants animation.</span>
+            </li>
+          </ul>
+        </article>
+
+        <article class="entry-card">
+          <div class="entry-meta">
             <time class="entry-date" datetime="2026-12-31">December 31, 2026</time>
             <span class="entry-version">SketchtoolZ v0.1.122</span>
           </div>
