@@ -386,6 +386,8 @@
       }
 
       .showcase-frame {
+        position: relative;
+        width: 100%;
         border-radius: var(--radius-lg);
         overflow: hidden;
         background: var(--ui-shell);
@@ -393,6 +395,12 @@
         box-shadow: var(--shadow-lg);
         transition: transform 0.6s var(--ease-out), box-shadow 0.4s ease, background 0.35s ease;
         user-select: none;
+      }
+
+      .showcase-stage {
+        width: 100%;
+        transform-origin: top left;
+        will-change: transform;
       }
 
       .ui-scene {
@@ -1992,19 +2000,12 @@
         .nav-links {
           display: none;
         }
-        .ui-body {
-          grid-template-columns: 170px minmax(0, 1fr);
-        }
-        .ui-dock.right {
-          display: none;
-        }
-        .ui-effects-stage,
-        .ui-pixel-stage {
-          grid-template-columns: 1fr;
-        }
       }
 
       @media (max-width: 640px) {
+        .container {
+          padding: 0 16px;
+        }
         .nav {
           padding: 12px 16px;
           gap: 10px;
@@ -2027,20 +2028,12 @@
         .download-panel {
           padding: 34px 22px;
         }
-        .ui-body,
-        .ui-body.two-col {
-          grid-template-columns: 1fr;
+        .showcase-frame {
+          border-radius: 14px;
         }
-        .ui-dock {
-          border-right: none;
-          border-bottom: 1px solid var(--ui-border);
-        }
-        .ui-topbar-hide-sm {
-          display: none;
-        }
-        .ui-timeline {
-          flex-direction: column;
-          align-items: stretch;
+        .showcase-tab {
+          padding: 6px 12px;
+          font-size: 12px;
         }
       }
     </style>
@@ -2122,6 +2115,7 @@
           <!-- Stylized Simplified CSS UI Showcase (Pure Iconography & Graphics) -->
           <div class="showcase-wrap" data-reveal="zoom" data-delay="3">
             <div class="showcase-frame" id="heroFrame" aria-label="Stylized SketchtoolZ user interface preview">
+              <div class="showcase-stage" id="heroStage">
 
               <!-- VIEW 1: Studio Workspace, Notes & Animation Timeline -->
               <div class="ui-scene active" data-scene="studio">
@@ -2665,6 +2659,7 @@
                   </div>
                 </div>
               </div>
+              </div>
             </div>
 
             <div class="showcase-tabs-wrap" data-reveal="zoom" data-delay="1">
@@ -2716,8 +2711,8 @@
                   <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"></path>
                 </svg>
               </div>
-              <div class="metric-value gradient-text">14+ Effects</div>
-              <div class="metric-label">Tone curves, blurs, glow &amp; halftone</div>
+              <div class="metric-value gradient-text">19+ Effects</div>
+              <div class="metric-label">Tone curves, blurs, glow, CRT/VHS &amp; glitch</div>
             </div>
             <div class="metric-card" data-reveal data-delay="3">
               <div class="metric-icon" aria-hidden="true">
@@ -3035,6 +3030,9 @@
               <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Scroll-Safe Pen Sliders</span></div>
               <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Merged Windows Titlebar</span></div>
               <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Signature Image Layers</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Quick Value Check</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Layer Swipe Gestures</span></div>
+              <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Glitch, CRT &amp; VHS</span></div>
               <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Custom Canvas Presets</span></div>
               <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Settings Backup &amp; Sync</span></div>
               <div class="feature-pill-card"><span class="feature-pill-dot"></span><span>Local Crash Recovery</span></div>
@@ -3350,6 +3348,38 @@
           });
         }
 
+        // Keep stylized UI showcase in its exact widescreen studio shape on phones & tablets
+        var heroStage = document.getElementById('heroStage');
+        var HERO_BASE_WIDTH = 1020;
+
+        function fitHeroShowcase() {
+          if (!heroFrame || !heroStage) return;
+          var availW = heroFrame.clientWidth;
+          if (availW <= 0) return;
+          if (availW < HERO_BASE_WIDTH) {
+            var scale = availW / HERO_BASE_WIDTH;
+            heroStage.style.width = HERO_BASE_WIDTH + 'px';
+            heroStage.style.transform = 'scale(' + scale.toFixed(5) + ')';
+            var naturalH = heroStage.offsetHeight;
+            var cs = window.getComputedStyle(heroFrame);
+            var borderY =
+              (parseFloat(cs.borderTopWidth) || 0) + (parseFloat(cs.borderBottomWidth) || 0);
+            heroFrame.style.height = Math.ceil(naturalH * scale + borderY) + 'px';
+          } else {
+            heroStage.style.width = '';
+            heroStage.style.transform = '';
+            heroFrame.style.height = '';
+          }
+        }
+
+        fitHeroShowcase();
+        if (heroFrame && 'ResizeObserver' in window) {
+          var heroResizeObserver = new ResizeObserver(fitHeroShowcase);
+          heroResizeObserver.observe(heroFrame);
+        }
+        window.addEventListener('resize', fitHeroShowcase, { passive: true });
+        window.addEventListener('load', fitHeroShowcase);
+
         // Stylized CSS UI scene switcher
         var scenes = document.querySelectorAll('.ui-scene');
         var tabs = document.querySelectorAll('.showcase-tab');
@@ -3366,6 +3396,7 @@
             scenes.forEach(function (scene) {
               scene.classList.toggle('active', scene.getAttribute('data-scene') === target);
             });
+            fitHeroShowcase();
           });
         });
 
